@@ -2,7 +2,6 @@ import express from "express";
 import cluster from "cluster";
 import cookieParser from "cookie-parser";
 import dotenv from "dotenv";
-import mongoose from "mongoose";
 import { toNodeHandler } from "better-auth/node";
 
 import connectDatabase from "@/database/connect";
@@ -10,6 +9,7 @@ import hostnameWhitelist from "@/lib/security/whitelist";
 import getAuth from "@/lib/auth";
 import mainRouter from "./routes";
 import { healthHandler, httpMetricsMiddleware, metricsHandler } from "@/lib/observability/metrics";
+import type { RequestHandler } from "express";
 
 dotenv.config();
 
@@ -19,6 +19,35 @@ const nodeEnv = process.env.NODE_ENV || "production";
 // Small container instances should not fork one worker per host CPU. Render's
 // default is intentionally one worker; larger deployments can opt in explicitly.
 const workerCount = Math.max(1, Number.parseInt(process.env.WORKER_COUNT || "1", 10) || 1);
+
+const requestLogger: RequestHandler = (req, res, next) => {
+    const startedAt = process.hrtime.bigint();
+    let logged = false;
+
+    const logRequest = () => {
+        if (logged) return;
+        logged = true;
+
+        const durationMs = Number(process.hrtime.bigint() - startedAt) / 1_000_000;
+
+        console.log(
+            JSON.stringify({
+                timestamp: new Date().toISOString(),
+                level: "info",
+                event: "http_request",
+                method: req.method,
+                path: req.path,
+                status: res.statusCode,
+                duration_ms: Number(durationMs.toFixed(2)),
+            }),
+        );
+    };
+
+    res.once("finish", logRequest);
+    res.once("close", logRequest);
+
+    next();
+};
 
 async function main() {
     if (cluster.isPrimary) {
@@ -33,14 +62,17 @@ async function main() {
     const app = express();
     app.set("trust proxy", 1);
 
-    // Render health checks and Grafana Cloud scraping must work independently
-    // of the browser hostname allow-list. Metrics still require a bearer token.
+    // Log and measure every incoming request, including health checks,
+    // metrics scrapes, rejected requests and unmatched routes.
+    app.use(requestLogger);
+    app.use(httpMetricsMiddleware);
+
+    // Health and metrics endpoints
     app.get("/healthz", healthHandler);
     app.get("/internal/metrics", metricsHandler);
 
     app.use(cookieParser());
     app.use(hostnameWhitelist);
-    app.use(httpMetricsMiddleware);
 
     // Static assets
     app.use("/", express.static("client/dist"), express.static("client/public"));
