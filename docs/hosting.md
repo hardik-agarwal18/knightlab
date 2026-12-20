@@ -37,8 +37,15 @@ PORT=8080
 The port that the backend server listens on. Defaults to `8080`.
 
 ```toml
+WORKER_COUNT=1
+```
+
+The number of Node.js cluster workers. Defaults to `1`, which is appropriate for small containers and Render's starter instances. Increase it only after measuring CPU and memory usage on a larger instance.
+
+```toml
 ORIGIN="http://localhost:8080"
 ```
+
 > Required
 
 The origin - URLs in emails are constructed using this, and the authentication uses it as a base URL.
@@ -71,6 +78,7 @@ The password for the internal dashboard, where administrators can change the ann
 ```toml
 AUTH_SECRET="replace-with-a-long-random-secret"
 ```
+
 > Required
 
 A random string used for authentication i.e hashing passwords, signing JWTs etc. Make sure it has a good amount of entropy.
@@ -81,7 +89,6 @@ GOOGLE_OAUTH_CLIENT_SECRET="12345678901234567890"
 ```
 
 Your Google OAuth client ID and secret, if you would like to enable Google sign-in.
-
 
 ```toml
 ANALYTICS_MEASUREMENT_ID="your-analytics-measurement-id"
@@ -117,6 +124,8 @@ npm ci
 npm run build
 ```
 
+**Do not start the server when the build fails.** The server build runs `tsc` followed by `tsc-alias`; the second step rewrites TypeScript `@/…` path aliases in the emitted JavaScript. If `tsc` reports errors, that rewrite step is skipped. `server/tsconfig.json` now sets `noEmitOnError` so a failed type-check does not create partially compiled JavaScript. If you previously ran a failed build, delete the old `server/dist` directory once before rebuilding so stale output cannot be started accidentally. Only run `npm start` after the full build succeeds.
+
 You can also compile individual workspaces if you want with the `-w` flag:
 
 ```sh
@@ -130,6 +139,8 @@ npm run build -w shared
 ```sh
 npm start
 ```
+
+Run this only after `npm run build` has completed successfully. In a shell script, use `npm run build && npm start` so the server is not started after a failed build.
 
 The server will begin listening on the port that you defined in the environment variables, or `8080` if you have not defined one.
 Make sure you have your database running.
@@ -147,7 +158,6 @@ Ensure you have copied `.env.example` to `.env` and reviewed the values first. C
 docker compose up --build
 ```
 
-
 ## KnightLab workspace routes
 
 After the build completes, the workspace is available at `/dashboard`. The same frontend bundle serves `/training`, `/openings`, `/progress`, `/play` and `/online`. The original `/analysis`, `/archive`, account, settings and news routes remain part of the application.
@@ -155,7 +165,6 @@ After the build completes, the workspace is available at `/dashboard`. The same 
 For a local setup, use `NODE_ENV=development`, `ORIGIN=http://localhost:8080`, a local `DATABASE_URI`, and a strong random `AUTH_SECRET`. Production authentication, email and OAuth features require their own credentials.
 
 Training results are browser-local (`localStorage`); they are not written to MongoDB. Local play is pass-and-play. Invite-only online rooms use the MongoDB `chessRooms` collection and the `/api/rooms` endpoints; ensure MongoDB is reachable before enabling the online page. Rooms expire after 24 hours. The invite link is a bearer invitation, and online play is untimed with no matchmaking, chat or account linkage. The second player chooses a display name before claiming the open seat. Use HTTPS in production and share invite links only with the intended opponent.
-
 
 ```dotenv
 ALLOWED_HOSTNAMES=chess.example.com,www.chess.example.com

@@ -70,25 +70,26 @@ AUTH_SECRET=replace-this-with-a-long-random-secret
 Build and start:
 
 ```bash
-npm run build
-npm start
+npm run build && npm start
 ```
+
+Start the server only after the build succeeds. The server build also runs `tsc-alias` after TypeScript compilation; if TypeScript fails, the alias-rewrite step does not run. The server TypeScript configuration now prevents emitting JavaScript on type errors. If you previously ran a failed build, delete `server/dist` once before rebuilding to remove stale output.
 
 The app defaults to `http://localhost:8080`.
 
 ## Main routes
 
-| Route | Purpose |
-|---|---|
+| Route        | Purpose                                 |
+| ------------ | --------------------------------------- |
 | `/dashboard` | KnightLab workspace and recent practice |
-| `/analysis` | Game analysis and Stockfish workspace |
-| `/training` | Interactive tactical exercises |
-| `/openings` | Searchable opening-position index |
-| `/progress` | Local practice and saved-game insights |
-| `/play` | Local two-player chess |
-| `/online` | Invite-only remote two-player room |
-| `/archive` | Saved analysis games (account required) |
-| `/settings` | Board, account and application settings |
+| `/analysis`  | Game analysis and Stockfish workspace   |
+| `/training`  | Interactive tactical exercises          |
+| `/openings`  | Searchable opening-position index       |
+| `/progress`  | Local practice and saved-game insights  |
+| `/play`      | Local two-player chess                  |
+| `/online`    | Invite-only remote two-player room      |
+| `/archive`   | Saved analysis games (account required) |
+| `/settings`  | Board, account and application settings |
 
 ## Data and product boundaries
 
