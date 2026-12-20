@@ -7,29 +7,43 @@ import BoardArea from "./BoardArea";
 import * as styles from "./Analysis.module.css";
 
 function Analysis() {
-    useGameLoader();
+  useGameLoader();
 
-    return <div className={styles.wrapper}>
-        <div className={styles.studioHeader}>
-            <div>
-                <span className={styles.studioEyebrow}>KNIGHTLAB / ANALYSIS STUDIO</span>
-                <h1>Understand every move.</h1>
-                <p>Bring in a PGN, FEN or recent game and let the engine reveal the details.</p>
-            </div>
-            <div className={styles.studioShortcuts}>
-                <a href="/training">Train tactics ↗</a>
-                <a href="/openings">Explore openings ↗</a>
-                <a href="/dashboard">Workspace ↗</a>
-            </div>
+  return (
+    <div className={styles.wrapper}>
+      <header className={styles.studioHeader}>
+        <div className={styles.headerCopy}>
+          <div className={styles.breadcrumb}>
+            <span className={styles.brandMark}>♞</span>
+            <span>KNIGHTLAB</span>
+            <span className={styles.breadcrumbDivider}>/</span>
+            <span className={styles.breadcrumbCurrent}>ANALYSIS STUDIO</span>
+          </div>
+          <h1>
+            Analysis <span>Studio</span>
+          </h1>
+          <p>Explore every move. Find the turning points. Play better chess.</p>
         </div>
+        <nav className={styles.studioShortcuts} aria-label="Analysis shortcuts">
+          <a href="/training">
+            <span>♟</span> Training
+          </a>
+          <a href="/openings">
+            <span>⌕</span> Openings
+          </a>
+          <a href="/dashboard">
+            <span>↗</span> Dashboard
+          </a>
+        </nav>
+      </header>
 
-        <div className={styles.analysisSection}>
-            <BoardArea/>
+      <div className={styles.analysisSection}>
+        <BoardArea />
 
-            <AnalysisPanel className={styles.panel} />
-        </div>
-
-    </div>;
+        <AnalysisPanel className={styles.panel} />
+      </div>
+    </div>
+  );
 }
 
 export default Analysis;

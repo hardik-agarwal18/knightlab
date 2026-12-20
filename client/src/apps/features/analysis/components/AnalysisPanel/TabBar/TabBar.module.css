@@ -1,49 +1,34 @@
 .wrapper {
     display: flex;
-    padding: 5px;
-    box-sizing: border-box;
-
-    border-radius: 10px;
-
-    background-color: var(--ui-shade-4);
+    gap: 5px;
+    padding: 4px;
+    border: 1px solid rgba(148, 163, 184, .12);
+    border-radius: 11px;
+    background: #0d141c;
 }
 
 .button {
-    margin-bottom: 3px;
-    width: 50%;
-
-    color: #777d85;
-    box-shadow: 0 3px 0 #24262b;
-
-    transform: translateY(0px);
-    overflow-wrap: anywhere;
-
-    transition: all 0.3s ease;
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    padding: 10px 12px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    color: #8492a3;
+    background: transparent;
+    box-shadow: none;
+    font-size: 12px;
+    font-weight: 750;
+    transition: background .18s ease, color .18s ease, border-color .18s ease;
 }
 
-.button:hover {
-    color: white;
-
-    filter: brightness(1) !important;
-}
-
-.button:active {
-    box-shadow: 0 0 0 #24262b;
-    transform: translateY(3px);
-}
+.button:hover { color: #edf3f8; filter: none !important; }
+.button:active { transform: none; box-shadow: none; }
 
 .selectedButton {
-    background-color: var(--ui-shade-6);
-
-    color: white;
+    color: #eaf3e7;
+    background: #1c2a28;
+    border-color: rgba(157, 197, 153, .24);
 }
 
-.reportButton {
-    border-radius: 10px 0 0 10px;
-    border-right: 1px solid var(--ui-shade-4);
-}
-
-.analysisButton {
-    border-radius: 0 10px 10px 0;
-    border-left: 1px solid var(--ui-shade-4);
-}
+.reportButton, .analysisButton { border-radius: 8px; }

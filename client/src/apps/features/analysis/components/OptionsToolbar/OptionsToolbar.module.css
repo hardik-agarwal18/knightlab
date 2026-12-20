@@ -1,28 +1,39 @@
 .wrapper {
-    display: flex;
-    justify-content: center;
-    gap: 10px;
-    position: relative;
-
-    border-radius: 10px;
-    background-color: var(--ui-shade-4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  padding: 6px;
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  border-radius: 11px;
+  background: #0d141c;
 }
 
 .backButton {
-    padding: 3px;
-    box-sizing: border-box;
-    width: 52px;
-    height: 52px;
-    position: absolute;
-    left: 0;
-
-    background-color: var(--ui-shade-5);
+  box-sizing: border-box;
+  width: 42px;
+  height: 42px;
+  padding: 5px;
+  position: absolute;
+  left: 6px;
+  background: #1b2732;
+  border-radius: 8px;
 }
 
 .optionButton {
-    padding: 6px;
-    width: 52px;
-    height: 52px;
+  width: 42px;
+  height: 42px;
+  padding: 6px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  transition:
+    background 0.18s ease,
+    border-color 0.18s ease;
+}
 
-    background-color: var(--ui-shade-4);
+.optionButton:hover {
+  background: #1b2732;
+  border-color: rgba(148, 163, 184, 0.14);
 }
