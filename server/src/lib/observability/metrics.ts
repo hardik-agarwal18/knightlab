@@ -301,13 +301,33 @@ export const metricsHandler: RequestHandler = (req, res) => {
     const match = authorization.match(/^Bearer\s+(.+)$/i);
     const received = match?.[1] || "";
 
-    if (!expected || !tokensMatch(expected, received)) {
+    if (!expected) {
+        console.error("METRICS_TOKEN is not configured");
+        return res.status(503).send("Metrics authentication is not configured");
+    }
+
+    // Grafana Cloud performs an unauthenticated initial request.
+    // Its Metrics Endpoint integration expects a Basic challenge here,
+    // even when the configured scrape credential is Bearer.
+    if (!authorization && req.get("user-agent") === "grafanacloud") {
+        res.setHeader("WWW-Authenticate", 'Basic realm="KnightLab Metrics"');
+        return res.status(401).send("Authentication required");
+    }
+
+    // Reject missing or malformed Bearer credentials.
+    if (!match) {
+        return res.sendStatus(404);
+    }
+
+    // Verify the actual Bearer token.
+    if (!tokensMatch(expected, received)) {
         return res.sendStatus(404);
     }
 
     res.setHeader("Cache-Control", "no-store, private");
     res.setHeader("Content-Type", "text/plain; version=0.0.4; charset=utf-8");
-    res.status(200).send(renderMetrics());
+
+    return res.status(200).send(renderMetrics());
 };
 
 export const healthHandler: RequestHandler = (_req, res) => {
