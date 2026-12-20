@@ -22,7 +22,41 @@ router.use((req, res, next) => {
   res.setHeader("Referrer-Policy", "no-referrer");
   next();
 });
-router.use(express.json({ limit: "16kb" }));
+router.use("/rooms", express.json({ limit: "16kb" }));
+
+// Keep room API requests deliberately small: the client only sends a player
+// name, invitation code, or a single move. Log oversized requests with enough
+// context to identify stale clients or incorrectly routed payloads without
+// logging request bodies or secrets.
+router.use(
+  "/rooms",
+  (
+    error: unknown,
+    req: express.Request,
+    res: express.Response,
+    next: express.NextFunction,
+  ) => {
+    const parserError = error as {
+      type?: string;
+      length?: number;
+      limit?: number;
+    };
+
+    if (parserError?.type === "entity.too.large") {
+      console.warn(
+        `[rooms] rejected oversized JSON body: ${req.method} ${req.path} ` +
+          `(received ${parserError.length ?? "unknown"} bytes; limit ${parserError.limit ?? "unknown"} bytes)`,
+      );
+      return res.status(413).json({
+        code: "ROOM_REQUEST_TOO_LARGE",
+        message:
+          "This room request is larger than expected. Refresh the page and try again.",
+      });
+    }
+
+    return next(error);
+  },
+);
 
 function isVersionConflict(error: unknown) {
   return error instanceof Error && error.name === "VersionError";
