@@ -1,0 +1,29 @@
+name: knightlab
+
+services:
+  app:
+    build: .
+    ports:
+      - "${PORT:-8080}:${PORT:-8080}"
+    env_file:
+      - .env
+    environment:
+      DATABASE_URI: ${DOCKER_DATABASE_URI:-mongodb://database:27017/knightlab}
+    depends_on:
+      database:
+        condition: service_healthy
+  database:
+    image: mongo:7
+    environment:
+      MONGO_INITDB_DATABASE: knightlab
+    volumes:
+      - knightlab-database:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    attach: false
+
+volumes:
+  knightlab-database:

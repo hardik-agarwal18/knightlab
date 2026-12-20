@@ -1,0 +1,133 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --ui-blue: #8aa7ff;
+    --ui-lavender: #a48bff;
+    --ui-shade-1: #0b0e13;
+    --ui-shade-2: #111722;
+    --ui-shade-3: #171f2b;
+    --ui-shade-4: #202b39;
+    --ui-shade-5: #2c3a4b;
+    --ui-shade-6: #405168;
+    --ui-shade-7: #66758a;
+    --ink: #edf2fa;
+    --muted: #8e9bae;
+    --line: rgba(160, 180, 210, .12);
+    --mint: #a3e6c5;
+    --rt-color-dark: #111 !important;
+}
+
+* { box-sizing: border-box; }
+html { background: var(--ui-shade-1); scroll-behavior: smooth; }
+body {
+    margin: 0;
+    overflow-x: hidden;
+    color: var(--ink);
+    background:
+      radial-gradient(ellipse at 50% -24%, rgba(102, 132, 200, .12), transparent 52%),
+      var(--ui-shade-1);
+    font-family: 'DM Sans', 'Noto Sans', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+button, input, textarea, select { font: inherit; }
+button { color: inherit; }
+a { color: inherit; }
+::selection { background: rgba(138, 167, 255, .3); }
+::-webkit-scrollbar { width: 9px; height: 9px; background: #0d121b; }
+::-webkit-scrollbar-thumb { background: #2c394a; border: 2px solid #0d121b; border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: #43556d; }
+
+/* A unified glass-and-ink system across the existing multi-page app. */
+.root { min-height: 100vh; }
+[class*="NavigationBar_wrapper"] {
+    height: 76px !important;
+    padding: 0 clamp(18px, 4vw, 64px) !important;
+    background: rgba(13, 18, 27, .84) !important;
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(22px);
+    box-shadow: 0 10px 40px rgba(0,0,0,.12);
+}
+[class*="NavigationBar_tabs"] { gap: 5px; }
+[class*="NavigationBar_tabs"] a,
+[class*="NavigationBar_tabs"] [class*="dropdown"] {
+    border-radius: 12px;
+    transition: background .18s ease, color .18s ease;
+}
+[class*="NavigationBar_tabs"] a:hover,
+[class*="NavigationBar_tabs"] [class*="dropdown"]:hover { background: rgba(255,255,255,.055); }
+[class*="NavigationBar_profileMenu"] { background: #172130 !important; border: 1px solid var(--line); border-radius: 13px; }
+[class*="NavigationBar_signIn"] { border-radius: 12px !important; background: #d8e3ff !important; color: #15213c !important; font-weight: 800; }
+[class*="PageWrapper_content"] { min-height: calc(100vh - 76px); }
+
+/* Analysis workspace */
+[class*="Analysis_wrapper"] { padding-top: 26px !important; padding-bottom: 38px !important; }
+[class*="Analysis_analysisSection"] {
+    max-width: 1500px;
+    margin: 0 auto;
+    align-items: flex-start !important;
+    justify-content: center !important;
+    gap: clamp(20px, 2.2vw, 34px) !important;
+    height: auto !important;
+    min-height: calc(100vh - 135px);
+    padding: 0 clamp(16px, 3.5vw, 54px) !important;
+}
+[class*="BoardArea_board"] {
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 24px 70px rgba(0,0,0,.38), 0 0 0 1px rgba(195,213,255,.12);
+}
+[class*="AnalysisPanel_wrapper"] {
+    width: min(420px, 34vw) !important;
+    min-width: 330px;
+    height: auto !important;
+    min-height: 620px;
+    padding: 0 !important;
+    background: linear-gradient(155deg, rgba(25,35,49,.98), rgba(15,22,32,.98));
+    border: 1px solid rgba(177,198,230,.14);
+    border-radius: 18px;
+    box-shadow: 0 24px 70px rgba(0,0,0,.24);
+    overflow: hidden;
+}
+[class*="AnalysisPanel_components"] { padding: 22px !important; gap: 16px; }
+[class*="AnalysisPanel_title"] {
+    color: #f0f4fc !important;
+    font-family: 'Manrope', sans-serif;
+    font-size: 20px !important;
+    font-weight: 800 !important;
+    letter-spacing: -.5px;
+}
+[class*="AnalysisPanel_traverserContainer"] { padding: 0 18px 18px !important; }
+[class*="TabBar_wrapper"] { padding: 4px; gap: 4px; border: 1px solid var(--line); border-radius: 12px; background: rgba(6,10,16,.42); }
+[class*="TabBar_button"] { border-radius: 9px !important; transition: all .18s ease; }
+[class*="TabBar_selectedButton"] { background: #dbe5ff !important; color: #18233b !important; box-shadow: 0 4px 14px rgba(0,0,0,.16); }
+[class*="GameSelection"] input, [class*="GameSelection"] textarea,
+[class*="GameSelection"] select { border-radius: 11px !important; }
+[class*="AnalyseButton_analyseButton"] { border-radius: 12px !important; background: #d9e4ff !important; color: #18243b !important; font-weight: 800 !important; box-shadow: 0 8px 24px rgba(104,139,225,.18); }
+[class*="RealtimeEngine_wrapper"], [class*="GameReport"] > div,
+[class*="ClassifiedMoveCard"] { border-radius: 12px; }
+[class*="EvaluationGraph_wrapper"] { overflow: hidden; border-radius: 12px; }
+
+/* Common cards, controls, dialogs, menus, footers. */
+[class*="Button_button"], button { transition: transform .16s ease, filter .16s ease, background .16s ease; }
+button:hover { filter: brightness(1.06); }
+button:active { transform: translateY(1px); }
+[class*="Dialog_wrapper"] { border: 1px solid var(--line) !important; border-radius: 18px !important; background: #151e2b !important; box-shadow: 0 28px 90px rgba(0,0,0,.55) !important; }
+[class*="Footer_wrapper"] { margin-top: 40px; padding: 26px clamp(18px, 4vw, 64px) !important; background: #0d121b !important; border-top: 1px solid var(--line); color: var(--muted) !important; }
+[class*="Footer_wrapper"] a, [class*="Footer_wrapper"] span { color: #aab7c9; }
+
+/* Archive, profile, settings and editorial surfaces share the same surface language. */
+[class*="Archive_wrapper"], [class*="Settings_wrapper"], [class*="Profile_wrapper"],
+[class*="News_wrapper"], [class*="Legal_wrapper"] { color: var(--ink); }
+[class*="Archive"] [class*="card"], [class*="Settings"] [class*="category"],
+[class*="Profile"] [class*="card"] { border-radius: 14px; }
+
+@media (max-width: 900px) {
+  [class*="Analysis_analysisSection"] { align-items: center !important; gap: 22px !important; }
+  [class*="AnalysisPanel_wrapper"] { width: min(720px, 100%) !important; min-width: 0; min-height: auto; }
+}
+@media (max-width: 600px) {
+  [class*="NavigationBar_wrapper"] { height: 64px !important; padding: 0 14px !important; }
+  [class*="Analysis_analysisSection"] { padding: 0 !important; }
+  [class*="AnalysisPanel_wrapper"] { border-radius: 0; border-left: 0; border-right: 0; }
+  [class*="AnalysisPanel_components"] { padding: 18px !important; }
+}
