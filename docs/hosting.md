@@ -37,12 +37,6 @@ PORT=8080
 The port that the backend server listens on. Defaults to `8080`.
 
 ```toml
-WORKER_COUNT=1
-```
-
-The number of Node.js cluster workers. Defaults to `1`, which is appropriate for small containers and Render's starter instances. Increase it only after measuring CPU and memory usage on a larger instance.
-
-```toml
 ORIGIN="http://localhost:8080"
 ```
 
@@ -124,8 +118,6 @@ npm ci
 npm run build
 ```
 
-**Do not start the server when the build fails.** The server build runs `tsc` followed by `tsc-alias`; the second step rewrites TypeScript `@/…` path aliases in the emitted JavaScript. If `tsc` reports errors, that rewrite step is skipped. `server/tsconfig.json` now sets `noEmitOnError` so a failed type-check does not create partially compiled JavaScript. If you previously ran a failed build, delete the old `server/dist` directory once before rebuilding so stale output cannot be started accidentally. Only run `npm start` after the full build succeeds.
-
 You can also compile individual workspaces if you want with the `-w` flag:
 
 ```sh
@@ -139,8 +131,6 @@ npm run build -w shared
 ```sh
 npm start
 ```
-
-Run this only after `npm run build` has completed successfully. In a shell script, use `npm run build && npm start` so the server is not started after a failed build.
 
 The server will begin listening on the port that you defined in the environment variables, or `8080` if you have not defined one.
 Make sure you have your database running.
@@ -171,3 +161,7 @@ ALLOWED_HOSTNAMES=chess.example.com,www.chess.example.com
 ```
 
 A comma-separated list of production hostnames accepted by the Express host guard. When unset, the allow-list derives from the hostname in `ORIGIN`. Development mode also allows localhost and 127.0.0.1. Configure this value if you serve KnightLab from more than one hostname.
+
+## v0.1.0 production deployment
+
+The production split deployment (Vercel static frontend, Render Express backend, MongoDB Atlas M0 and Grafana Cloud managed Prometheus metrics) is documented in [deployment-v0.1.0.md](./deployment-v0.1.0.md). For Render Docker web services, the application listens on Render's injected `PORT`; the Docker image exposes port `10000` for the hosted service while local Compose can continue using its configured port.

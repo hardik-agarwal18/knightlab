@@ -1,23 +1,35 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <meta name="og:title" content="♟️ KnightLab - ${USERNAME}">
-    <meta name="og:url" content="/profile">
-    <meta name="og:image" content="/img/logo.svg">
-    <meta name="og:description" content="See the KnightLab profile of ${USERNAME}!">
-    <meta name="theme-color" content="#47acff">
+        <meta name="og:title" content="♟️ KnightLab - ${USERNAME}" />
+        <meta name="og:url" content="/profile" />
+        <meta name="og:image" content="/img/logo.svg" />
+        <meta name="og:description" content="See the KnightLab profile of ${USERNAME}!" />
+        <meta name="theme-color" content="#47acff" />
 
-    <link rel="icon" type="image/svg+xml" href="/img/knightlab-mark.svg">
+        <link rel="icon" type="image/svg+xml" href="/img/knightlab-mark.svg" />
 
-    <title>${USERNAME}</title>
+        <title>${USERNAME}</title>
 
-    
-</head>
-<body>
-    <div class="root"></div>
+        <script defer src="/observability.js"></script>
+        <script>
+            if (!["localhost", "127.0.0.1", "::1"].includes(location.hostname)) {
+                ["/_vercel/insights/script.js", "/_vercel/speed-insights/script.js"].forEach(
+                    function (src) {
+                        var script = document.createElement("script");
+                        script.defer = true;
+                        script.src = src;
+                        document.head.appendChild(script);
+                    },
+                );
+            }
+        </script>
+    </head>
+    <body>
+        <div class="root"></div>
 
-    <script src="/profile.bundle.js"></script>
-</body>
+        <script src="/profile.bundle.js"></script>
+    </body>
 </html>

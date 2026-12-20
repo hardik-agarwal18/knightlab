@@ -83,10 +83,7 @@ function useLocalBoardTheme() {
         ([, palette]) =>
             palette.light === board.lightSquareColour && palette.dark === board.darkSquareColour,
     )?.[0] || "custom") as BoardThemeKey | "custom";
-    const theme = {
-        light: board.lightSquareColour,
-        dark: board.darkSquareColour,
-    };
+    const theme = { light: board.lightSquareColour, dark: board.darkSquareColour };
     const setThemeKey = (next: BoardThemeKey) =>
         setSettings(draft => {
             draft.themes.board.lightSquareColour = BOARD_THEMES[next].light;
@@ -475,10 +472,7 @@ function TrainingPage() {
         const uci = `${move.from}${move.to}${move.promotion || ""}`;
         if (uci === puzzle.solution) {
             setSolved(true);
-            setFeedback({
-                kind: "success",
-                message: `Excellent — ${puzzle.san} is the move.`,
-            });
+            setFeedback({ kind: "success", message: `Excellent — ${puzzle.san} is the move.` });
             recordAttempt(true, puzzle.id);
         } else {
             setFeedback({
@@ -828,10 +822,7 @@ function ProgressPage() {
         const count = stats.attempts.filter(
             item => new Date(item.date).toDateString() === date.toDateString(),
         ).length;
-        return {
-            label: date.toLocaleDateString(undefined, { weekday: "short" }),
-            count,
-        };
+        return { label: date.toLocaleDateString(undefined, { weekday: "short" }), count };
     });
     const maxCount = Math.max(1, ...lastSeven.map(day => day.count));
     const byPuzzle = stats.attempts.reduce<Record<string, { attempts: number; solved: number }>>(
@@ -1380,12 +1371,7 @@ type OnlineRoom = {
     expiresAt: string;
 };
 
-type CreatedOnlineRoom = {
-    token: string;
-    inviteCode: string;
-    seat: "w";
-    room: OnlineRoom;
-};
+type CreatedOnlineRoom = { token: string; inviteCode: string; seat: "w"; room: OnlineRoom };
 type JoinedOnlineRoom = { token: string; seat: "b"; room: OnlineRoom };
 const ROOM_TOKEN_PREFIX = "knightlab.onlineRoomToken.";
 
@@ -1543,10 +1529,7 @@ function OnlinePlayPage() {
         try {
             const joined = await roomRequest<JoinedOnlineRoom>(`/api/rooms/${roomId}/join`, null, {
                 method: "POST",
-                body: JSON.stringify({
-                    inviteCode,
-                    name: playerName.trim() || "Black",
-                }),
+                body: JSON.stringify({ inviteCode, name: playerName.trim() || "Black" }),
             });
             writeRoomToken(roomId, joined.token);
             setPlayerToken(joined.token);
@@ -1569,10 +1552,7 @@ function OnlinePlayPage() {
             writeRoomToken(created.room.roomId, created.token);
             setPlayerToken(created.token);
             setRoom(created.room);
-            setSearchParams({
-                room: created.room.roomId,
-                invite: created.inviteCode,
-            });
+            setSearchParams({ room: created.room.roomId, invite: created.inviteCode });
             setPhase("ready");
         } catch (reason) {
             setError(reason instanceof Error ? reason.message : "Unable to create a room.");

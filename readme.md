@@ -1,5 +1,7 @@
 # KnightLab
 
+**Version: 0.1.0**
+
 **A chess workspace for analysis, tactical training, opening study and over-the-board play.**
 
 KnightLab is an independent product-oriented fork inspired by the open-source [WintrChess](https://github.com/WintrCat/wintrchess) project. It retains the upstream project's useful chess-analysis foundation and builds a more cohesive workspace around it.
@@ -39,7 +41,7 @@ The local play area supports legal two-player pass-and-play on one device, with 
 - **Shared:** common chess types, state-tree logic, report/classification logic and bundled opening resources.
 - **Engine:** existing Stockfish 17 WebAssembly assets and analysis integration.
 
-The project is a three-workspace monorepo: `client`, `server` and `shared`.
+The project is a three-workspace monorepo: `client`, `server` and `shared`. The initial deployment target is Vercel (static client) + Render (Express API) + MongoDB Atlas M0 + Grafana Cloud Free (managed Prometheus-compatible metrics).
 
 ## Run locally
 
@@ -99,7 +101,7 @@ The app defaults to `http://localhost:8080`.
 - Online room state is stored in MongoDB. The API validates legal moves with `chess.js` and uses optimistic document concurrency to reject conflicting updates, but the room service has not been load-tested or independently security-audited.
 - Progress is not synchronized across browsers or devices and is not an official rating record.
 - OAuth, email delivery, support email, MongoDB, CAPTCHA and production hosting integrations still require the appropriate environment configuration.
-- The source distribution does not bundle an advertising publisher account or third-party ad placements. Analytics is optional and only loads when an operator explicitly configures its measurement ID.
+- Browser telemetry sends anonymized page-view, JavaScript-error and Web Vital measurements to `/api/telemetry`; it does not send account IDs, raw URLs, FENs or PGNs. Vercel Web Analytics and Speed Insights load on deployed Vercel pages when enabled in the Vercel project settings. The legacy Google Analytics measurement ID remains optional and is not required for the v0.1.0 dashboards. The source distribution does not bundle an advertising publisher account or third-party ad placements.
 
 ## Documentation
 
@@ -107,6 +109,8 @@ The app defaults to `http://localhost:8080`.
 - [Architecture notes](./docs/architecture.md)
 - [Manual smoke-test checklist](./docs/smoke-test.md)
 - [Hosting locally](./docs/hosting.md)
+- [v0.1.0 production deployment](./docs/deployment-v0.1.0.md)
+- [Changelog](./CHANGELOG.md)
 - [Contributing](./docs/contributing.md)
 
 ## Credits

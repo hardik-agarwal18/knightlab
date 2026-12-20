@@ -10,5 +10,5 @@ RUN npm ci --no-audit --no-fund
 COPY . .
 RUN npm run build
 
-EXPOSE 8080
+EXPOSE 10000
 CMD ["npm", "start"]

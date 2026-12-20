@@ -1,17 +1,29 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <link rel="icon" href="/favicon.ico">
+        <link rel="icon" href="/favicon.ico" />
 
-    <title>Page Not Found</title>
+        <title>Page Not Found</title>
 
-    
-</head>
-<body>
-    <div class="root"></div>
+        <script defer src="/observability.js"></script>
+        <script>
+            if (!["localhost", "127.0.0.1", "::1"].includes(location.hostname)) {
+                ["/_vercel/insights/script.js", "/_vercel/speed-insights/script.js"].forEach(
+                    function (src) {
+                        var script = document.createElement("script");
+                        script.defer = true;
+                        script.src = src;
+                        document.head.appendChild(script);
+                    },
+                );
+            }
+        </script>
+    </head>
+    <body>
+        <div class="root"></div>
 
-    <script src="/unfound.bundle.js"></script>
-</body>
+        <script src="/unfound.bundle.js"></script>
+    </body>
 </html>

@@ -1,0 +1,29 @@
+services:
+    - type: web
+      name: knightlab-api
+      runtime: docker
+      plan: starter
+      region: singapore
+      dockerfilePath: ./Dockerfile
+      dockerContext: .
+      healthCheckPath: /healthz
+      autoDeploy: true
+      envVars:
+          - key: NODE_ENV
+            value: production
+          - key: WORKER_COUNT
+            value: "1"
+          - key: AUTH_SECRET
+            generateValue: true
+          - key: METRICS_TOKEN
+            generateValue: true
+          - key: DATABASE_URI
+            sync: false
+          - key: ORIGIN
+            sync: false
+          - key: ALLOWED_HOSTNAMES
+            sync: false
+          - key: GOOGLE_OAUTH_CLIENT_ID
+            sync: false
+          - key: GOOGLE_OAUTH_CLIENT_SECRET
+            sync: false
