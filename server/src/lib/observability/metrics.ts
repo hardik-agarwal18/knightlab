@@ -306,21 +306,14 @@ export const metricsHandler: RequestHandler = (req, res) => {
         return res.status(503).send("Metrics authentication is not configured");
     }
 
-    // Grafana Cloud performs an unauthenticated initial request.
-    // Its Metrics Endpoint integration expects a Basic challenge here,
-    // even when the configured scrape credential is Bearer.
-    if (!authorization && req.get("user-agent") === "grafanacloud") {
+    // Challenge unauthenticated requests.
+    if (!authorization) {
         res.setHeader("WWW-Authenticate", 'Basic realm="KnightLab Metrics"');
         return res.status(401).send("Authentication required");
     }
 
-    // Reject missing or malformed Bearer credentials.
-    if (!match) {
-        return res.sendStatus(404);
-    }
-
-    // Verify the actual Bearer token.
-    if (!tokensMatch(expected, received)) {
+    // Validate Bearer credentials.
+    if (!match || !tokensMatch(expected, received)) {
         return res.sendStatus(404);
     }
 
