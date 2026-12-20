@@ -9,16 +9,13 @@ import * as styles from "./LoadingPlaceholder.module.css";
 function LoadingPlaceholder({ style }: LoadingPlaceholderProps) {
     const { t } = useTranslation("common");
 
-    return <div
-        className={styles.wrapper}
-        style={style}
-    >
-        <Loader/>
+    return (
+        <div className={styles.wrapper} style={style}>
+            <Loader />
 
-        <span className={styles.message}>
-            {t("loading")}
-        </span>
-    </div>;
+            <span className={styles.message}>{t("loading")}</span>
+        </div>
+    );
 }
 
 export default LoadingPlaceholder;

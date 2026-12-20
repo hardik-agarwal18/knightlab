@@ -11,15 +11,17 @@ import iconAnalysis from "@assets/img/interface/analysis.svg";
 function AnalyseButton({ style, onClick }: AnalyseButtonProps) {
     const { t } = useTranslation("analysis");
 
-    return <Button
-        className={styles.analyseButton}
-        style={style}
-        icon={iconAnalysis}
-        iconSize="30px"
-        onClick={onClick}
-    >
-        {t("analyseButton")}
-    </Button>;
+    return (
+        <Button
+            className={styles.analyseButton}
+            style={style}
+            icon={iconAnalysis}
+            iconSize="30px"
+            onClick={onClick}
+        >
+            {t("analyseButton")}
+        </Button>
+    );
 }
 
 export default AnalyseButton;

@@ -7,7 +7,7 @@ import { STARTING_FEN } from "shared/constants/utils";
 // Convert UCI evaluation types to our ones
 const uciEvaluationTypes: Record<string, string | undefined> = {
     cp: "centipawn",
-    mate: "mate"
+    mate: "mate",
 };
 
 class Engine {
@@ -28,7 +28,7 @@ class Engine {
     private consumeLogs(
         command: string,
         endCondition: (logMessage: string) => boolean,
-        onLogReceived?: (logMessage: string) => void
+        onLogReceived?: (logMessage: string) => void,
     ): Promise<string[]> {
         this.worker.postMessage(command);
 
@@ -40,9 +40,9 @@ class Engine {
                 const message = String(event.data);
 
                 onLogReceived?.(message);
-    
+
                 logMessages.push(message);
-    
+
                 if (endCondition(message)) {
                     worker.removeEventListener("message", onMessageReceived);
                     worker.removeEventListener("error", rej);
@@ -77,9 +77,7 @@ class Engine {
     }
 
     setOption(option: string, value: string) {
-        this.worker.postMessage(
-            `setoption name ${option} value ${value}`
-        );
+        this.worker.postMessage(`setoption name ${option} value ${value}`);
 
         return this;
     }
@@ -98,9 +96,7 @@ class Engine {
 
     setPosition(fen: string, uciMoves?: string[]) {
         if (uciMoves?.length) {
-            this.worker.postMessage(
-                `position fen ${fen} moves ${uciMoves.join(" ")}`
-            );
+            this.worker.postMessage(`position fen ${fen} moves ${uciMoves.join(" ")}`);
 
             const board = new Chess(fen);
             for (const uciMove of uciMoves) {
@@ -125,17 +121,13 @@ class Engine {
     }): Promise<EngineLine[]> {
         const engineLines: EngineLine[] = [];
 
-        const maxTimeArgument = options.timeLimit
-            ? `movetime ${options.timeLimit}` : "";
+        const maxTimeArgument = options.timeLimit ? `movetime ${options.timeLimit}` : "";
 
         this.evaluating = true;
 
         await this.consumeLogs(
             `go depth ${options.depth} ${maxTimeArgument}`,
-            log => (
-                log.startsWith("bestmove")
-                || log.includes("depth 0")
-            ),
+            log => log.startsWith("bestmove") || log.includes("depth 0"),
             log => {
                 if (!log.startsWith("info depth")) return;
                 if (log.includes("currmove")) return;
@@ -150,10 +142,7 @@ class Engine {
                 const scoreMatches = log.match(/ score (cp|mate) (-?\d+)/);
 
                 const evaluationType = uciEvaluationTypes[scoreMatches?.[1] || ""];
-                if (
-                    evaluationType != "centipawn"
-                    && evaluationType != "mate"
-                ) return;
+                if (evaluationType != "centipawn" && evaluationType != "mate") return;
 
                 let evaluationScore = parseInt(scoreMatches?.[2] || "");
                 if (isNaN(evaluationScore)) return;
@@ -164,7 +153,11 @@ class Engine {
                 }
 
                 // Extract UCI moves from pv
-                const moveUcis = log.match(/ pv (.*)/)?.at(1)?.split(" ") || [];
+                const moveUcis =
+                    log
+                        .match(/ pv (.*)/)
+                        ?.at(1)
+                        ?.split(" ") || [];
 
                 // Convert these to SANs on a temp board
                 const moveSans: string[] = [];
@@ -180,18 +173,18 @@ class Engine {
                     index: index,
                     evaluation: {
                         type: evaluationType,
-                        value: evaluationScore
+                        value: evaluationScore,
                     },
                     source: this.version,
                     moves: moveUcis.map((moveUci, moveIndex) => ({
                         uci: moveUci,
-                        san: moveSans[moveIndex]
-                    }))
+                        san: moveSans[moveIndex],
+                    })),
                 };
 
                 engineLines.push(newEngineLine);
                 options.onEngineLine?.(newEngineLine);
-            }
+            },
         );
 
         this.evaluating = false;
@@ -203,9 +196,7 @@ class Engine {
         this.worker.postMessage("stop");
 
         if (this.evaluating) {
-            await this.consumeLogs(
-                "", log => log.includes("bestmove")
-            );
+            await this.consumeLogs("", log => log.includes("bestmove"));
         }
 
         this.evaluating = false;

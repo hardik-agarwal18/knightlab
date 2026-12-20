@@ -1,9 +1,6 @@
 import { WHITE } from "chess.js";
 
-import {
-    ExtractedCurrentNode,
-    ExtractedPreviousNode
-} from "../types/ExtractedNode";
+import { ExtractedCurrentNode, ExtractedPreviousNode } from "../types/ExtractedNode";
 import { Classification } from "@/constants/Classification";
 import { adaptPieceColour } from "@/constants/PieceColour";
 import { getExpectedPointsLoss } from "../expectedPoints";
@@ -12,34 +9,24 @@ import { getExpectedPointsLoss } from "../expectedPoints";
  * @description Classify using two evaluations and a move colour,
  * using expected point losses or mate losses.
  */
-export function pointLossClassify(
-    previous: ExtractedPreviousNode,
-    current: ExtractedCurrentNode
-) {
-    const previousSubjectiveValue = previous.evaluation.value * (
-        (current.playedMove.color == WHITE ? 1 : -1)
-    );
+export function pointLossClassify(previous: ExtractedPreviousNode, current: ExtractedCurrentNode) {
+    const previousSubjectiveValue =
+        previous.evaluation.value * (current.playedMove.color == WHITE ? 1 : -1);
 
     const subjectiveValue = current.subjectiveEvaluation.value;
 
     // Mate to mate evaluations
-    if (
-        previous.evaluation.type == "mate"
-        && current.evaluation.type == "mate"
-    ) {
+    if (previous.evaluation.type == "mate" && current.evaluation.type == "mate") {
         // Winning mate to losing mate
         if (previousSubjectiveValue > 0 && subjectiveValue < 0) {
-            return subjectiveValue < -3
-                ? Classification.MISTAKE
-                : Classification.BLUNDER;
+            return subjectiveValue < -3 ? Classification.MISTAKE : Classification.BLUNDER;
         }
 
         // For the losing side, making a move that keeps the mate the same
         // is best. Only the winning side expects a mate loss of -1.
-        const mateLoss = (
-            (current.evaluation.value - previous.evaluation.value)
-            * (current.playedMove.color == WHITE ? 1 : -1)
-        );
+        const mateLoss =
+            (current.evaluation.value - previous.evaluation.value) *
+            (current.playedMove.color == WHITE ? 1 : -1);
 
         if (mateLoss < 0 || (mateLoss == 0 && subjectiveValue < 0)) {
             return Classification.BEST;
@@ -53,10 +40,7 @@ export function pointLossClassify(
     }
 
     // Mate to centipawn evaluations
-    if (
-        previous.evaluation.type == "mate"
-        && current.evaluation.type == "centipawn"
-    ) {
+    if (previous.evaluation.type == "mate" && current.evaluation.type == "centipawn") {
         if (subjectiveValue >= 800) {
             return Classification.EXCELLENT;
         } else if (subjectiveValue >= 400) {
@@ -71,10 +55,7 @@ export function pointLossClassify(
     }
 
     // Centipawn to mate evaluations
-    if (
-        previous.evaluation.type == "centipawn"
-        && current.evaluation.type == "mate"
-    ) {
+    if (previous.evaluation.type == "centipawn" && current.evaluation.type == "mate") {
         if (subjectiveValue > 0) {
             return Classification.BEST;
         } else if (subjectiveValue >= -2) {
@@ -90,7 +71,7 @@ export function pointLossClassify(
     const pointLoss = getExpectedPointsLoss(
         previous.evaluation,
         current.evaluation,
-        adaptPieceColour(current.playedMove.color)
+        adaptPieceColour(current.playedMove.color),
     );
 
     if (pointLoss < 0.01) {

@@ -9,16 +9,12 @@ const newsArticleSchema = new Schema<NewsArticle>({
     thumbnail: { type: String },
     tag: {
         name: { type: String, required: true },
-        colour: { type: String, required: true }
+        colour: { type: String, required: true },
     },
     timestamp: { type: String, required: true },
-    content: { type: String, required: true }
+    content: { type: String, required: true },
 });
 
-const NewsArticle = model(
-    "newsArticle",
-    newsArticleSchema,
-    Collection.NEWS_ARTICLES
-);
+const NewsArticle = model("newsArticle", newsArticleSchema, Collection.NEWS_ARTICLES);
 
 export default NewsArticle;

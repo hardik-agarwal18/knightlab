@@ -12,7 +12,7 @@ import {
     VerifyStatus,
     verifyButtonStrings,
     manageAccountStrings,
-    verifyButtonColours
+    verifyButtonColours,
 } from "@/apps/settings/constants/utils";
 
 import PasswordResetDialogProps from "./PasswordResetDialogProps";
@@ -23,15 +23,18 @@ function PasswordResetDialog({ onClose }: PasswordResetDialogProps) {
 
     const { profile } = useAuthedProfile();
     const getErrorMessage = useAuthErrors();
-    
-    const [ verifyStatus, setVerifyStatus ] = useState<VerifyStatus>("unsent");
-    const [ verifyError, setVerifyError ] = useState<string>();
 
-    const buttonMessages = useMemo(() => ({
-        unsent: t(`${verifyButtonStrings}.unsent`),
-        sending: t(`${verifyButtonStrings}.sending`),
-        sent: t(`${verifyButtonStrings}.sent`)
-    }), []);
+    const [verifyStatus, setVerifyStatus] = useState<VerifyStatus>("unsent");
+    const [verifyError, setVerifyError] = useState<string>();
+
+    const buttonMessages = useMemo(
+        () => ({
+            unsent: t(`${verifyButtonStrings}.unsent`),
+            sending: t(`${verifyButtonStrings}.sending`),
+            sent: t(`${verifyButtonStrings}.sent`),
+        }),
+        [],
+    );
 
     async function resetPassword() {
         if (!profile) return;
@@ -40,14 +43,11 @@ function PasswordResetDialog({ onClose }: PasswordResetDialogProps) {
 
         const result = await authClient.requestPasswordReset({
             email: profile.email,
-            redirectTo: "/auth/reset-password"
+            redirectTo: "/auth/reset-password",
         });
 
         if (result.error) {
-            setVerifyError(t(
-                getErrorMessage(result.error.code),
-                { ns: "common" }
-            ));
+            setVerifyError(t(getErrorMessage(result.error.code), { ns: "common" }));
             setVerifyStatus("unsent");
 
             return;
@@ -56,29 +56,29 @@ function PasswordResetDialog({ onClose }: PasswordResetDialogProps) {
         setVerifyStatus("sent");
     }
 
-    return <Dialog className={styles.wrapper} onClose={onClose}>
-        <span className={styles.message}>
-            {t(`${manageAccountStrings}.resetPasswordDialog`)}
-        </span>
+    return (
+        <Dialog className={styles.wrapper} onClose={onClose}>
+            <span className={styles.message}>
+                {t(`${manageAccountStrings}.resetPasswordDialog`)}
+            </span>
 
-        {verifyError && <LogMessage>
-            {verifyError}
-        </LogMessage>}
+            {verifyError && <LogMessage>{verifyError}</LogMessage>}
 
-        <div className={styles.verificationButtonContainer}>
-            <Button
-                className={styles.verificationButton}
-                style={{
-                    backgroundColor: verifyButtonColours[verifyStatus],
-                    cursor: verifyStatus == "unsent" ? "pointer" : "default"
-                }}
-                disabled={verifyStatus == "sending"}
-                onClick={resetPassword}
-            >
-                {buttonMessages[verifyStatus]}
-            </Button>
-        </div>
-    </Dialog>;
+            <div className={styles.verificationButtonContainer}>
+                <Button
+                    className={styles.verificationButton}
+                    style={{
+                        backgroundColor: verifyButtonColours[verifyStatus],
+                        cursor: verifyStatus == "unsent" ? "pointer" : "default",
+                    }}
+                    disabled={verifyStatus == "sending"}
+                    onClick={resetPassword}
+                >
+                    {buttonMessages[verifyStatus]}
+                </Button>
+            </div>
+        </Dialog>
+    );
 }
 
 export default PasswordResetDialog;

@@ -22,15 +22,13 @@ const allowedHostnames = (process.env.ALLOWED_HOSTNAMES || originHostname)
     .filter(Boolean);
 
 const whitelistedHostnames = [
-    ...allowedHostnames.map(hostname => new RegExp(
-        `^(?:.+\\.)?${escapeRegex(hostname)}$`, "i"
-    )),
-    ...(process.env.NODE_ENV == "development" ? [/localhost/i, /127\.0\.0\.1/] : [])
+    ...allowedHostnames.map(hostname => new RegExp(`^(?:.+\\.)?${escapeRegex(hostname)}$`, "i")),
+    ...(process.env.NODE_ENV == "development" ? [/localhost/i, /127\.0\.0\.1/] : []),
 ];
 
 const hostnameWhitelist: RequestHandler = (req, res, next) => {
-    const hostWhitelisted = whitelistedHostnames.some(
-        hostnameRegex => hostnameRegex.test(req.hostname)
+    const hostWhitelisted = whitelistedHostnames.some(hostnameRegex =>
+        hostnameRegex.test(req.hostname),
     );
 
     if (!hostWhitelisted) {

@@ -20,23 +20,21 @@ function Account() {
         if (status == "error") navigate("/settings");
     }, [status]);
 
-    return <div className={categoryStyles.wrapper}>
-        <b className={categoryStyles.header}>
-            {t("account.editProfile.title")}
-        </b>
+    return (
+        <div className={categoryStyles.wrapper}>
+            <b className={categoryStyles.header}>{t("account.editProfile.title")}</b>
 
-        <Separator className={categoryStyles.separator} />
+            <Separator className={categoryStyles.separator} />
 
-        <EditProfile/>
+            <EditProfile />
 
-        <b className={categoryStyles.header}>
-            {t("account.manageAccount.title")}
-        </b>
+            <b className={categoryStyles.header}>{t("account.manageAccount.title")}</b>
 
-        <Separator className={categoryStyles.separator} />
+            <Separator className={categoryStyles.separator} />
 
-        <ManageAccount/>
-    </div>;
+            <ManageAccount />
+        </div>
+    );
 }
 
 export default Account;

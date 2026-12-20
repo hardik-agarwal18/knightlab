@@ -10,11 +10,11 @@ import getAuth from "@/lib/auth";
  * when a request is handled so dotenv configuration has already been loaded.
  */
 export function getSecureCookieOptions(): CookieOptions {
-  return {
-    httpOnly: true,
-    sameSite: "strict",
-    secure: process.env.NODE_ENV !== "development",
-  };
+    return {
+        httpOnly: true,
+        sameSite: "strict",
+        secure: process.env.NODE_ENV !== "development",
+    };
 }
 
 /**
@@ -22,19 +22,17 @@ export function getSecureCookieOptions(): CookieOptions {
  * `req.session` and `req.user` upon successful authentication.
  */
 export function accountAuthenticator(redirect = false): RequestHandler {
-  return async (req, res, next) => {
-    const ticket = await getAuth().api.getSession({
-      headers: fromNodeHeaders(req.headers),
-    });
+    return async (req, res, next) => {
+        const ticket = await getAuth().api.getSession({
+            headers: fromNodeHeaders(req.headers),
+        });
 
-    if (!ticket)
-      return redirect
-        ? res.redirect("/signin")
-        : res.sendStatus(StatusCodes.UNAUTHORIZED);
+        if (!ticket)
+            return redirect ? res.redirect("/signin") : res.sendStatus(StatusCodes.UNAUTHORIZED);
 
-    req.session = ticket.session;
-    req.user = ticket.user;
+        req.session = ticket.session;
+        req.user = ticket.user;
 
-    next();
-  };
+        next();
+    };
 }

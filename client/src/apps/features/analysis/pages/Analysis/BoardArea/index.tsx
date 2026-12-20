@@ -18,11 +18,7 @@ function BoardArea() {
     const settings = useSettingsStore(state => state.settings.analysis);
     const theme = useSettingsStore(state => state.settings.themes);
 
-    const {
-        analysisGame,
-        gameAnalysisOpen,
-        setGameAnalysisOpen
-    } = useAnalysisGameStore();
+    const { analysisGame, gameAnalysisOpen, setGameAnalysisOpen } = useAnalysisGameStore();
 
     const setActiveTab = useAnalysisTabStore(state => state.setActiveTab);
 
@@ -31,7 +27,7 @@ function BoardArea() {
         setCurrentStateTreeNode,
         dispatchCurrentNodeUpdate,
         autoplayEnabled,
-        boardFlipped
+        boardFlipped,
     } = useAnalysisBoardStore();
 
     const evaluation = useEvaluation();
@@ -55,26 +51,28 @@ function BoardArea() {
         return true;
     }
 
-    return <Board
-        className={styles.board}
-        style={{
-            maxWidth: `calc(100vh - ${evaluation ? 195 : 235}px)`
-        }}
-        profileClassName={styles.boardProfile}
-        whiteProfile={analysisGame.players.white}
-        blackProfile={analysisGame.players.black}
-        theme={{
-            lightSquareColour: theme.board.lightSquareColour,
-            darkSquareColour: theme.board.darkSquareColour
-        }}
-        node={currentStateTreeNode}
-        flipped={boardFlipped}
-        evaluation={evaluation}
-        arrows={suggestionArrows}
-        piecesDraggable={!autoplayEnabled}
-        enableClassifications={!settings.classifications.hide}
-        onAddMove={addMove}
-    />;
+    return (
+        <Board
+            className={styles.board}
+            style={{
+                maxWidth: `calc(100vh - ${evaluation ? 195 : 235}px)`,
+            }}
+            profileClassName={styles.boardProfile}
+            whiteProfile={analysisGame.players.white}
+            blackProfile={analysisGame.players.black}
+            theme={{
+                lightSquareColour: theme.board.lightSquareColour,
+                darkSquareColour: theme.board.darkSquareColour,
+            }}
+            node={currentStateTreeNode}
+            flipped={boardFlipped}
+            evaluation={evaluation}
+            arrows={suggestionArrows}
+            piecesDraggable={!autoplayEnabled}
+            enableClassifications={!settings.classifications.hide}
+            onAddMove={addMove}
+        />
+    );
 }
 
 export default BoardArea;

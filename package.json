@@ -10,11 +10,14 @@
         "bbuild": "npm run build -w shared && npm run build -w server",
         "dev": "npm run build && npm start",
         "lint": "eslint .",
-        "check": "npm run check --workspaces --if-present"
+        "check": "npm run check --workspaces --if-present",
+        "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,css,scss,md,yml,yaml}\"",
+        "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,json,css,scss,md,yml,yaml}\""
     },
     "devDependencies": {
         "@stylistic/eslint-plugin-ts": "^2.1.0",
         "eslint": "^8.57.1",
+        "prettier": "^3.10.3",
         "typescript": "^5.4.5",
         "typescript-eslint": "^7.12.0",
         "webpack-bundle-analyzer": "^4.10.2"

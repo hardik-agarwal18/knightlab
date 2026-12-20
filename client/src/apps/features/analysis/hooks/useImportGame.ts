@@ -6,10 +6,7 @@ import useGameSelector, { SelectedGame } from "@/hooks/useGameSelector";
 import useAnalysisGameStore from "@analysis/stores/AnalysisGameStore";
 import useAnalysisBoardStore from "@analysis/stores/AnalysisBoardStore";
 import parseStateTree from "shared/lib/stateTree/parse";
-import {
-    getChessComProfileImages,
-    isGameFromChessCom
-} from "@/lib/profileImages";
+import { getChessComProfileImages, isGameFromChessCom } from "@/lib/profileImages";
 import getChessComGames from "@/lib/games/chessCom";
 import getLichessGames from "@/lib/games/lichess";
 import parsePgn from "@/lib/games/pgn";
@@ -18,22 +15,15 @@ import parseFenString from "@/lib/games/fen";
 const messages = {
     fetchingLatest: "gameSelector.statusMessages.fetchingLatest",
     noGameSelected: "gameSelector.errors.noGameSelected",
-    invalidGame: "gameSelector.errors.invalidGame"
+    invalidGame: "gameSelector.errors.invalidGame",
 };
 
 function useImportGame() {
     const { t } = useTranslation("analysis");
 
-    const {
-        selectedGame,
-        savedGameSource,
-        savedCurrentFieldInput
-    } = useGameSelector();
+    const { selectedGame, savedGameSource, savedCurrentFieldInput } = useGameSelector();
 
-    const {
-        setAnalysisGame,
-        setGameAnalysisOpen
-    } = useAnalysisGameStore();
+    const { setAnalysisGame, setGameAnalysisOpen } = useAnalysisGameStore();
 
     const { setCurrentStateTreeNode } = useAnalysisBoardStore();
 
@@ -57,33 +47,30 @@ function useImportGame() {
         return null;
     }
 
-    async function importSelectedGame(
-        onStatusMessage?: (message?: string) => void
-    ) {
+    async function importSelectedGame(onStatusMessage?: (message?: string) => void) {
         let importedGame = convertSelectedGame(selectedGame);
 
         if (!importedGame) {
-            if (
-                savedGameSource.selectorButton
-                != GameSelectorButton.SEARCH_GAMES
-            ) throw new Error(t(messages.noGameSelected));
+            if (savedGameSource.selectorButton != GameSelectorButton.SEARCH_GAMES)
+                throw new Error(t(messages.noGameSelected));
 
             onStatusMessage?.(t(messages.fetchingLatest));
 
             const date = new Date();
 
             try {
-                var gamesResponse = savedGameSource.key == GameSource.CHESS_COM.key
-                    ? await getChessComGames(
-                        savedCurrentFieldInput,
-                        date.getMonth() + 1,
-                        date.getFullYear()
-                    )
-                    : await getLichessGames(
-                        savedCurrentFieldInput,
-                        date.getMonth() + 1,
-                        date.getFullYear()
-                    );
+                var gamesResponse =
+                    savedGameSource.key == GameSource.CHESS_COM.key
+                        ? await getChessComGames(
+                              savedCurrentFieldInput,
+                              date.getMonth() + 1,
+                              date.getFullYear(),
+                          )
+                        : await getLichessGames(
+                              savedCurrentFieldInput,
+                              date.getMonth() + 1,
+                              date.getFullYear(),
+                          );
             } catch (err) {
                 throw new Error(t((err as Error).message));
             } finally {
@@ -100,7 +87,7 @@ function useImportGame() {
         // Set analysis game to the selected one
         const analysisGame: AnalysedGame = {
             ...importedGame!,
-            stateTree: parseStateTree(importedGame!)
+            stateTree: parseStateTree(importedGame!),
         };
 
         setAnalysisGame(analysisGame);

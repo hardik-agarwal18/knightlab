@@ -13,19 +13,13 @@ import iconInterfaceExpandarrow from "@assets/img/interface/expand_arrow.svg";
 function EngineLine({ line }: EngineLineProps) {
     const { t } = useTranslation("analysis");
 
-    const {
-        currentStateTreeNode,
-        setCurrentStateTreeNode
-    } = useAnalysisBoardStore();
+    const { currentStateTreeNode, setCurrentStateTreeNode } = useAnalysisBoardStore();
 
-    const [ expanded, setExpanded ] = useState(false);
+    const [expanded, setExpanded] = useState(false);
 
     const engineLineRef = useRef<HTMLDivElement>(null);
 
-    useEffect(
-        () => setExpanded(false),
-        [currentStateTreeNode]
-    );
+    useEffect(() => setExpanded(false), [currentStateTreeNode]);
 
     function traverseToLineMove(targetIndex: number) {
         let currentNode = currentStateTreeNode;
@@ -39,56 +33,47 @@ function EngineLine({ line }: EngineLineProps) {
         playBoardSound(currentNode);
     }
 
-    return <div
-        className={styles.engineLine}
-        style={{
-            height: expanded ? engineLineRef.current?.scrollHeight : "25px"
-        }}
-        ref={engineLineRef}
-    >
-        <span
-            className={styles.evaluation}
+    return (
+        <div
+            className={styles.engineLine}
             style={{
-                backgroundColor: line.evaluation.value >= 0
-                    ? "#fff" : "#0c0c0c",
-                color: line.evaluation.value >= 0
-                    ? "#0c0c0c" : "#fff"
+                height: expanded ? engineLineRef.current?.scrollHeight : "25px",
             }}
+            ref={engineLineRef}
         >
-            {
-                line.evaluation.type == "centipawn"
+            <span
+                className={styles.evaluation}
+                style={{
+                    backgroundColor: line.evaluation.value >= 0 ? "#fff" : "#0c0c0c",
+                    color: line.evaluation.value >= 0 ? "#0c0c0c" : "#fff",
+                }}
+            >
+                {line.evaluation.type == "centipawn"
                     ? Math.abs(line.evaluation.value / 100).toFixed(2)
-                    : (
-                        line.evaluation.value == 0
-                            ? t("realtimeEngine.checkmate")
-                            : `M${Math.abs(line.evaluation.value)}`
-                    )
-            }
-        </span>
+                    : line.evaluation.value == 0
+                      ? t("realtimeEngine.checkmate")
+                      : `M${Math.abs(line.evaluation.value)}`}
+            </span>
 
-        {
-            line.moves.map((move, index) => (
-                <span
-                    className={styles.lineMove}
-                    onClick={() => traverseToLineMove(index)}
-                >
+            {line.moves.map((move, index) => (
+                <span className={styles.lineMove} onClick={() => traverseToLineMove(index)}>
                     {move.san}
                 </span>
-            ))
-        }
+            ))}
 
-        <div className={styles.expandArrowContainer}>
-            <img
-                className={styles.expandArrow}
-                src={iconInterfaceExpandarrow}
-                width={20}
-                onClick={() => setExpanded(!expanded)}
-                style={{
-                    transform: expanded ? "rotate(180deg)" : "rotate(0deg)"
-                }}
-            />
+            <div className={styles.expandArrowContainer}>
+                <img
+                    className={styles.expandArrow}
+                    src={iconInterfaceExpandarrow}
+                    width={20}
+                    onClick={() => setExpanded(!expanded)}
+                    style={{
+                        transform: expanded ? "rotate(180deg)" : "rotate(0deg)",
+                    }}
+                />
+            </div>
         </div>
-    </div>;
+    );
 }
 
 export default EngineLine;

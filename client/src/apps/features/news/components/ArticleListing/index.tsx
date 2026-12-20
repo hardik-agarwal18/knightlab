@@ -20,92 +20,92 @@ function ArticleListing({ article, editable }: ArticleListingProps) {
 
     const url = useLocation();
 
-    const [ deleteConfirmOpen, setDeleteConfirmOpen ] = useState(false);
+    const [deleteConfirmOpen, setDeleteConfirmOpen] = useState(false);
 
     async function deleteArticle() {
         await fetch("/internal/news/delete", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
-                id: article.id
-            })
+                id: article.id,
+            }),
         });
 
         queryClient.refetchQueries({
-            queryKey: ["newsArticles"]
+            queryKey: ["newsArticles"],
         });
     }
 
-    return <div
-        className={styles.wrapper}
-        onClick={() => {
-            if (url.pathname.startsWith("/news")) {
-                navigate(`/news/${article.id}`);
-            } else {
-                location.href = `/news/${article.id}`;
-            }
-        }}
-    >
-        <div className={styles.thumbnailContainer}>
-            {article.thumbnail
-                ? <img
-                    className={styles.thumbnail}
-                    src={article.thumbnail}
-                />
-                : <img
-                    src={iconLogo}
-                    style={{
-                        width: "25%",
-                        filter: "brightness(0.3)"
-                    }}
-                />
-            }
-        </div>
-
-        <span className={styles.articleTitle}>
-            {article.title}
-        </span>
-
-        <span className={styles.date}>
-            {formatDate(new Date(article.timestamp))}
-        </span>
-
-        <span
-            className={styles.tag}
-            style={{
-                backgroundColor: `${article.tag.colour}4c`,
-                borderColor: `${article.tag.colour}ab`
+    return (
+        <div
+            className={styles.wrapper}
+            onClick={() => {
+                if (url.pathname.startsWith("/news")) {
+                    navigate(`/news/${article.id}`);
+                } else {
+                    location.href = `/news/${article.id}`;
+                }
             }}
         >
-            {article.tag.name}
-        </span>
+            <div className={styles.thumbnailContainer}>
+                {article.thumbnail ? (
+                    <img className={styles.thumbnail} src={article.thumbnail} />
+                ) : (
+                    <img
+                        src={iconLogo}
+                        style={{
+                            width: "25%",
+                            filter: "brightness(0.3)",
+                        }}
+                    />
+                )}
+            </div>
 
-        {editable && <div className={styles.toolbar}>
-            <Button
-                icon={iconInterfaceDelete}
-                onClick={event => {
-                    event.stopPropagation();
-                    setDeleteConfirmOpen(true);
+            <span className={styles.articleTitle}>{article.title}</span>
+
+            <span className={styles.date}>{formatDate(new Date(article.timestamp))}</span>
+
+            <span
+                className={styles.tag}
+                style={{
+                    backgroundColor: `${article.tag.colour}4c`,
+                    borderColor: `${article.tag.colour}ab`,
                 }}
-            />
+            >
+                {article.tag.name}
+            </span>
 
-            <Button
-                icon={iconInterfaceEdit}
-                onClick={event => {
-                    event.stopPropagation();
-                    navigate(`/internal/dashboard/news/edit?id=${article.id}`);
-                }}
-            />
-        </div>}
+            {editable && (
+                <div className={styles.toolbar}>
+                    <Button
+                        icon={iconInterfaceDelete}
+                        onClick={event => {
+                            event.stopPropagation();
+                            setDeleteConfirmOpen(true);
+                        }}
+                    />
 
-        {deleteConfirmOpen && <ConfirmDialog
-            onClose={() => setDeleteConfirmOpen(false)}
-            onConfirm={deleteArticle}
-            dangerAction
-        >
-            Are you sure you want to delete this news post?
-        </ConfirmDialog>}
-    </div>;
+                    <Button
+                        icon={iconInterfaceEdit}
+                        onClick={event => {
+                            event.stopPropagation();
+                            navigate(`/internal/dashboard/news/edit?id=${article.id}`);
+                        }}
+                    />
+                </div>
+            )}
+
+            {deleteConfirmOpen && (
+                <ConfirmDialog
+                    onClose={() => setDeleteConfirmOpen(false)}
+                    onConfirm={deleteArticle}
+                    dangerAction
+                >
+                    Are you sure you want to delete this news post?
+                </ConfirmDialog>
+            )}
+        </div>
+    );
 }
 
 export default ArticleListing;

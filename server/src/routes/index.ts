@@ -7,11 +7,6 @@ import internalRouter from "./internal";
 
 const router = Router();
 
-router.use("/",
-    internalRouter,
-    apiRouter,
-    authRouter,
-    pagesRouter
-);
+router.use("/", internalRouter, apiRouter, authRouter, pagesRouter);
 
 export default router;

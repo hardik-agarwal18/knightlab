@@ -17,71 +17,65 @@ import iconIconsSettings from "@assets/img/icons/settings.png";
 function Sidebar({ style, onClose }: SidebarProps) {
     const { t } = useTranslation("common");
 
-    return <div
-        className={styles.sidebar}
-        style={style}
-        onClick={event => event.stopPropagation()}
-    >
-        <div className={styles.titleSection}>
-            <img
-                className={styles.closeButton}
-                src={iconInterfaceClose}
-                onClick={onClose}
-            />
+    return (
+        <div className={styles.sidebar} style={style} onClick={event => event.stopPropagation()}>
+            <div className={styles.titleSection}>
+                <img className={styles.closeButton} src={iconInterfaceClose} onClick={onClose} />
 
-            <Typography className={styles.title} includeIcon/>
-        </div>
-
-        <div style={{ padding: "0 10px" }}>
-            <Separator style={{ margin: 0 }} />
-        </div>
-
-        <div className={styles.tabs}>
-            <div className={styles.tabSection}>
-                <SidebarTab
-                    url="/analysis" 
-                    icon={iconIconsAnalysis}
-                    style={{ width: "100%" }}
-                >
-                    {t("sidebar.analysis")}
-                </SidebarTab>
-
-                <SidebarTab
-                    url="/archive" 
-                    icon={iconIconsArchive} 
-                    iconSize="20px"
-                    style={{ width: "100%" }}
-                >
-                    {t("sidebar.archive")}
-                </SidebarTab>
-
-                <SidebarTab url="/dashboard" style={{ width: "100%" }}>Dashboard</SidebarTab>
-                <SidebarTab url="/training" style={{ width: "100%" }}>Tactical training</SidebarTab>
-                <SidebarTab url="/openings" style={{ width: "100%" }}>Opening explorer</SidebarTab>
-                <SidebarTab url="/progress" style={{ width: "100%" }}>Progress & insights</SidebarTab>
-                <SidebarTab url="/play" style={{ width: "100%" }}>Local play</SidebarTab>
-                <SidebarTab url="/online" style={{ width: "100%" }}>Online challenge</SidebarTab>
-
-                <SidebarTab
-                    url="/news"
-                    icon={iconIconsNews}
-                    style={{ width: "100%" }}
-                >
-                    {t("sidebar.news")}
-                </SidebarTab>
+                <Typography className={styles.title} includeIcon />
             </div>
 
-            <div className={styles.tabSection}>
-                <SidebarTab
-                    url="/settings"
-                    icon={iconIconsSettings}
-                    style={{ width: "100%" }}
-                >
-                    {t("settings")}
-                </SidebarTab>
+            <div style={{ padding: "0 10px" }}>
+                <Separator style={{ margin: 0 }} />
+            </div>
+
+            <div className={styles.tabs}>
+                <div className={styles.tabSection}>
+                    <SidebarTab url="/analysis" icon={iconIconsAnalysis} style={{ width: "100%" }}>
+                        {t("sidebar.analysis")}
+                    </SidebarTab>
+
+                    <SidebarTab
+                        url="/archive"
+                        icon={iconIconsArchive}
+                        iconSize="20px"
+                        style={{ width: "100%" }}
+                    >
+                        {t("sidebar.archive")}
+                    </SidebarTab>
+
+                    <SidebarTab url="/dashboard" style={{ width: "100%" }}>
+                        Dashboard
+                    </SidebarTab>
+                    <SidebarTab url="/training" style={{ width: "100%" }}>
+                        Tactical training
+                    </SidebarTab>
+                    <SidebarTab url="/openings" style={{ width: "100%" }}>
+                        Opening explorer
+                    </SidebarTab>
+                    <SidebarTab url="/progress" style={{ width: "100%" }}>
+                        Progress & insights
+                    </SidebarTab>
+                    <SidebarTab url="/play" style={{ width: "100%" }}>
+                        Local play
+                    </SidebarTab>
+                    <SidebarTab url="/online" style={{ width: "100%" }}>
+                        Online challenge
+                    </SidebarTab>
+
+                    <SidebarTab url="/news" icon={iconIconsNews} style={{ width: "100%" }}>
+                        {t("sidebar.news")}
+                    </SidebarTab>
+                </div>
+
+                <div className={styles.tabSection}>
+                    <SidebarTab url="/settings" icon={iconIconsSettings} style={{ width: "100%" }}>
+                        {t("settings")}
+                    </SidebarTab>
+                </div>
             </div>
         </div>
-    </div>;
+    );
 }
 
 export default Sidebar;

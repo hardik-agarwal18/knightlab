@@ -17,41 +17,35 @@ const ArticleEditor = lazy(() => import("./pages/news/ArticleEditor"));
 import "../../i18n";
 import "@/index.css";
 
-const root = ReactDOM.createRoot(
-    document.querySelector(".root")!
-);
+const root = ReactDOM.createRoot(document.querySelector(".root")!);
 
 const queryClient = new QueryClient();
 
 function App() {
-    return <QueryClientProvider client={queryClient}>
-        <BrowserRouter>
-            <Suspense fallback={
-                <LoadingPlaceholder style={{ height: "100vh" }} />
-            }>
-                <Routes>
-                    <Route path="/internal/login" element={<Login/>} />
+    return (
+        <QueryClientProvider client={queryClient}>
+            <BrowserRouter>
+                <Suspense fallback={<LoadingPlaceholder style={{ height: "100vh" }} />}>
+                    <Routes>
+                        <Route path="/internal/login" element={<Login />} />
 
-                    <Route path="/internal/dashboard" element={<Dashboard/>}>
-                        <Route index element={
-                            <Navigate to="/internal/dashboard/news"/>
-                        }/>
+                        <Route path="/internal/dashboard" element={<Dashboard />}>
+                            <Route index element={<Navigate to="/internal/dashboard/news" />} />
 
-                        <Route path="announcement" element={<AnnouncementEditor/>} />
+                            <Route path="announcement" element={<AnnouncementEditor />} />
 
-                        <Route path="news" element={<ArticleList/>} />
-                        <Route path="news/edit" element={<ArticleEditor/>} />
-                    </Route>
+                            <Route path="news" element={<ArticleList />} />
+                            <Route path="news/edit" element={<ArticleEditor />} />
+                        </Route>
 
-                    <Route path="/internal" element={
-                        <Navigate to={"/internal/login"} />
-                    }/>
-                </Routes>
+                        <Route path="/internal" element={<Navigate to={"/internal/login"} />} />
+                    </Routes>
 
-                <ToastContainer/>
-            </Suspense>
-        </BrowserRouter>
-    </QueryClientProvider>;
+                    <ToastContainer />
+                </Suspense>
+            </BrowserRouter>
+        </QueryClientProvider>
+    );
 }
 
-root.render(<App/>);
+root.render(<App />);

@@ -11,31 +11,27 @@ function BugReporting() {
 
     const { settings, setSettings } = useSettingsStore();
 
-    return <div className={categoryStyles.wrapper}>
-        <b className={categoryStyles.header}>
-            {t("bugReporting.bugReportingMode")}
-        </b>
+    return (
+        <div className={categoryStyles.wrapper}>
+            <b className={categoryStyles.header}>{t("bugReporting.bugReportingMode")}</b>
 
-        <span style={{ color: "gray" }}>
-            {t("bugReporting.bugReportingModeDescription")}
-        </span>
+            <span style={{ color: "gray" }}>{t("bugReporting.bugReportingModeDescription")}</span>
 
-        <div className={categoryStyles.setting}>
-            <span>
-                {t("bugReporting.bugReportingMode")}
-            </span>
+            <div className={categoryStyles.setting}>
+                <span>{t("bugReporting.bugReportingMode")}</span>
 
-            <SwitchSetting
-                defaultChecked={settings.bugReportingMode}
-                onChange={checked => (
-                    setSettings(draft => {
-                        draft.bugReportingMode = checked;
-                        return draft;
-                    })
-                )}
-            />
+                <SwitchSetting
+                    defaultChecked={settings.bugReportingMode}
+                    onChange={checked =>
+                        setSettings(draft => {
+                            draft.bugReportingMode = checked;
+                            return draft;
+                        })
+                    }
+                />
+            </div>
         </div>
-    </div>;
+    );
 }
 
 export default BugReporting;

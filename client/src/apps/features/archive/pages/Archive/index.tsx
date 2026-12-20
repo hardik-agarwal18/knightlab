@@ -20,7 +20,11 @@ import iconDelete from "@assets/img/interface/delete.svg";
 function Archive() {
     const { t } = useTranslation(["otherPages", "common"]);
 
-    const { data: archive, status, refetch } = useQuery({
+    const {
+        data: archive,
+        status,
+        refetch,
+    } = useQuery({
         queryKey: ["archive"],
         queryFn: async () => {
             const response = await getArchivedGames();
@@ -29,103 +33,99 @@ function Archive() {
             return response.games;
         },
         refetchOnWindowFocus: false,
-        retry: false
+        retry: false,
     });
 
-    const [ selectedGameIds, setSelectedGameIds ] = useState<string[]>([]);
+    const [selectedGameIds, setSelectedGameIds] = useState<string[]>([]);
 
-    const [ deleteDialogOpen, setDeleteDialogOpen ] = useState(false);
+    const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
 
-    return <div className={styles.wrapper}>
-        <div className={styles.toolbar}>
-            <div className={styles.toolbarLeft}>
-                <span className={styles.title}>
-                    <img src={iconArchive} height={24} />
-
-                    {t("archive.title") + " "}
-                    
-                    ({archive ? Object.keys(archive).length : "..."})
-                </span>
-
-                {archive && selectedGameIds.length > 0
-                    && <span className={styles.selection}>
-                        {t("archive.selected", {
-                            amount: selectedGameIds.length
-                        })}
-
-                        <a onClick={() => setSelectedGameIds(
-                            Object.keys(archive)
-                        )}>
-                            {t("archive.selectAll")}
-                        </a>
+    return (
+        <div className={styles.wrapper}>
+            <div className={styles.toolbar}>
+                <div className={styles.toolbarLeft}>
+                    <span className={styles.title}>
+                        <img src={iconArchive} height={24} />
+                        {t("archive.title") + " "}({archive ? Object.keys(archive).length : "..."})
                     </span>
-                }
+
+                    {archive && selectedGameIds.length > 0 && (
+                        <span className={styles.selection}>
+                            {t("archive.selected", {
+                                amount: selectedGameIds.length,
+                            })}
+
+                            <a onClick={() => setSelectedGameIds(Object.keys(archive))}>
+                                {t("archive.selectAll")}
+                            </a>
+                        </span>
+                    )}
+                </div>
+
+                {selectedGameIds.length > 0 && (
+                    <div className={styles.toolbarRight}>
+                        <Button onClick={() => setSelectedGameIds([])}>
+                            {t("cancel", { ns: "common" })}
+                        </Button>
+
+                        <Button
+                            style={{
+                                backgroundColor: ButtonColour.RED,
+                                padding: "8px",
+                            }}
+                            icon={iconDelete}
+                            iconSize="28px"
+                            onClick={() => setDeleteDialogOpen(true)}
+                        />
+                    </div>
+                )}
             </div>
 
-            {selectedGameIds.length > 0 &&
-                <div className={styles.toolbarRight}>
-                    <Button onClick={() => setSelectedGameIds([])}>
-                        {t("cancel", { ns: "common" })}
-                    </Button>
+            <Separator />
 
-                    <Button
-                        style={{
-                            backgroundColor: ButtonColour.RED,
-                            padding: "8px"
-                        }}
-                        icon={iconDelete}
-                        iconSize="28px"
-                        onClick={() => setDeleteDialogOpen(true)}
-                    />
-                </div>
-            }
-        </div>
+            {status == "error" && <LogMessage>{t("archive.error")}</LogMessage>}
 
-        <Separator/>
+            {status == "pending" && <LoadingPlaceholder />}
 
-        {status == "error" && <LogMessage>
-            {t("archive.error")}
-        </LogMessage>}
+            <div className={styles.games}>
+                {archive &&
+                    Object.entries(archive).map(([id, game]) => (
+                        <GameListing
+                            style={{ justifyContent: "start" }}
+                            game={game}
+                            selected={selectedGameIds.includes(id)}
+                            onClick={() => (location.href = `/analysis?game=${id}`)}
+                            onSelect={selected => {
+                                if (selected) return setSelectedGameIds([...selectedGameIds, id]);
 
-        {status == "pending" && <LoadingPlaceholder/>}
+                                setSelectedGameIds(
+                                    selectedGameIds.filter(selectedId => selectedId != id),
+                                );
+                            }}
+                        />
+                    ))}
+            </div>
 
-        <div className={styles.games}>
-            {archive && Object.entries(archive).map(
-                ([ id, game ]) => <GameListing
-                    style={{ justifyContent: "start" }}
-                    game={game}
-                    selected={selectedGameIds.includes(id)}
-                    onClick={() => location.href = `/analysis?game=${id}`}
-                    onSelect={selected => {
-                        if (selected) return setSelectedGameIds([
-                            ...selectedGameIds, id
-                        ]);
+            {deleteDialogOpen && (
+                <ConfirmDialog
+                    onClose={() => setDeleteDialogOpen(false)}
+                    onConfirm={async () => {
+                        await deleteArchivedGames(selectedGameIds);
+                        await refetch();
 
-                        setSelectedGameIds(selectedGameIds.filter(
-                            selectedId => selectedId != id
-                        ));
+                        setSelectedGameIds([]);
                     }}
-                />
+                    dangerAction
+                >
+                    <span style={{ color: "white" }}>
+                        {t("archive.deleteConfirm", {
+                            amount: selectedGameIds.length,
+                        })}
+                    </span>
+                </ConfirmDialog>
             )}
         </div>
-
-        {deleteDialogOpen && <ConfirmDialog
-            onClose={() => setDeleteDialogOpen(false)}
-            onConfirm={async () => {
-                await deleteArchivedGames(selectedGameIds);
-                await refetch();
-
-                setSelectedGameIds([]);
-            }}
-            dangerAction
-        >
-            <span style={{ color: "white" }}>
-                {t("archive.deleteConfirm", {
-                    amount: selectedGameIds.length
-                })}
-            </span>
-        </ConfirmDialog>}
-    </div>;
+    );
 }
 
 export default Archive;

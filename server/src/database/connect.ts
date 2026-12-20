@@ -9,28 +9,24 @@ async function initialiseIndexes() {
 
     await db.collection(Collection.ANALYSIS_SESSIONS).createIndex(
         { createdAt: 1 },
-        { expireAfterSeconds: 14400 } // 4 hours
+        { expireAfterSeconds: 14400 }, // 4 hours
     );
 
-    await db.collection(Collection.ARCHIVED_GAMES)
-        .createIndex({ userId: 1 });
+    await db.collection(Collection.ARCHIVED_GAMES).createIndex({ userId: 1 });
 
     // Remove expired invite rooms automatically; request handlers also enforce expiry.
-    await db.collection(Collection.CHESS_ROOMS).createIndex(
-        { expiresAt: 1 },
-        { expireAfterSeconds: 0 }
-    );
+    await db
+        .collection(Collection.CHESS_ROOMS)
+        .createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 });
 }
 
 async function connectDatabase() {
     const first = cluster.worker?.id == 1;
 
     try {
-        await mongoose.connect(
-            process.env.DATABASE_URI || "mongodb://database/knightlab"
-        );
+        await mongoose.connect(process.env.DATABASE_URI || "mongodb://database/knightlab");
         await initialiseIndexes();
-        
+
         if (first) console.log("database connected successfully.");
     } catch (err) {
         if (!first) return;

@@ -7,10 +7,7 @@ const router = Router();
 const articlesPerPage = 10;
 
 router.get("/news/pages", async (req, res) => {
-    const pageCount = Math.ceil(
-        await NewsArticle.countDocuments()
-        / articlesPerPage
-    );
+    const pageCount = Math.ceil((await NewsArticle.countDocuments()) / articlesPerPage);
 
     res.json(pageCount);
 });

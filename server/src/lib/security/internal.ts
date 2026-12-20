@@ -11,14 +11,13 @@ function internalAuthenticator(redirect = false): RequestHandler {
     }
 
     return async (req, res, next) => {
-        if (req.originalUrl.startsWith("/internal/login"))
-            return next();
+        if (req.originalUrl.startsWith("/internal/login")) return next();
 
         const internalToken = req.cookies[Cookie.INTERNAL_SESSION_TOKEN];
         if (typeof internalToken != "string") return reject(res);
 
         const session = await InternalSession.findOne({
-            token: internalToken
+            token: internalToken,
         });
 
         if (!session) return reject(res);

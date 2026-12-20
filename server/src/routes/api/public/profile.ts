@@ -8,7 +8,7 @@ const router = Router();
 
 router.get("/profile/:username", async (req, res) => {
     const user = await User.findOne({
-        username: req.params.username
+        username: req.params.username,
     }).lean();
 
     if (!user?.username) {
@@ -19,7 +19,7 @@ router.get("/profile/:username", async (req, res) => {
         displayName: user.name,
         username: user.username,
         roles: user.roles,
-        createdAt: user.createdAt.toISOString()
+        createdAt: user.createdAt.toISOString(),
     } satisfies UserProfile);
 });
 

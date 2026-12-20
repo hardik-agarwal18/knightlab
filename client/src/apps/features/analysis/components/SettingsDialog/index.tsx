@@ -15,29 +15,23 @@ import iconIconsEngine from "@assets/img/icons/engine.png";
 function SettingsDialog({ onClose }: SettingsDialogProps) {
     const { t } = useTranslation("analysis");
 
-    return <Dialog
-        className={styles.settingsDialog}
-        onClose={onClose}
-    >
-        <div className={styles.header} style={{ paddingRight: "50px" }}>
-            <img
-                src={iconIconsEngine}
-                height={30}
-            />
+    return (
+        <Dialog className={styles.settingsDialog} onClose={onClose}>
+            <div className={styles.header} style={{ paddingRight: "50px" }}>
+                <img src={iconIconsEngine} height={30} />
 
-            <span style={{ fontFamily: "Nunito" }}>
-                {t("settings.title")}
-            </span>
-        </div>
+                <span style={{ fontFamily: "Nunito" }}>{t("settings.title")}</span>
+            </div>
 
-        <div className={styles.content}>
-            <EngineOptionsArea/>
+            <div className={styles.content}>
+                <EngineOptionsArea />
 
-            <ClassificationOptionsArea/>
+                <ClassificationOptionsArea />
 
-            <OtherOptionsArea/>
-        </div>
-    </Dialog>;
+                <OtherOptionsArea />
+            </div>
+        </Dialog>
+    );
 }
 
 export default SettingsDialog;

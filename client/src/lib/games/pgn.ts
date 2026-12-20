@@ -23,15 +23,14 @@ function parsePgn(pgn: string): Game {
 
     const headers = game.tags as any;
 
-    const variant = headers["Variant"] == "Chess960"
-        ? Variant.CHESS960 : Variant.STANDARD;
+    const variant = headers["Variant"] == "Chess960" ? Variant.CHESS960 : Variant.STANDARD;
 
-    const initialPosition = (headers["FEN"] && validateFen(headers["FEN"]).ok)
-        ? headers["FEN"] : STARTING_FEN;
+    const initialPosition =
+        headers["FEN"] && validateFen(headers["FEN"]).ok ? headers["FEN"] : STARTING_FEN;
 
     const ratings = {
         white: parseInt(headers["WhiteElo"] || ""),
-        black: parseInt(headers["BlackElo"] || "")
+        black: parseInt(headers["BlackElo"] || ""),
     };
 
     return {
@@ -42,24 +41,18 @@ function parsePgn(pgn: string): Game {
                 title: headers["WhiteTitle"],
                 rating: isNaN(ratings.white) ? undefined : ratings.white,
                 image: headers["WhiteUrl"],
-                result: parseResultString(
-                    headers["Result"],
-                    PieceColour.WHITE
-                )
+                result: parseResultString(headers["Result"], PieceColour.WHITE),
             },
             black: {
                 username: headers["Black"] || "Black",
                 title: headers["BlackTitle"],
                 rating: isNaN(ratings.black) ? undefined : ratings.black,
                 image: headers["BlackUrl"],
-                result: parseResultString(
-                    headers["Result"],
-                    PieceColour.BLACK
-                )
-            }
+                result: parseResultString(headers["Result"], PieceColour.BLACK),
+            },
         },
         variant: variant,
-        initialPosition: initialPosition
+        initialPosition: initialPosition,
     };
 }
 

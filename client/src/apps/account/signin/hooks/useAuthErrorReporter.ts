@@ -5,12 +5,10 @@ import { useTranslation } from "react-i18next";
 import accountErrors from "shared/constants/account/errors";
 import StatusMessage from "@/components/common/LogMessage/StatusMessage";
 
-function useAuthErrorReporter(
-    onStatusMessage: (statusMessage: StatusMessage) => void
-) {
+function useAuthErrorReporter(onStatusMessage: (statusMessage: StatusMessage) => void) {
     const { t } = useTranslation("common");
 
-    const [ searchParams ] = useSearchParams();
+    const [searchParams] = useSearchParams();
 
     useEffect(() => {
         // Attempting to login to social when email already exists
@@ -18,7 +16,7 @@ function useAuthErrorReporter(
 
         onStatusMessage({
             theme: "error",
-            message: t(accountErrors.EMAIL_TAKEN.message)
+            message: t(accountErrors.EMAIL_TAKEN.message),
         });
     }, []);
 }

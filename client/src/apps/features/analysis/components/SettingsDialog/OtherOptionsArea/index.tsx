@@ -12,35 +12,35 @@ function OtherOptionsArea() {
 
     const { settings, setSettings } = useSettingsStore();
 
-    return <>
-        <span className={styles.header}>
-            {t("settings.other.title")}
-        </span>
+    return (
+        <>
+            <span className={styles.header}>{t("settings.other.title")}</span>
 
-        <div className={styles.setting}>
-            <span data-tooltip-id="settings-other-simple-notation">
-                {t("settings.other.simpleNotation")}
-            </span>
+            <div className={styles.setting}>
+                <span data-tooltip-id="settings-other-simple-notation">
+                    {t("settings.other.simpleNotation")}
+                </span>
 
-            <Tooltip
-                id="settings-other-simple-notation"
-                delayShow={500}
-                className={styles.settingDescription}
-            >
-                {t("settings.other.descriptions.simpleNotation")}
-            </Tooltip>
+                <Tooltip
+                    id="settings-other-simple-notation"
+                    delayShow={500}
+                    className={styles.settingDescription}
+                >
+                    {t("settings.other.descriptions.simpleNotation")}
+                </Tooltip>
 
-            <SwitchSetting
-                defaultChecked={settings.analysis.simpleNotation}
-                onChange={checked => (
-                    setSettings(draft => {
-                        draft.analysis.simpleNotation = checked;
-                        return draft;
-                    })
-                )}
-            />
-        </div>
-    </>;
+                <SwitchSetting
+                    defaultChecked={settings.analysis.simpleNotation}
+                    onChange={checked =>
+                        setSettings(draft => {
+                            draft.analysis.simpleNotation = checked;
+                            return draft;
+                        })
+                    }
+                />
+            </div>
+        </>
+    );
 }
 
 export default OtherOptionsArea;

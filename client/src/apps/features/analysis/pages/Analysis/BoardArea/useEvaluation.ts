@@ -6,17 +6,13 @@ import useRealtimeEngineStore from "@analysis/stores/RealtimeEngineStore";
 import useSettingsStore from "@/stores/SettingsStore";
 
 function useEvaluation() {
-    const engineEnabled = useSettingsStore(
-        state => state.settings.analysis.engine.enabled
-    );
+    const engineEnabled = useSettingsStore(state => state.settings.analysis.engine.enabled);
 
-    const gameAnalysisOpen = useAnalysisGameStore(
-        state => state.gameAnalysisOpen
-    );
+    const gameAnalysisOpen = useAnalysisGameStore(state => state.gameAnalysisOpen);
 
     const { displayedEngineLines } = useRealtimeEngineStore();
 
-    const [ evaluation, setEvaluation ] = useState(defaultEvaluation);
+    const [evaluation, setEvaluation] = useState(defaultEvaluation);
 
     useEffect(() => {
         const evaluation = displayedEngineLines.at(0)?.evaluation;

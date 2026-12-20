@@ -13,34 +13,30 @@ function Typography({
     iconStyle,
     textClassName,
     textStyle,
-    onClick
+    onClick,
 }: TypographyProps) {
-    return <div
-        className={`${styles.wrapper} ${className}`}
-        style={{ cursor: onClick && "pointer", ...style }}
-        onClick={onClick}
-    >
-        {includeIcon
-            && <img
-                className={iconClassName}
-                style={{ height: 40, ...iconStyle }}
-                src={iconLogo}
-                title="KNIGHTLAB"
-                draggable={false}
-            />
-        }
-
-        <span
-            className={`${styles.title} ${textClassName}`}
-            style={textStyle}
+    return (
+        <div
+            className={`${styles.wrapper} ${className}`}
+            style={{ cursor: onClick && "pointer", ...style }}
+            onClick={onClick}
         >
-            Knight
+            {includeIcon && (
+                <img
+                    className={iconClassName}
+                    style={{ height: 40, ...iconStyle }}
+                    src={iconLogo}
+                    title="KNIGHTLAB"
+                    draggable={false}
+                />
+            )}
 
-            <b style={{ letterSpacing: 0 }}>
-                Lab
-            </b>
-        </span>
-    </div>;
+            <span className={`${styles.title} ${textClassName}`} style={textStyle}>
+                Knight
+                <b style={{ letterSpacing: 0 }}>Lab</b>
+            </span>
+        </div>
+    );
 }
 
 export default Typography;

@@ -14,14 +14,14 @@ import iconLogo from "@assets/img/logo.svg";
 function Login() {
     const navigate = useNavigate();
 
-    const [ password, setPassword ] = useState("");
+    const [password, setPassword] = useState("");
 
-    const [ error, setError ] = useState("");
+    const [error, setError] = useState("");
 
     async function login() {
         const loginResponse = await fetch("/internal/login", {
             method: "POST",
-            body: password
+            body: password,
         });
 
         if (loginResponse.status == StatusCodes.UNAUTHORIZED) {
@@ -33,35 +33,28 @@ function Login() {
         navigate("/internal/dashboard");
     }
 
-    return <div className={styles.wrapper}>
-        <img
-            src={iconLogo}
-            height={100}
-            draggable={false}
-        />
+    return (
+        <div className={styles.wrapper}>
+            <img src={iconLogo} height={100} draggable={false} />
 
-        <TextField
-            style={{
-                width: "min(300px, 100%)",
-                height: "50px",
-                borderRadius: "10px"
-            }}
-            placeholder="Password..."
-            password
-            onChange={setPassword}
-        />
+            <TextField
+                style={{
+                    width: "min(300px, 100%)",
+                    height: "50px",
+                    borderRadius: "10px",
+                }}
+                placeholder="Password..."
+                password
+                onChange={setPassword}
+            />
 
-        <Button
-            style={{ backgroundColor: ButtonColour.BLUE }}
-            onClick={login}
-        >
-            Login
-        </Button>
+            <Button style={{ backgroundColor: ButtonColour.BLUE }} onClick={login}>
+                Login
+            </Button>
 
-        {error && <LogMessage style={{ maxWidth: "400px" }}>
-            {error}
-        </LogMessage>}
-    </div>;
+            {error && <LogMessage style={{ maxWidth: "400px" }}>{error}</LogMessage>}
+        </div>
+    );
 }
 
 export default Login;

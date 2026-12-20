@@ -18,7 +18,7 @@ const boardColourPresets = [
     { light: "#eae8d3", dark: "#4b7298", name: "blue" },
     { light: "#d9e4e8", dark: "#83a5b6", name: "ice" },
     { light: "#f5f1f0", dark: "#f8c8dc", name: "marshmallow" },
-    { light: "#b6b8e1", dark: "#9c9fd9", name: "pillow" }
+    { light: "#b6b8e1", dark: "#9c9fd9", name: "pillow" },
 ];
 
 function BoardAndPieces() {
@@ -26,15 +26,9 @@ function BoardAndPieces() {
 
     const { settings, setSettings } = useSettingsStore();
 
-    const [
-        lightSquareColourSwatchOpen,
-        setLightSquareColourSwatchOpen
-    ] = useState(false);
+    const [lightSquareColourSwatchOpen, setLightSquareColourSwatchOpen] = useState(false);
 
-    const [
-        darkSquareColourSwatchOpen,
-        setDarkSquareColourSwatchOpen
-    ] = useState(false);
+    const [darkSquareColourSwatchOpen, setDarkSquareColourSwatchOpen] = useState(false);
 
     function setBoardColours(light: string, dark: string) {
         setSettings(draft => {
@@ -45,87 +39,83 @@ function BoardAndPieces() {
         });
     }
 
-    return <div
-        className={categoryStyles.wrapper}
-        onClick={event => {
-            setLightSquareColourSwatchOpen(false);
-            setDarkSquareColourSwatchOpen(false);
+    return (
+        <div
+            className={categoryStyles.wrapper}
+            onClick={event => {
+                setLightSquareColourSwatchOpen(false);
+                setDarkSquareColourSwatchOpen(false);
 
-            event.stopPropagation();
-        }}
-    >
-        <b className={categoryStyles.header}>
-            {t("boardAndPieces.boardColour")}
-        </b>
-
-        <Separator className={categoryStyles.separator} />
-
-        <div className={categoryStyles.setting}>
-            <span>
-                {t("boardAndPieces.lightSquareColour")}
-            </span>
-
-            <ColourSwatch
-                colour={settings.themes.board.lightSquareColour}
-                onColourChange={colour => {
-                    setSettings(draft => {
-                        draft.themes.board.lightSquareColour = colour;
-                        return draft;
-                    });
-                }}
-                open={lightSquareColourSwatchOpen}
-                onToggle={setLightSquareColourSwatchOpen}
-            />
-        </div>
-
-        <div className={categoryStyles.setting}>
-            <span>
-                {t("boardAndPieces.darkSquareColour")}
-            </span>
-
-            <ColourSwatch
-                colour={settings.themes.board.darkSquareColour}
-                onColourChange={colour => {
-                    setSettings(draft => {
-                        draft.themes.board.darkSquareColour = colour;
-                        return draft;
-                    });
-                }}
-                open={darkSquareColourSwatchOpen}
-                onToggle={setDarkSquareColourSwatchOpen}
-            />
-        </div>
-
-        <Button
-            icon={iconInterfaceDelete}
-            onClick={() => setBoardColours(
-                defaultSettings.themes.board.lightSquareColour,
-                defaultSettings.themes.board.darkSquareColour
-            )}
+                event.stopPropagation();
+            }}
         >
-            {t("reset", { ns: "common" })}
-        </Button>
+            <b className={categoryStyles.header}>{t("boardAndPieces.boardColour")}</b>
 
-        <b className={categoryStyles.subheader}>
-            {t("boardAndPieces.presetsTitle")}
-        </b>
+            <Separator className={categoryStyles.separator} />
 
-        <div className={styles.presets}>
-            {boardColourPresets.map(preset => <BoardColourPreset
-                key={preset.name}
-                lightSquareColour={preset.light}
-                darkSquareColour={preset.dark}
-                title={t(
-                    `boardAndPieces.presets.${preset.name}`
-                )}
-                selected={
-                    settings.themes.board.lightSquareColour == preset.light
-                    && settings.themes.board.darkSquareColour == preset.dark
+            <div className={categoryStyles.setting}>
+                <span>{t("boardAndPieces.lightSquareColour")}</span>
+
+                <ColourSwatch
+                    colour={settings.themes.board.lightSquareColour}
+                    onColourChange={colour => {
+                        setSettings(draft => {
+                            draft.themes.board.lightSquareColour = colour;
+                            return draft;
+                        });
+                    }}
+                    open={lightSquareColourSwatchOpen}
+                    onToggle={setLightSquareColourSwatchOpen}
+                />
+            </div>
+
+            <div className={categoryStyles.setting}>
+                <span>{t("boardAndPieces.darkSquareColour")}</span>
+
+                <ColourSwatch
+                    colour={settings.themes.board.darkSquareColour}
+                    onColourChange={colour => {
+                        setSettings(draft => {
+                            draft.themes.board.darkSquareColour = colour;
+                            return draft;
+                        });
+                    }}
+                    open={darkSquareColourSwatchOpen}
+                    onToggle={setDarkSquareColourSwatchOpen}
+                />
+            </div>
+
+            <Button
+                icon={iconInterfaceDelete}
+                onClick={() =>
+                    setBoardColours(
+                        defaultSettings.themes.board.lightSquareColour,
+                        defaultSettings.themes.board.darkSquareColour,
+                    )
                 }
-                onClick={() => setBoardColours(preset.light, preset.dark)}
-            />)}
+            >
+                {t("reset", { ns: "common" })}
+            </Button>
+
+            <b className={categoryStyles.subheader}>{t("boardAndPieces.presetsTitle")}</b>
+
+            <div className={styles.presets}>
+                {boardColourPresets.map(preset => (
+                    <BoardColourPreset
+                        key={preset.name}
+                        lightSquareColour={preset.light}
+                        darkSquareColour={preset.dark}
+                        title={t(`boardAndPieces.presets.${preset.name}`)}
+                        selected={
+                            settings.themes.board.lightSquareColour == preset.light &&
+                            settings.themes.board.darkSquareColour == preset.dark
+                        }
+                        onClick={() => setBoardColours(preset.light, preset.dark)}
+                    />
+                ))}
+            </div>
         </div>
-    </div>;
+    );
 }
 
 export default BoardAndPieces;

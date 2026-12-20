@@ -17,8 +17,8 @@ export const SquaresContext = createContext<SquaresController>({
 
     pieceDropFlag: false,
     setPieceDropFlag: () => null,
-    
+
     toggleHighlight: () => null,
     clearPlayable: () => null,
-    loadPlayable: () => null
+    loadPlayable: () => null,
 });

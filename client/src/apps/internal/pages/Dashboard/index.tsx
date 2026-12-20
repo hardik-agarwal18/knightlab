@@ -10,36 +10,30 @@ import iconNews from "@assets/img/interface/news.svg";
 import iconAnnouncement from "@assets/img/interface/announcement.svg";
 
 function Dashboard() {
-    return <div className={styles.wrapper}>
-        <h1 className={styles.title}>
-            <img
-                src={iconLogo}
-                height={45}
-            />
+    return (
+        <div className={styles.wrapper}>
+            <h1 className={styles.title}>
+                <img src={iconLogo} height={45} />
+                Internal
+            </h1>
 
-            Internal
-        </h1>
+            <div className={styles.tabs}>
+                <SidebarTab className={styles.tab} url="/internal/dashboard/news" icon={iconNews}>
+                    News Articles
+                </SidebarTab>
 
-        <div className={styles.tabs}>
-            <SidebarTab
-                className={styles.tab}
-                url="/internal/dashboard/news"
-                icon={iconNews}
-            >
-                News Articles
-            </SidebarTab>
+                <SidebarTab
+                    className={styles.tab}
+                    url="/internal/dashboard/announcement"
+                    icon={iconAnnouncement}
+                >
+                    Announcement
+                </SidebarTab>
+            </div>
 
-            <SidebarTab
-                className={styles.tab}
-                url="/internal/dashboard/announcement"
-                icon={iconAnnouncement}
-            >
-                Announcement
-            </SidebarTab>
+            <Outlet />
         </div>
-
-        <Outlet/>
-    </div>;
+    );
 }
 
 export default Dashboard;

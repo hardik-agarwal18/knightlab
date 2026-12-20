@@ -10,19 +10,14 @@ import createGameEvaluator from "../lib/evaluate";
 function useEvaluateGame() {
     const { t } = useTranslation("analysis");
 
-    const settings = useSettingsStore(
-        state => state.settings.analysis.engine
-    );
+    const settings = useSettingsStore(state => state.settings.analysis.engine);
 
     const dispatchCurrentNodeUpdate = useAnalysisBoardStore(
-        state => state.dispatchCurrentNodeUpdate
+        state => state.dispatchCurrentNodeUpdate,
     );
 
-    const {
-        setAnalysisStatus,
-        setEvaluationProgress,
-        setAnalysisError
-    } = useAnalysisProgressStore();
+    const { setAnalysisStatus, setEvaluationProgress, setAnalysisError } =
+        useAnalysisProgressStore();
 
     async function evaluateGame(analysisGame: AnalysedGame) {
         setAnalysisStatus(AnalysisStatus.EVALUATING);
@@ -30,21 +25,19 @@ function useEvaluateGame() {
         const evaluator = createGameEvaluator(analysisGame, {
             engineVersion: settings.version,
             engineDepth: settings.depth,
-            engineTimeLimit: settings.timeLimitEnabled
-                ? settings.timeLimit : undefined,
+            engineTimeLimit: settings.timeLimitEnabled ? settings.timeLimit : undefined,
             cloudEngineLines: settings.lines,
             maxEngineCount: 4,
             engineConfig: engine => engine.setLineCount(settings.lines),
             onProgress: progress => {
                 setEvaluationProgress(progress);
                 dispatchCurrentNodeUpdate();
-            }
+            },
         });
 
-        evaluator.evaluate()
-            .then(() => setAnalysisStatus(
-                AnalysisStatus.AWAITING_CAPTCHA
-            ))
+        evaluator
+            .evaluate()
+            .then(() => setAnalysisStatus(AnalysisStatus.AWAITING_CAPTCHA))
             .catch(err => {
                 if (err == "abort") return;
 

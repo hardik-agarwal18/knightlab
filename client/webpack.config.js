@@ -25,25 +25,25 @@ module.exports = {
 
         settings: "./src/apps/settings/index.tsx",
         internal: "./src/apps/internal/index.tsx",
-        unfound: "./src/apps/unfound/index.tsx"
+        unfound: "./src/apps/unfound/index.tsx",
     },
     output: {
         filename: "[name].bundle.js",
-        path: resolve("./dist")
+        path: resolve("./dist"),
     },
     resolve: {
         extensions: [".js", ".jsx", ".ts", ".tsx", ".json"],
         alias: {
             "@": resolve("./src"),
             "@analysis": resolve("./src/apps/features/analysis"),
-            "@assets": resolve("./public")
-        }
+            "@assets": resolve("./public"),
+        },
     },
     module: {
         rules: [
             {
                 test: /\.tsx?$/i,
-                use: "babel-loader"
+                use: "babel-loader",
             },
             {
                 test: /\.css$/i,
@@ -52,23 +52,23 @@ module.exports = {
                     {
                         loader: "css-loader",
                         options: {
-                            modules: true
-                        }
-                    }
-                ]
+                            modules: true,
+                        },
+                    },
+                ],
             },
             {
                 test: /\.(png|svg|gif|ttf|mp3)$/i,
-                type: "asset"
-            }
-        ]
+                type: "asset",
+            },
+        ],
     },
     plugins: [
         new DotenvPlugin({
             systemvars: true,
             path: "../.env",
-            silent: true
-        })
+            silent: true,
+        }),
     ],
-    mode: nodeEnv
+    mode: nodeEnv,
 };

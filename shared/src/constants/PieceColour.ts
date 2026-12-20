@@ -2,7 +2,7 @@ import { Color, WHITE, BLACK } from "chess.js";
 
 export enum PieceColour {
     WHITE = "white",
-    BLACK = "black"
+    BLACK = "black",
 }
 
 export function adaptPieceColour(colour: PieceColour): Color;

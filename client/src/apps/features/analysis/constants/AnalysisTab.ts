@@ -1,6 +1,6 @@
 enum AnalysisTab {
     REPORT,
-    ANALYSIS
+    ANALYSIS,
 }
 
 export default AnalysisTab;

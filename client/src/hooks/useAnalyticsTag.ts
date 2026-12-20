@@ -16,7 +16,7 @@ function useAnalyticsTag() {
 
         window.dataLayer ??= [];
 
-        const gtag: GTagFunction = function() {
+        const gtag: GTagFunction = function () {
             window.dataLayer.push(arguments);
         };
 

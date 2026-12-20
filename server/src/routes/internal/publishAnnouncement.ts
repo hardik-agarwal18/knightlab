@@ -10,10 +10,7 @@ const path = "/announcement/publish";
 
 const router = Router();
 
-router.use(path,
-    express.json(),
-    internalAuthenticator()
-);
+router.use(path, express.json(), internalAuthenticator());
 
 router.post(path, async (req, res) => {
     const announcement: Announcement = req.body;
@@ -26,10 +23,7 @@ router.post(path, async (req, res) => {
     if (!announcementSchema.safeParse(announcement).success)
         return res.sendStatus(StatusCodes.BAD_REQUEST);
 
-    await AnnouncementModel.updateOne({},
-        { $set: announcement },
-        { upsert: true }
-    );
+    await AnnouncementModel.updateOne({}, { $set: announcement }, { upsert: true });
 
     res.sendStatus(StatusCodes.OK);
 });

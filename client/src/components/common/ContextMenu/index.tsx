@@ -3,22 +3,17 @@ import React from "react";
 import ContextMenuProps from "./ContextMenuProps";
 import * as styles from "./ContextMenu.module.css";
 
-function ContextMenu({
-    position,
-    menuStyle,
-    optionStyle,
-    options
-}: ContextMenuProps) {
-    return <div
-        className={styles.wrapper}
-        style={{
-            ...menuStyle,
-            left: `${position.x}px`,
-            top: `${position.y}px`
-        }}
-    >
-        {
-            options.map(option => (
+function ContextMenu({ position, menuStyle, optionStyle, options }: ContextMenuProps) {
+    return (
+        <div
+            className={styles.wrapper}
+            style={{
+                ...menuStyle,
+                left: `${position.x}px`,
+                top: `${position.y}px`,
+            }}
+        >
+            {options.map(option => (
                 <span
                     className={styles.option}
                     style={optionStyle}
@@ -28,9 +23,9 @@ function ContextMenu({
 
                     {option.label}
                 </span>
-            ))
-        }
-    </div>;
+            ))}
+        </div>
+    );
 }
 
 export default ContextMenu;

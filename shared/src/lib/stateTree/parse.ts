@@ -11,16 +11,11 @@ type ParsedPGNMove = ParseTree["moves"][number];
 function parseStateTree(game: Game) {
     const parsedPGN = parseGame(game.pgn);
 
-    function addMovesToNode(
-        node: StateTreeNode,
-        moves: ParsedPGNMove[],
-        mainline: boolean
-    ) {
+    function addMovesToNode(node: StateTreeNode, moves: ParsedPGNMove[], mainline: boolean) {
         let lastNode = node;
 
         for (const pgnMove of moves) {
-            const move = new Chess(lastNode.state.fen)
-                .move(pgnMove.notation.notation);
+            const move = new Chess(lastNode.state.fen).move(pgnMove.notation.notation);
 
             const newNode: StateTreeNode = {
                 id: uniqueId(),
@@ -32,12 +27,10 @@ function parseStateTree(game: Game) {
                     engineLines: [],
                     move: {
                         san: move.san,
-                        uci: move.lan
+                        uci: move.lan,
                     },
-                    moveColour: move.color == "w"
-                        ? PieceColour.WHITE
-                        : PieceColour.BLACK
-                }
+                    moveColour: move.color == "w" ? PieceColour.WHITE : PieceColour.BLACK,
+                },
             };
 
             lastNode.children.push(newNode);
@@ -56,8 +49,8 @@ function parseStateTree(game: Game) {
         children: [],
         state: {
             fen: game.initialPosition,
-            engineLines: []
-        }
+            engineLines: [],
+        },
     };
 
     addMovesToNode(rootNode, parsedPGN.moves, true);

@@ -1,10 +1,4 @@
-import React, {
-    CSSProperties,
-    useCallback,
-    useEffect,
-    useRef,
-    useState
-} from "react";
+import React, { CSSProperties, useCallback, useEffect, useRef, useState } from "react";
 
 import HoverDropdownProps from "./HoverDropdownProps";
 import * as styles from "./HoverDropdown.module.css";
@@ -20,9 +14,9 @@ function HoverDropdown({
     openStrategy = "hover",
     icon,
     url,
-    options = []
+    options = [],
 }: HoverDropdownProps) {
-    const [ open, setOpen ] = useState(false);
+    const [open, setOpen] = useState(false);
 
     const dropdownRef = useRef<HTMLDivElement>(null);
     const menuRef = useRef<HTMLDivElement>(null);
@@ -47,24 +41,26 @@ function HoverDropdown({
         return () => document.removeEventListener("scroll", closeMenu);
     }, []);
 
-    const dropdown = <div
-        ref={dropdownRef}
-        className={`${styles.dropdown} ${dropdownClassName}`}
-        style={dropdownStyle}
-        onMouseEnter={() => {
-            if (openStrategy == "hover") setOpen(true);
-        }}
-        onClick={event => {
-            if (openStrategy != "click") return;
+    const dropdown = (
+        <div
+            ref={dropdownRef}
+            className={`${styles.dropdown} ${dropdownClassName}`}
+            style={dropdownStyle}
+            onMouseEnter={() => {
+                if (openStrategy == "hover") setOpen(true);
+            }}
+            onClick={event => {
+                if (openStrategy != "click") return;
 
-            event.stopPropagation();
-            setOpen(!open);
-        }}
-    >
-        {icon && <img src={icon} style={{ width: "25px" }} />}
+                event.stopPropagation();
+                setOpen(!open);
+            }}
+        >
+            {icon && <img src={icon} style={{ width: "25px" }} />}
 
-        {children}
-    </div>;
+            {children}
+        </div>
+    );
 
     function getMenuPosition(): CSSProperties {
         const dropdownRect = dropdownRef.current?.getBoundingClientRect();
@@ -78,40 +74,43 @@ function HoverDropdown({
             top: dropdownRect.top + dropdownRect.height,
             ...(menuPosition == "left"
                 ? { left: dropdownRect.left }
-                : { right: document.body.offsetWidth - dropdownRect.right }
-            ),
-            width: dropdownRect.width
+                : { right: document.body.offsetWidth - dropdownRect.right }),
+            width: dropdownRect.width,
         };
     }
 
-    return <div
-        ref={menuRef}
-        className={styles.wrapper}
-        style={{ cursor: (url || openStrategy == "click")
-            ? "pointer" : "default"
-        }}
-        onMouseLeave={() => {
-            if (openStrategy == "hover") setOpen(false);
-        }}
-    >
-        {url ? <a href={url}>{dropdown}</a> : dropdown}
-
-        {open && <div
-            className={`${styles.menu} ${menuClassName}`}
-            style={{ ...getMenuPosition(), ...menuStyle }}
+    return (
+        <div
+            ref={menuRef}
+            className={styles.wrapper}
+            style={{ cursor: url || openStrategy == "click" ? "pointer" : "default" }}
+            onMouseLeave={() => {
+                if (openStrategy == "hover") setOpen(false);
+            }}
         >
-            {options.map(opt => <a
-                className={styles.item}
-                href={opt.url}
-                onClick={opt.onClick}
-                style={{ cursor: opt.onClick && "pointer" }}
-            >
-                {opt.icon && <img src={opt.icon} />}
+            {url ? <a href={url}>{dropdown}</a> : dropdown}
 
-                {opt.label}
-            </a>)}
-        </div>}
-    </div>;
+            {open && (
+                <div
+                    className={`${styles.menu} ${menuClassName}`}
+                    style={{ ...getMenuPosition(), ...menuStyle }}
+                >
+                    {options.map(opt => (
+                        <a
+                            className={styles.item}
+                            href={opt.url}
+                            onClick={opt.onClick}
+                            style={{ cursor: opt.onClick && "pointer" }}
+                        >
+                            {opt.icon && <img src={opt.icon} />}
+
+                            {opt.label}
+                        </a>
+                    ))}
+                </div>
+            )}
+        </div>
+    );
 }
 
 export default HoverDropdown;

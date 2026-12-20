@@ -9,11 +9,11 @@ KnightLab uses ALTCHA proof-of-work to authorize analysis API sessions. The chal
 - Set a stable `AUTH_SECRET` in `.env`. Do not rotate it while a challenge is in flight.
 - Rebuild after source changes:
 
-  ```bash
-  docker-compose build --no-cache app
-  docker-compose up -d app
-  docker-compose logs -f app
-  ```
+    ```bash
+    docker-compose build --no-cache app
+    docker-compose up -d app
+    docker-compose logs -f app
+    ```
 
 ## Browser diagnostics
 

@@ -15,71 +15,54 @@ function HelpCenter() {
     const { t } = useTranslation("helpCenter");
     const supportEmail = process.env.SUPPORT_EMAIL;
 
-    return <div className={styles.wrapper}>
-        <Header
-            image={iconInterfaceHelp}
-            size="1.7rem"
-        >
-            {t("title")}
-        </Header>
-
-        <div className={styles.section}>
-            <Header
-                image={iconHelpcenterMail}
-                size="1.3rem"
-            >
-                {t("contact.title")}
+    return (
+        <div className={styles.wrapper}>
+            <Header image={iconInterfaceHelp} size="1.7rem">
+                {t("title")}
             </Header>
 
-            <span>
-                {t("contact.message")}
-            </span>
+            <div className={styles.section}>
+                <Header image={iconHelpcenterMail} size="1.3rem">
+                    {t("contact.title")}
+                </Header>
 
-            {supportEmail ? <a
-                className={styles.importantValue}
-                href={`mailto:${supportEmail}`}
-            >
-                <b>{supportEmail}</b>
-            </a> : <span className={styles.importantValue}>
-                Support email is not configured for this deployment.
-            </span>}
-        </div>
+                <span>{t("contact.message")}</span>
 
-        <div className={styles.section}>
-            <Header
-                image={iconHelpcenterAnalysis}
-                size="1.3rem"
-            >
-                {t("analysis.title")}
-            </Header>
-
-            <div>
-                <span>
-                    {t("analysis.part1")}&ensp;
-
-                    <a href="/analysis">
-                        {t("analysis.part2")}
+                {supportEmail ? (
+                    <a className={styles.importantValue} href={`mailto:${supportEmail}`}>
+                        <b>{supportEmail}</b>
                     </a>
-                </span>
-
-                <span>
-                    {t("analysis.part3")}
-                </span>
+                ) : (
+                    <span className={styles.importantValue}>
+                        Support email is not configured for this deployment.
+                    </span>
+                )}
             </div>
 
-            <GameSelector style={{ width: "min(365px, 100%)" }}/>
+            <div className={styles.section}>
+                <Header image={iconHelpcenterAnalysis} size="1.3rem">
+                    {t("analysis.title")}
+                </Header>
 
-            <span>
-                {t("analysis.part4")}
-            </span>
+                <div>
+                    <span>
+                        {t("analysis.part1")}&ensp;
+                        <a href="/analysis">{t("analysis.part2")}</a>
+                    </span>
 
-            <span>
-                {t("analysis.part5")}
-            </span>
+                    <span>{t("analysis.part3")}</span>
+                </div>
 
-            <AnalyseButton style={{ width: "min(365px, 100%)" }} />
+                <GameSelector style={{ width: "min(365px, 100%)" }} />
+
+                <span>{t("analysis.part4")}</span>
+
+                <span>{t("analysis.part5")}</span>
+
+                <AnalyseButton style={{ width: "min(365px, 100%)" }} />
+            </div>
         </div>
-    </div>;
+    );
 }
 
 export default HelpCenter;

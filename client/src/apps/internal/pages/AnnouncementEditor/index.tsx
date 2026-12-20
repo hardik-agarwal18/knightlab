@@ -19,13 +19,13 @@ import iconInterfaceDelete from "@assets/img/interface/delete.svg";
 function AnnouncementEditor() {
     const { announcement: liveAnnouncement } = useAnnouncement();
 
-    const [ bannerColour, setBannerColour ] = useState("#000");
-    const [ bannerColourPickerOpen, setBannerColourPickerOpen ] = useState(false);
+    const [bannerColour, setBannerColour] = useState("#000");
+    const [bannerColourPickerOpen, setBannerColourPickerOpen] = useState(false);
 
-    const [ bannerContent, setBannerContent ] = useState("");
+    const [bannerContent, setBannerContent] = useState("");
 
-    const [ publishConfirmOpen, setPublishConfirmOpen ] = useState(false);
-    const [ clearConfirmOpen, setClearConfirmOpen ] = useState(false);
+    const [publishConfirmOpen, setPublishConfirmOpen] = useState(false);
+    const [clearConfirmOpen, setClearConfirmOpen] = useState(false);
 
     useEffect(() => {
         if (!liveAnnouncement) return;
@@ -38,108 +38,111 @@ function AnnouncementEditor() {
         const response = await fetch("/internal/announcement/publish", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: announcement && JSON.stringify(announcement)
+            body: announcement && JSON.stringify(announcement),
         });
 
-        if (!response.ok) return displayToast({
-            message: "Failed to publish announcement.",
-            theme: "error"
-        });
+        if (!response.ok)
+            return displayToast({
+                message: "Failed to publish announcement.",
+                theme: "error",
+            });
 
         if (announcement) {
             displayToast({
                 message: "Announcement published!",
-                theme: "success"
+                theme: "success",
             });
         } else {
             displayToast({
                 message: "Announcement cleared.",
-                theme: "info"
+                theme: "info",
             });
         }
     }
 
-    return <div
-        className={styles.wrapper}
-        onClick={() => setBannerColourPickerOpen(false)}
-    >
-        <h1>Edit</h1>
+    return (
+        <div className={styles.wrapper} onClick={() => setBannerColourPickerOpen(false)}>
+            <h1>Edit</h1>
 
-        <div className={styles.editor}>
-            <TextField
-                placeholder="Announcement..."
-                onChange={setBannerContent}
-                value={bannerContent}
-                wrapperClassName={styles.editorField}
-                style={{
-                    borderRadius: "10px",
-                    border: "3px solid #242424"
-                }}
-            />
+            <div className={styles.editor}>
+                <TextField
+                    placeholder="Announcement..."
+                    onChange={setBannerContent}
+                    value={bannerContent}
+                    wrapperClassName={styles.editorField}
+                    style={{
+                        borderRadius: "10px",
+                        border: "3px solid #242424",
+                    }}
+                />
 
-            <ColourSwatch
-                colour={bannerColour}
-                onColourChange={setBannerColour}
-                open={bannerColourPickerOpen}
-                onToggle={setBannerColourPickerOpen}
-            />
+                <ColourSwatch
+                    colour={bannerColour}
+                    onColourChange={setBannerColour}
+                    open={bannerColourPickerOpen}
+                    onToggle={setBannerColourPickerOpen}
+                />
+            </div>
+
+            <h1>Preview</h1>
+
+            <div className={styles.announcementPreview}>
+                <AnnouncementBanner colour={bannerColour} style={{ zIndex: 0 }}>
+                    <ReactMarkdown className={styles.announcementMarkdown}>
+                        {bannerContent}
+                    </ReactMarkdown>
+                </AnnouncementBanner>
+            </div>
+
+            <div className={styles.buttonBar}>
+                <Button
+                    icon={iconInterfaceEdit}
+                    style={{
+                        gap: "5px",
+                        backgroundColor: ButtonColour.BLUE,
+                    }}
+                    onClick={() => setPublishConfirmOpen(true)}
+                >
+                    Publish
+                </Button>
+
+                <Button
+                    icon={iconInterfaceDelete}
+                    style={{
+                        gap: "5px",
+                        backgroundColor: ButtonColour.RED,
+                    }}
+                    onClick={() => setClearConfirmOpen(true)}
+                >
+                    Clear
+                </Button>
+            </div>
+
+            {publishConfirmOpen && (
+                <ConfirmDialog
+                    onClose={() => setPublishConfirmOpen(false)}
+                    onConfirm={() =>
+                        publishAnnouncement({
+                            colour: bannerColour,
+                            content: bannerContent,
+                        })
+                    }
+                >
+                    Are you sure you want to publish this announcement?
+                </ConfirmDialog>
+            )}
+
+            {clearConfirmOpen && (
+                <ConfirmDialog
+                    onClose={() => setClearConfirmOpen(false)}
+                    onConfirm={() => publishAnnouncement()}
+                    dangerAction
+                >
+                    Are you sure you want to clear the announcement?
+                </ConfirmDialog>
+            )}
         </div>
-
-        <h1>Preview</h1>
-
-        <div className={styles.announcementPreview}>
-            <AnnouncementBanner
-                colour={bannerColour}
-                style={{ zIndex: 0 }}
-            >
-                <ReactMarkdown className={styles.announcementMarkdown}>
-                    {bannerContent}
-                </ReactMarkdown>
-            </AnnouncementBanner>
-        </div>
-
-        <div className={styles.buttonBar}>
-            <Button
-                icon={iconInterfaceEdit}
-                style={{
-                    gap: "5px",
-                    backgroundColor: ButtonColour.BLUE
-                }}
-                onClick={() => setPublishConfirmOpen(true)}
-            >
-                Publish
-            </Button>
-
-            <Button
-                icon={iconInterfaceDelete}
-                style={{
-                    gap: "5px",
-                    backgroundColor: ButtonColour.RED
-                }}
-                onClick={() => setClearConfirmOpen(true)}
-            >
-                Clear
-            </Button>
-        </div>
-
-        {publishConfirmOpen && <ConfirmDialog
-            onClose={() => setPublishConfirmOpen(false)}
-            onConfirm={() => publishAnnouncement({
-                colour: bannerColour,
-                content: bannerContent
-            })}
-        >
-            Are you sure you want to publish this announcement?
-        </ConfirmDialog>}
-
-        {clearConfirmOpen && <ConfirmDialog
-            onClose={() => setClearConfirmOpen(false)}
-            onConfirm={() => publishAnnouncement()}
-            dangerAction
-        >
-            Are you sure you want to clear the announcement?
-        </ConfirmDialog>}
-    </div>;
+    );
 }
 
 export default AnnouncementEditor;

@@ -15,27 +15,27 @@ const languages: LanguageOption[] = [
     {
         id: "en",
         label: "English",
-        flag: iconFlagsGb
+        flag: iconFlagsGb,
     },
     {
         id: "hi",
         label: "हिन्दी",
-        flag: iconFlagsIn
+        flag: iconFlagsIn,
     },
     {
         id: "mr",
         label: "मराठी",
-        flag: iconFlagsIn
+        flag: iconFlagsIn,
     },
     {
         id: "vi",
         label: "Tiếng Việt",
-        flag: iconFlagsVn
+        flag: iconFlagsVn,
     },
     {
         id: "es",
         label: "Español",
-        flag: iconFlagsEs
+        flag: iconFlagsEs,
     },
     // {
     //     id: "fil",
@@ -50,12 +50,12 @@ const languages: LanguageOption[] = [
     {
         id: "pt",
         label: "Português",
-        flag: iconFlagsPt
+        flag: iconFlagsPt,
     },
     {
         id: "pl",
         label: "Polski",
-        flag: iconFlagsPl
+        flag: iconFlagsPl,
     },
     // {
     //     id: "id",
@@ -65,23 +65,23 @@ const languages: LanguageOption[] = [
     {
         id: "fr",
         label: "Français",
-        flag: iconFlagsFr
+        flag: iconFlagsFr,
     },
     {
         id: "de",
         label: "Deutsch",
-        flag: iconFlagsDe
+        flag: iconFlagsDe,
     },
     {
         id: "ru",
         label: "русский",
-        flag: iconFlagsRu
+        flag: iconFlagsRu,
     },
     {
         id: "zh",
         label: "中文",
-        flag: iconFlagsCn
-    }
+        flag: iconFlagsCn,
+    },
 ];
 
 export default languages;

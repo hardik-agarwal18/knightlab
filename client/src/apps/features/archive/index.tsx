@@ -9,14 +9,14 @@ import "@/index.css";
 
 import * as styles from "./index.module.css";
 
-const root = ReactDOM.createRoot(
-    document.querySelector(".root")!
-);
+const root = ReactDOM.createRoot(document.querySelector(".root")!);
 
 function App() {
-return <PageWrapper contentClassName={styles.wrapper}>
-        <Archive/>
-    </PageWrapper>;
+    return (
+        <PageWrapper contentClassName={styles.wrapper}>
+            <Archive />
+        </PageWrapper>
+    );
 }
 
-root.render(<App/>);
+root.render(<App />);

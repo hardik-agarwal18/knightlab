@@ -11,9 +11,7 @@ const articlesPerPage = 10;
 router.get("/news", async (req, res) => {
     const articleId = req.query.id?.toString();
 
-    const page = Math.max(1,
-        Number(req.query.page?.toString()) || 1
-    );
+    const page = Math.max(1, Number(req.query.page?.toString()) || 1);
 
     if (articleId) {
         const article = await NewsArticle.findOne({ id: articleId }).lean();
@@ -30,9 +28,7 @@ router.get("/news", async (req, res) => {
             .limit(articlesPerPage)
             .lean();
 
-        res.json(articles.map(
-            article => omit(article, ["content"])
-        ));
+        res.json(articles.map(article => omit(article, ["content"])));
     }
 });
 

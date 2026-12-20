@@ -11,9 +11,11 @@ function Profile() {
 
     const { profile } = usePublicProfile(params.username || "");
 
-    return <div className={styles.wrapper}>
-        <ProfileCard profile={profile} />
-    </div>;
+    return (
+        <div className={styles.wrapper}>
+            <ProfileCard profile={profile} />
+        </div>
+    );
 }
 
 export default Profile;

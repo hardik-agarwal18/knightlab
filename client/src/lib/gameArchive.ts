@@ -8,19 +8,18 @@ import APIResponse from "@/types/APIResponse";
 export async function getArchivedGames(): APIResponse<{ games: GameArchive }> {
     const response = await fetch("/api/analysis/archive");
 
-    if (!response.ok) return {
-        status: response.status as StatusCodes
-    };
+    if (!response.ok)
+        return {
+            status: response.status as StatusCodes,
+        };
 
     return {
         status: response.status as StatusCodes,
-        games: await response.json() as GameArchive
+        games: (await response.json()) as GameArchive,
     };
 }
 
-export async function getArchivedGame(
-    gameId: string
-): APIResponse<{ game: AnalysedGame }> {
+export async function getArchivedGame(gameId: string): APIResponse<{ game: AnalysedGame }> {
     const response = await fetch(`/api/public/archived-game?id=${gameId}`);
 
     if (!response.ok) return { status: response.status };
@@ -29,7 +28,7 @@ export async function getArchivedGame(
 
     const game: AnalysedGame = {
         ...serializedGame,
-        stateTree: deserializeNode(serializedGame.stateTree)
+        stateTree: deserializeNode(serializedGame.stateTree),
     };
 
     return { status: response.status, game };
@@ -37,19 +36,17 @@ export async function getArchivedGame(
 
 export async function archiveGame(
     game: AnalysedGame,
-    gameId?: string
+    gameId?: string,
 ): APIResponse<{ id: string }> {
-    const url = gameId
-        ? `/api/analysis/archive/add?id=${gameId}`
-        : "/api/analysis/archive/add";
+    const url = gameId ? `/api/analysis/archive/add?id=${gameId}` : "/api/analysis/archive/add";
 
     const response = await fetch(url, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
             ...game,
-            stateTree: serializeNode(game.stateTree)
-        })
+            stateTree: serializeNode(game.stateTree),
+        }),
     });
 
     if (!response.ok) {
@@ -58,17 +55,15 @@ export async function archiveGame(
 
     return {
         status: response.status as StatusCodes,
-        id: await response.text()
+        id: await response.text(),
     };
 }
 
-export async function deleteArchivedGames(
-    gameIds: string[]
-): APIResponse {
+export async function deleteArchivedGames(gameIds: string[]): APIResponse {
     const response = await fetch("/api/analysis/archive/delete", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(gameIds)
+        body: JSON.stringify(gameIds),
     });
 
     return { status: response.status as StatusCodes };

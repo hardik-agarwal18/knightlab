@@ -24,52 +24,54 @@ function Article() {
         if (status == "success" && !article) navigate("/404");
     }, [status]);
 
-    return <div className={styles.wrapper}>
-        <div className={styles.articleContainer}>
-            {status == "pending"
-                && <div className={styles.articleLoaderContainer}>
-                    <Loader/>
+    return (
+        <div className={styles.wrapper}>
+            <div className={styles.articleContainer}>
+                {status == "pending" && (
+                    <div className={styles.articleLoaderContainer}>
+                        <Loader />
 
-                    <span>{t("loading", { ns: "common" })}</span>
-                </div>
-            }
+                        <span>{t("loading", { ns: "common" })}</span>
+                    </div>
+                )}
 
-            {article && <>
-                <div className={styles.tag} style={{
-                    backgroundColor: `${article.tag.colour}4c`,
-                    borderColor: `${article.tag.colour}ab`
-                }}>
-                    {article.tag.name}
-                </div>
+                {article && (
+                    <>
+                        <div
+                            className={styles.tag}
+                            style={{
+                                backgroundColor: `${article.tag.colour}4c`,
+                                borderColor: `${article.tag.colour}ab`,
+                            }}
+                        >
+                            {article.tag.name}
+                        </div>
 
-                {article.thumbnail && <img src={article.thumbnail} />}
+                        {article.thumbnail && <img src={article.thumbnail} />}
 
-                <span className={styles.title}>
-                    {article.title}
-                </span>
+                        <span className={styles.title}>{article.title}</span>
 
-                <span className={styles.date}>
-                    {formatDate(new Date(article.timestamp))}
-                </span>
+                        <span className={styles.date}>
+                            {formatDate(new Date(article.timestamp))}
+                        </span>
 
-                <hr className={styles.separator} />
+                        <hr className={styles.separator} />
 
-                <ReactMarkdown
-                    className={styles.content}
-                    urlTransform={url => url.startsWith("data:")
-                        ? url : defaultUrlTransform(url)
-                    }
-                >
-                    {article.content}
-                </ReactMarkdown>
-            </>}
+                        <ReactMarkdown
+                            className={styles.content}
+                            urlTransform={url =>
+                                url.startsWith("data:") ? url : defaultUrlTransform(url)
+                            }
+                        >
+                            {article.content}
+                        </ReactMarkdown>
+                    </>
+                )}
+            </div>
+
+            {status == "error" && <LogMessage>{t("news.article.error")}</LogMessage>}
         </div>
-
-        {status == "error" && <LogMessage>
-            {t("news.article.error")}
-        </LogMessage>}
-
-    </div>;
+    );
 }
 
 export default Article;

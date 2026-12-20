@@ -21,138 +21,124 @@ import iconInterfaceAccount from "@assets/img/interface/account.svg";
 import iconIconsSettings from "@assets/img/icons/settings.png";
 
 function NavigationBar() {
-    const { t } = useTranslation("common"); 
+    const { t } = useTranslation("common");
 
     const { profile, status } = useAuthedProfile();
 
-    const [ sidebarOpen, setSidebarOpen ] = useState(false);
+    const [sidebarOpen, setSidebarOpen] = useState(false);
 
     async function signOut() {
         await authClient.signOut();
         location.href = "/signin";
     }
 
-    return <div className={styles.wrapper}>
-        <div className={styles.section}>
+    return (
+        <div className={styles.wrapper}>
             <div className={styles.section}>
-                <img
-                    className={styles.menuButton}
-                    src={iconInterfaceMenu}
-                    height={35}
-                    onClick={() => setSidebarOpen(true)}
-                />
-
-                <Typography
-                    textClassName={styles.typographyText}
-                    includeIcon
-                />
-            </div>
-
-            <div className={styles.tabs}>
-                <HoverDropdown
-                    icon={iconIconsAnalysis}
-                    url="/analysis"
-                >
-                    {t("sidebar.analysis")}
-                </HoverDropdown>
-
-                <HoverDropdown
-                    icon={iconIconsArchive}
-                    url="/archive"
-                >
-                    {t("sidebar.archive")}
-                </HoverDropdown>
-
-                <HoverDropdown url="/dashboard">Dashboard</HoverDropdown>
-                <HoverDropdown url="/training">Train</HoverDropdown>
-                <HoverDropdown url="/openings">Openings</HoverDropdown>
-                <HoverDropdown url="/progress">Progress</HoverDropdown>
-                <HoverDropdown url="/play">Play</HoverDropdown>
-                <HoverDropdown url="/online">Online</HoverDropdown>
-
-                <HoverDropdown
-                    icon={iconIconsNews}
-                    url="/news"
-                >
-                    {t("sidebar.news")}
-                </HoverDropdown>
-            </div>
-        </div>
-
-        <div className={styles.section}>
-            {status == "pending" && <span>
-                {t("loading")}
-            </span>}
-
-            {status == "success" && <HoverDropdown
-                dropdownClassName={styles.profileMenu}
-                menuPosition="right"
-                openStrategy="click"
-                options={[
-                    // {
-                    //     icon: iconInterfaceAccount,
-                    //     label: t("navigationBar.profileMenu.profile"),
-                    //     url: `/profile/${profile.username}`
-                    // },
-                    {
-                        icon: iconInterfaceSettings,
-                        label: t("settings"),
-                        url: "/settings"
-                    },
-                    {
-                        icon: iconInterfaceSignin,
-                        label: t("navigationBar.profileMenu.signOut"),
-                        onClick: signOut
-                    }
-                ]}
-            >
-                <span className={styles.profileUsername}>
-                    {profile.username}
-                </span>
-
-                <img
-                    className={styles.profileIcon}
-                    src={iconInterfaceAccount}
-                />
-
-                {/* <div className={styles.profileImage} /> */}
-            </HoverDropdown>}
-
-            {status == "error" && <>
-                <a href="/signin">
-                    <Button
-                        className={styles.signIn}
-                        icon={iconInterfaceSignin}
-                        iconSize="28px"
-                    >
-                        {t("navigationBar.signIn")}
-                    </Button>
-                </a>
-
-                <a href="/settings">
-                    <Button
-                        className={styles.settings}
-                        icon={iconIconsSettings}
-                        iconSize="28px"
+                <div className={styles.section}>
+                    <img
+                        className={styles.menuButton}
+                        src={iconInterfaceMenu}
+                        height={35}
+                        onClick={() => setSidebarOpen(true)}
                     />
-                </a>
-            </>}
+
+                    <Typography textClassName={styles.typographyText} includeIcon />
+                </div>
+
+                <div className={styles.tabs}>
+                    <HoverDropdown icon={iconIconsAnalysis} url="/analysis">
+                        {t("sidebar.analysis")}
+                    </HoverDropdown>
+
+                    <HoverDropdown icon={iconIconsArchive} url="/archive">
+                        {t("sidebar.archive")}
+                    </HoverDropdown>
+
+                    <HoverDropdown url="/dashboard">Dashboard</HoverDropdown>
+                    <HoverDropdown url="/training">Train</HoverDropdown>
+                    <HoverDropdown url="/openings">Openings</HoverDropdown>
+                    <HoverDropdown url="/progress">Progress</HoverDropdown>
+                    <HoverDropdown url="/play">Play</HoverDropdown>
+                    <HoverDropdown url="/online">Online</HoverDropdown>
+
+                    <HoverDropdown icon={iconIconsNews} url="/news">
+                        {t("sidebar.news")}
+                    </HoverDropdown>
+                </div>
+            </div>
+
+            <div className={styles.section}>
+                {status == "pending" && <span>{t("loading")}</span>}
+
+                {status == "success" && (
+                    <HoverDropdown
+                        dropdownClassName={styles.profileMenu}
+                        menuPosition="right"
+                        openStrategy="click"
+                        options={[
+                            // {
+                            //     icon: iconInterfaceAccount,
+                            //     label: t("navigationBar.profileMenu.profile"),
+                            //     url: `/profile/${profile.username}`
+                            // },
+                            {
+                                icon: iconInterfaceSettings,
+                                label: t("settings"),
+                                url: "/settings",
+                            },
+                            {
+                                icon: iconInterfaceSignin,
+                                label: t("navigationBar.profileMenu.signOut"),
+                                onClick: signOut,
+                            },
+                        ]}
+                    >
+                        <span className={styles.profileUsername}>{profile.username}</span>
+
+                        <img className={styles.profileIcon} src={iconInterfaceAccount} />
+
+                        {/* <div className={styles.profileImage} /> */}
+                    </HoverDropdown>
+                )}
+
+                {status == "error" && (
+                    <>
+                        <a href="/signin">
+                            <Button
+                                className={styles.signIn}
+                                icon={iconInterfaceSignin}
+                                iconSize="28px"
+                            >
+                                {t("navigationBar.signIn")}
+                            </Button>
+                        </a>
+
+                        <a href="/settings">
+                            <Button
+                                className={styles.settings}
+                                icon={iconIconsSettings}
+                                iconSize="28px"
+                            />
+                        </a>
+                    </>
+                )}
+            </div>
+
+            {sidebarOpen && (
+                <BlurBackground style={{ zIndex: 1000 }} onClick={() => setSidebarOpen(false)} />
+            )}
+
+            <Sidebar
+                style={{
+                    zIndex: 1001,
+                    transition: "left 0.3s ease",
+                    left: sidebarOpen ? "0" : "-320px",
+                }}
+                onClose={() => setSidebarOpen(false)}
+            />
         </div>
-
-        {sidebarOpen && <BlurBackground
-            style={{ zIndex: 1000 }}
-            onClick={() => setSidebarOpen(false)}
-        />}
-
-        <Sidebar
-            style={{
-                zIndex: 1001,
-                transition: "left 0.3s ease",
-                left: sidebarOpen ? "0" : "-320px"
-            }}
-            onClose={() => setSidebarOpen(false)}
-        />
-    </div>;
+    );
 }
 
 export default NavigationBar;

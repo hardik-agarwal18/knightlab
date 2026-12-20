@@ -24,10 +24,10 @@ function SignIn() {
 
     const getErrorMessage = useAuthErrors();
 
-    const [ email, setEmail ] = useState("");
-    const [ password, setPassword ] = useState("");
+    const [email, setEmail] = useState("");
+    const [password, setPassword] = useState("");
 
-    const [ status, setStatus ] = useState<StatusMessage>();
+    const [status, setStatus] = useState<StatusMessage>();
 
     useAuthErrorReporter(setStatus);
 
@@ -35,84 +35,80 @@ function SignIn() {
         authClient.signIn.social({
             provider: "google",
             callbackURL: "/analysis",
-            errorCallbackURL: "/signin"
+            errorCallbackURL: "/signin",
         });
     }
 
     async function login() {
         const loginResponse = await authClient.signIn.email({
-            email, password,
-            callbackURL: "/analysis"
+            email,
+            password,
+            callbackURL: "/analysis",
         });
 
-        if (loginResponse.error) setStatus({
-            theme: "error",
-            message: getErrorMessage(loginResponse.error.code)
-        });
+        if (loginResponse.error)
+            setStatus({
+                theme: "error",
+                message: getErrorMessage(loginResponse.error.code),
+            });
     }
 
-    return <div className={styles.wrapper}>
-        <div className={styles.dialog}>
-            <span className={styles.title}>
-                {t("signIn.loginTitle")}
-            </span>
+    return (
+        <div className={styles.wrapper}>
+            <div className={styles.dialog}>
+                <span className={styles.title}>{t("signIn.loginTitle")}</span>
 
-            <Button
-                icon={iconGoogle}
-                iconSize="28px"
-                className={styles.submitButton}
-                style={{ gap: "10px" }}
-                onClick={googleLogin}
-            >
-                {t("signIn.loginButtonGoogle")}
-            </Button>
+                <Button
+                    icon={iconGoogle}
+                    iconSize="28px"
+                    className={styles.submitButton}
+                    style={{ gap: "10px" }}
+                    onClick={googleLogin}
+                >
+                    {t("signIn.loginButtonGoogle")}
+                </Button>
 
-            <Separator style={{ margin: 0 }}>
-                <b>{t("signIn.alternative")}</b>
-            </Separator>
+                <Separator style={{ margin: 0 }}>
+                    <b>{t("signIn.alternative")}</b>
+                </Separator>
 
-            <TextField
-                wrapperStyle={{ width: "100%" }}
-                className={styles.field}
-                placeholder={t("account.placeholders.email", { ns: "common" })}
-                onChange={setEmail}
-            />
+                <TextField
+                    wrapperStyle={{ width: "100%" }}
+                    className={styles.field}
+                    placeholder={t("account.placeholders.email", { ns: "common" })}
+                    onChange={setEmail}
+                />
 
-            <TextField
-                wrapperStyle={{ width: "100%" }}
-                className={styles.field}
-                placeholder={t("account.placeholders.password", { ns: "common" })}
-                password
-                onChange={setPassword}
-            />
+                <TextField
+                    wrapperStyle={{ width: "100%" }}
+                    className={styles.field}
+                    placeholder={t("account.placeholders.password", { ns: "common" })}
+                    password
+                    onChange={setPassword}
+                />
 
-            <Button
-                icon={iconSignIn}
-                iconSize="28px"
-                className={styles.submitButton}
-                style={{ backgroundColor: ButtonColour.BLUE }}
-                onClick={login}
-            >
-                {t("signIn.loginButtonEmail")}
-            </Button>
+                <Button
+                    icon={iconSignIn}
+                    iconSize="28px"
+                    className={styles.submitButton}
+                    style={{ backgroundColor: ButtonColour.BLUE }}
+                    onClick={login}
+                >
+                    {t("signIn.loginButtonEmail")}
+                </Button>
 
-            {status && <LogMessage theme={status.theme}>
-                {status.message}
-            </LogMessage>}
+                {status && <LogMessage theme={status.theme}>{status.message}</LogMessage>}
 
-            <Separator style={{ margin: 0 }} />
+                <Separator style={{ margin: 0 }} />
 
-            <Button className={styles.switchFlowButton} onClick={
-                () => navigate("/signup")
-            }>
-                {t("signIn.registerPageButton")}
-            </Button>
+                <Button className={styles.switchFlowButton} onClick={() => navigate("/signup")}>
+                    {t("signIn.registerPageButton")}
+                </Button>
 
-            <span className={styles.legalMessage}>
-                {t("signIn.legalMessage")}
-            </span>
+                <span className={styles.legalMessage}>{t("signIn.legalMessage")}</span>
+            </div>
         </div>
-    </div>;
+    );
 }
 
 export default SignIn;

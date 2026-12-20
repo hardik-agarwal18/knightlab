@@ -10,22 +10,23 @@ function StateTreeEditor({
     className,
     style,
     stateTreeRootNode,
-    onMoveClick
+    onMoveClick,
 }: StateTreeEditorProps) {
     const { t } = useTranslation("analysis");
 
     const treeView = generateTreeView(stateTreeRootNode);
 
-    return <div className={className} style={style}>
-        <MoveClickEventContext.Provider value={onMoveClick}>
-            {treeView.length > 0
-                ? treeView
-                : <i className={styles.addNodePrompt}>
-                    {t("stateTreeEditor.addNodePrompt")}
-                </i>
-            }
-        </MoveClickEventContext.Provider>
-    </div>;
+    return (
+        <div className={className} style={style}>
+            <MoveClickEventContext.Provider value={onMoveClick}>
+                {treeView.length > 0 ? (
+                    treeView
+                ) : (
+                    <i className={styles.addNodePrompt}>{t("stateTreeEditor.addNodePrompt")}</i>
+                )}
+            </MoveClickEventContext.Provider>
+        </div>
+    );
 }
 
 export default StateTreeEditor;

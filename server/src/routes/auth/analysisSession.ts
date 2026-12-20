@@ -16,70 +16,60 @@ const router = Router();
 const defaultSessionActions = 80;
 
 const payloadSchema = z.object({
-  algorithm: z.enum(["SHA-1", "SHA-256", "SHA-512"]),
-  challenge: z.string(),
-  number: z.number(),
-  salt: z.string(),
-  signature: z.string(),
+    algorithm: z.enum(["SHA-1", "SHA-256", "SHA-512"]),
+    challenge: z.string(),
+    number: z.number(),
+    salt: z.string(),
+    signature: z.string(),
 }) satisfies ZodType<Payload>;
 
 router.use(path, express.json());
 
 router.post(path, async (req, res) => {
-  const payload: Payload = req.body;
+    const payload: Payload = req.body;
 
-  if (!payloadSchema.safeParse(payload).success) {
-    return res.sendStatus(StatusCodes.BAD_REQUEST);
-  }
+    if (!payloadSchema.safeParse(payload).success) {
+        return res.sendStatus(StatusCodes.BAD_REQUEST);
+    }
 
-  if (!process.env.AUTH_SECRET) {
-    return res.sendStatus(StatusCodes.INTERNAL_SERVER_ERROR);
-  }
+    if (!process.env.AUTH_SECRET) {
+        return res.sendStatus(StatusCodes.INTERNAL_SERVER_ERROR);
+    }
 
-  const captchaSolutionValid = await verifySolution(
-    payload,
-    process.env.AUTH_SECRET,
-  );
+    const captchaSolutionValid = await verifySolution(payload, process.env.AUTH_SECRET);
 
-  if (!captchaSolutionValid) {
-    return res.sendStatus(StatusCodes.UNAUTHORIZED);
-  }
+    if (!captchaSolutionValid) {
+        return res.sendStatus(StatusCodes.UNAUTHORIZED);
+    }
 
-  // Do not replace existing valid session
-  const existingSessionToken = req.cookies[Cookie.ANALYSIS_SESSION_TOKEN];
+    // Do not replace existing valid session
+    const existingSessionToken = req.cookies[Cookie.ANALYSIS_SESSION_TOKEN];
 
-  if (existingSessionToken) {
-    const existingSession = await AnalysisSession.findOne({
-      token: existingSessionToken,
+    if (existingSessionToken) {
+        const existingSession = await AnalysisSession.findOne({
+            token: existingSessionToken,
+        });
+
+        if (existingSession) {
+            // The client expects the session token in the response body as well
+            // as in the HttpOnly cookie. Returning an empty 200 body made the
+            // client believe CAPTCHA had completed without a usable session.
+            return res.status(StatusCodes.OK).type("text/plain").send(existingSessionToken);
+        }
+    }
+
+    // Generate session
+    const sessionToken = randomBytes(32).toString("base64");
+
+    await AnalysisSession.create({
+        token: sessionToken,
+        actions: process.env.ANALYSIS_SESSION_ACTIONS || defaultSessionActions,
+        createdAt: new Date(),
     });
 
-    if (existingSession) {
-      // The client expects the session token in the response body as well
-      // as in the HttpOnly cookie. Returning an empty 200 body made the
-      // client believe CAPTCHA had completed without a usable session.
-      return res
-        .status(StatusCodes.OK)
-        .type("text/plain")
-        .send(existingSessionToken);
-    }
-  }
+    res.cookie(Cookie.ANALYSIS_SESSION_TOKEN, sessionToken, getSecureCookieOptions());
 
-  // Generate session
-  const sessionToken = randomBytes(32).toString("base64");
-
-  await AnalysisSession.create({
-    token: sessionToken,
-    actions: process.env.ANALYSIS_SESSION_ACTIONS || defaultSessionActions,
-    createdAt: new Date(),
-  });
-
-  res.cookie(
-    Cookie.ANALYSIS_SESSION_TOKEN,
-    sessionToken,
-    getSecureCookieOptions(),
-  );
-
-  res.send(sessionToken);
+    res.send(sessionToken);
 });
 
 export default router;

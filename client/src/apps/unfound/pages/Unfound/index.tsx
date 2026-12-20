@@ -9,28 +9,27 @@ import iconUnfoundgame from "@assets/img/unfoundgame.gif";
 import iconInterfaceBack from "@assets/img/interface/back.svg";
 
 function Unfound() {
-    return <div className={styles.wrapper}>
-        <h1 className={styles.errorCode}>404</h1>
-        <span>Looks like you're lost.</span>
+    return (
+        <div className={styles.wrapper}>
+            <h1 className={styles.errorCode}>404</h1>
+            <span>Looks like you're lost.</span>
 
-        <img
-            className={styles.image}
-            src={iconUnfoundgame}
-        />
+            <img className={styles.image} src={iconUnfoundgame} />
 
-        <a href="/">
-            <Button
-                icon={iconInterfaceBack}
-                iconSize="30px"
-                style={{
-                    backgroundColor: ButtonColour.BLUE,
-                    padding: "5px 10px"
-                }}
-            >
-                Return Home
-            </Button>
-        </a>
-    </div>;
+            <a href="/">
+                <Button
+                    icon={iconInterfaceBack}
+                    iconSize="30px"
+                    style={{
+                        backgroundColor: ButtonColour.BLUE,
+                        padding: "5px 10px",
+                    }}
+                >
+                    Return Home
+                </Button>
+            </a>
+        </div>
+    );
 }
 
 export default Unfound;

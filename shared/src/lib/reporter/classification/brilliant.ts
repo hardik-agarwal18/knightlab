@@ -1,7 +1,4 @@
-import {
-    ExtractedPreviousNode,
-    ExtractedCurrentNode
-} from "../types/ExtractedNode";
+import { ExtractedPreviousNode, ExtractedCurrentNode } from "../types/ExtractedNode";
 import { adaptPieceColour } from "@/constants/PieceColour";
 import { isMoveCriticalCandidate } from "../utils/criticalMove";
 import { getUnsafePieces } from "../utils/pieceSafety";
@@ -15,7 +12,7 @@ import { getAttackingMoves } from "../utils/attackers";
  */
 export function considerBrilliantClassification(
     previous: ExtractedPreviousNode,
-    current: ExtractedCurrentNode
+    current: ExtractedCurrentNode,
 ) {
     if (!isMoveCriticalCandidate(previous, current)) return false;
 
@@ -24,50 +21,48 @@ export function considerBrilliantClassification(
 
     const previousUnsafePieces = getUnsafePieces(
         previous.board,
-        adaptPieceColour(current.playedMove.color)
+        adaptPieceColour(current.playedMove.color),
     );
 
     const unsafePieces = getUnsafePieces(
         current.board,
         adaptPieceColour(current.playedMove.color),
-        current.playedMove
+        current.playedMove,
     );
 
     // Moving a piece to safety (less unsafe pieces than in previous position)
     // disallows a brilliant
-    if (
-        !current.board.isCheck()
-        && unsafePieces.length < previousUnsafePieces.length
-    ) return false;
+    if (!current.board.isCheck() && unsafePieces.length < previousUnsafePieces.length) return false;
 
     // Detect equal or greater counterthreats when unsafe piece is taken
-    const dangerLevelsProtected = unsafePieces.every(
-        unsafePiece => hasDangerLevels(
+    const dangerLevelsProtected = unsafePieces.every(unsafePiece =>
+        hasDangerLevels(
             current.board,
             unsafePiece,
-            getAttackingMoves(current.board, unsafePiece, false)
-        )
+            getAttackingMoves(current.board, unsafePiece, false),
+        ),
     );
 
     if (dangerLevelsProtected) return false;
 
-    const previousTrappedPieces = previousUnsafePieces.filter(
-        unsafePiece => isPieceTrapped(previous.board, unsafePiece)
+    const previousTrappedPieces = previousUnsafePieces.filter(unsafePiece =>
+        isPieceTrapped(previous.board, unsafePiece),
     );
 
-    const trappedPieces = unsafePieces.filter(
-        unsafePiece => isPieceTrapped(current.board, unsafePiece)
+    const trappedPieces = unsafePieces.filter(unsafePiece =>
+        isPieceTrapped(current.board, unsafePiece),
     );
 
     const movedPieceTrapped = previousTrappedPieces.some(
-        trappedPiece => trappedPiece.square == current.playedMove.from
+        trappedPiece => trappedPiece.square == current.playedMove.from,
     );
 
     if (
-        trappedPieces.length == unsafePieces.length
-        || movedPieceTrapped
-        || trappedPieces.length < previousTrappedPieces.length
-    ) return false;
+        trappedPieces.length == unsafePieces.length ||
+        movedPieceTrapped ||
+        trappedPieces.length < previousTrappedPieces.length
+    )
+        return false;
 
     return unsafePieces.length > 0;
 }

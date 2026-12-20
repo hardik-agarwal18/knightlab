@@ -23,10 +23,7 @@ interface EvaluationProcess {
     controller: AbortController;
 }
 
-function createGameEvaluator(
-    game: AnalysedGame,
-    options: EvaluateMovesOptions
-): EvaluationProcess {
+function createGameEvaluator(game: AnalysedGame, options: EvaluateMovesOptions): EvaluationProcess {
     const controller = new AbortController();
 
     const stateTreeNodes = getNodeChain(game.stateTree);
@@ -45,7 +42,8 @@ function createGameEvaluator(
 
             try {
                 var cloudEngineLines = await getCloudEvaluation(
-                    stateTreeNode.state.fen, options.cloudEngineLines
+                    stateTreeNode.state.fen,
+                    options.cloudEngineLines,
                 );
             } catch {
                 break;
@@ -59,7 +57,7 @@ function createGameEvaluator(
 
             stateTreeNode.state.engineLines = [
                 ...stateTreeNode.state.engineLines,
-                ...cloudEngineLines
+                ...cloudEngineLines,
             ];
 
             progresses.push(1);
@@ -70,15 +68,13 @@ function createGameEvaluator(
 
         // Maximum engine count or however many are needed for each
         // remaining position, add 1 for cutoff for last cloud evaluated state
-        const evaluatedStateCount = stateTreeNodes.filter(
-            node => node.state.engineLines.some(
-                line => line.source == EngineVersion.LICHESS_CLOUD
-            )
+        const evaluatedStateCount = stateTreeNodes.filter(node =>
+            node.state.engineLines.some(line => line.source == EngineVersion.LICHESS_CLOUD),
         ).length;
 
         const engineCount = Math.min(
             options.maxEngineCount || 1,
-            (stateTreeNodes.length - evaluatedStateCount) + 1
+            stateTreeNodes.length - evaluatedStateCount + 1,
         );
 
         let enginesResting = 0;
@@ -93,46 +89,49 @@ function createGameEvaluator(
                 if (stateTreeNodeIndex >= stateTreeNodes.length) {
                     engine.terminate();
 
-                    if (++enginesResting == engineCount)
-                        res(stateTreeNodes);
+                    if (++enginesResting == engineCount) res(stateTreeNodes);
 
                     return;
                 }
 
-                engine.setPosition(game.initialPosition, stateTreeNodes
-                    .slice(0, stateTreeNodeIndex + 1)
-                    .filter(node => node.state.move)
-                    .map(node => node.state.move!.uci)
+                engine.setPosition(
+                    game.initialPosition,
+                    stateTreeNodes
+                        .slice(0, stateTreeNodeIndex + 1)
+                        .filter(node => node.state.move)
+                        .map(node => node.state.move!.uci),
                 );
 
-                engine.evaluate({
-                    depth: options.engineDepth,
-                    timeLimit: options.engineTimeLimit
-                        ? options.engineTimeLimit * 1000
-                        : undefined,
-                    onEngineLine: line => {
-                        // Depth 0 is given for states with no legal moves
-                        const localProgress = line.depth == 0
-                            ? 1 : line.depth / options.engineDepth;
-                        
-                        // Progress value will already exist for cutoff node
-                        progresses[currentStateTreeNodeIndex] = Math.max(
-                            progresses[currentStateTreeNodeIndex] || 0,
-                            localProgress
-                        );
+                engine
+                    .evaluate({
+                        depth: options.engineDepth,
+                        timeLimit: options.engineTimeLimit
+                            ? options.engineTimeLimit * 1000
+                            : undefined,
+                        onEngineLine: line => {
+                            // Depth 0 is given for states with no legal moves
+                            const localProgress =
+                                line.depth == 0 ? 1 : line.depth / options.engineDepth;
 
-                        options.onProgress?.(getProgress());
-                    }
-                }).then(lines => {
-                    progresses[currentStateTreeNodeIndex] = 1;
+                            // Progress value will already exist for cutoff node
+                            progresses[currentStateTreeNodeIndex] = Math.max(
+                                progresses[currentStateTreeNodeIndex] || 0,
+                                localProgress,
+                            );
 
-                    currentStateTreeNode.state.engineLines = [
-                        ...currentStateTreeNode.state.engineLines,
-                        ...lines
-                    ];
+                            options.onProgress?.(getProgress());
+                        },
+                    })
+                    .then(lines => {
+                        progresses[currentStateTreeNodeIndex] = 1;
 
-                    evaluateNextPosition(engine);
-                });
+                        currentStateTreeNode.state.engineLines = [
+                            ...currentStateTreeNode.state.engineLines,
+                            ...lines,
+                        ];
+
+                        evaluateNextPosition(engine);
+                    });
 
                 stateTreeNodeIndex++;
             }

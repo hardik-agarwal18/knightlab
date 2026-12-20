@@ -12,10 +12,7 @@ interface DeleteArticleRequest {
     id?: string;
 }
 
-router.use(path,
-    express.json(),
-    internalAuthenticator()
-);
+router.use(path, express.json(), internalAuthenticator());
 
 router.post(path, async (req, res) => {
     const { id }: DeleteArticleRequest = req.body;

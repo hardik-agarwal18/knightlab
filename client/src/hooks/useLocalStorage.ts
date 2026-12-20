@@ -29,44 +29,31 @@ const useLocalStorageStore = create<LocalStorageStore>((set, get) => ({
         set(state => ({
             storage: {
                 ...state.storage,
-                [key]: value
-            }
+                [key]: value,
+            },
         }));
-    }
+    },
 }));
 
 function serialise(value: any) {
-    return typeof value == "object"
-        ? JSON.stringify(value)
-        : String(value);
+    return typeof value == "object" ? JSON.stringify(value) : String(value);
 }
 
-function useLocalStorage<ValueType>(
-    key: LocalStorageKey
-): ItemController<ValueType>;
+function useLocalStorage<ValueType>(key: LocalStorageKey): ItemController<ValueType>;
 
 function useLocalStorage<ValueType>(
     key: LocalStorageKey,
-    defaultValue: ValueType
+    defaultValue: ValueType,
 ): ItemController<ValueType> & { value: string };
 
-function useLocalStorage<ValueType>(
-    key: LocalStorageKey,
-    defaultValue?: ValueType 
-) {
-    const {
-        storage,
-        getLocalItem,
-        setLocalItem
-    } = useLocalStorageStore();
+function useLocalStorage<ValueType>(key: LocalStorageKey, defaultValue?: ValueType) {
+    const { storage, getLocalItem, setLocalItem } = useLocalStorageStore();
 
     const value = useMemo(() => {
         const localItem = getLocalItem(key);
-        const savedItem = localStorage.getItem(key) || (
-            defaultValue != undefined
-                ? serialise(defaultValue)
-                : undefined
-        );
+        const savedItem =
+            localStorage.getItem(key) ||
+            (defaultValue != undefined ? serialise(defaultValue) : undefined);
 
         if (!localItem && savedItem) {
             setLocalItem(key, savedItem);
@@ -92,7 +79,7 @@ function useLocalStorage<ValueType>(
     return {
         value: value,
         parsedValue: parse(),
-        set: set
+        set: set,
     };
 }
 

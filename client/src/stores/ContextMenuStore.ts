@@ -11,7 +11,7 @@ const useContextMenuStore = create<ContextMenuStore>(set => ({
 
     setOpenId(id) {
         set({ openId: id });
-    }
+    },
 }));
 
 export default useContextMenuStore;

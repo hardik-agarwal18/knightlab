@@ -20,7 +20,7 @@ router.get(path, async (req, res) => {
         displayName: req.user.name,
         username: req.user.username,
         roles: req.user.roles,
-        createdAt: req.user.createdAt.toISOString()
+        createdAt: req.user.createdAt.toISOString(),
     } satisfies AuthedUserProfile);
 });
 

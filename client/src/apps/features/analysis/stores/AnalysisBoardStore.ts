@@ -28,9 +28,7 @@ interface AnalysisBoardStore {
 }
 
 const useAnalysisBoardStore = create<AnalysisBoardStore>(set => ({
-    currentStateTreeNode: (
-        useAnalysisGameStore.getInitialState().analysisGame.stateTree
-    ),
+    currentStateTreeNode: useAnalysisGameStore.getInitialState().analysisGame.stateTree,
     currentStateTreeNodeUpdate: false,
     boardFlipped: false,
     autoplayEnabled: false,
@@ -42,16 +40,16 @@ const useAnalysisBoardStore = create<AnalysisBoardStore>(set => ({
     setCurrentStateTreeNode(node) {
         if (typeof node == "function") {
             return set(state => ({
-                currentStateTreeNode: node(state.currentStateTreeNode)
+                currentStateTreeNode: node(state.currentStateTreeNode),
             }));
         }
-        
+
         set({ currentStateTreeNode: node });
     },
 
     dispatchCurrentNodeUpdate() {
         set(state => ({
-            currentStateTreeNodeUpdate: !state.currentStateTreeNodeUpdate
+            currentStateTreeNodeUpdate: !state.currentStateTreeNodeUpdate,
         }));
     },
 
@@ -78,12 +76,12 @@ const useAnalysisBoardStore = create<AnalysisBoardStore>(set => ({
     setHighlightedSquares(squares) {
         if (typeof squares == "function") {
             return set(state => ({
-                highlightedSquares: squares(state.highlightedSquares)
+                highlightedSquares: squares(state.highlightedSquares),
             }));
         }
 
         set({ highlightedSquares: squares });
-    }
+    },
 }));
 
 export default useAnalysisBoardStore;

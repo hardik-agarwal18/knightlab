@@ -12,16 +12,10 @@ interface TransitiveAttacker {
     type: PieceSymbol;
 }
 
-function directAttackingMoves(
-    board: Chess,
-    piece: BoardPiece
-): RawMove[] {
+function directAttackingMoves(board: Chess, piece: BoardPiece): RawMove[] {
     // Set turn to attacker's side (opposite of piece)
     const attackerBoard = new Chess(
-        setFenTurn(
-            board.fen(),
-            adaptPieceColour(flipPieceColour(piece.color))
-        )
+        setFenTurn(board.fen(), adaptPieceColour(flipPieceColour(piece.color))),
     );
 
     const attackingMoves: RawMove[] = attackerBoard
@@ -31,19 +25,14 @@ function directAttackingMoves(
 
     const kingAttackerSquare = attackerBoard
         .attackers(piece.square)
-        .find(attackerSquare => (
-            attackerBoard.get(attackerSquare)?.type == KING
-        ));
+        .find(attackerSquare => attackerBoard.get(attackerSquare)?.type == KING);
 
-    if (
-        kingAttackerSquare
-        && !attackingMoves.some(attack => attack.piece == KING)
-    ) {
+    if (kingAttackerSquare && !attackingMoves.some(attack => attack.piece == KING)) {
         attackingMoves.push({
             piece: KING,
             color: flipPieceColour(piece.color),
             from: kingAttackerSquare,
-            to: piece.square
+            to: piece.square,
         });
     }
 
@@ -53,21 +42,19 @@ function directAttackingMoves(
 export function getAttackingMoves(
     board: Chess,
     piece: BoardPiece,
-    transitive: boolean = true
+    transitive: boolean = true,
 ): RawMove[] {
     const attackingMoves = directAttackingMoves(board, piece);
-    
+
     if (!transitive) return attackingMoves;
 
     // Keep a record of each transitive attacker and the FEN on
     // which they are considered a direct attacker
-    const frontier: TransitiveAttacker[] = attackingMoves.map(
-        attackingMove => ({
-            directFen: board.fen(),
-            square: attackingMove.from,
-            type: attackingMove.piece
-        })
-    );
+    const frontier: TransitiveAttacker[] = attackingMoves.map(attackingMove => ({
+        directFen: board.fen(),
+        square: attackingMove.from,
+        type: attackingMove.piece,
+    }));
 
     while (frontier.length > 0) {
         const transitiveAttacker = frontier.pop();
@@ -89,10 +76,10 @@ export function getAttackingMoves(
         // and new direct attackers list
         const revealedAttackingMoves = xorWith(
             oldAttackingMoves.filter(
-                attackingMove => attackingMove.from != transitiveAttacker.square
+                attackingMove => attackingMove.from != transitiveAttacker.square,
             ),
             directAttackingMoves(transitiveBoard, piece),
-            isEqual
+            isEqual,
         );
 
         // Record revealed attackers in final list
@@ -103,8 +90,8 @@ export function getAttackingMoves(
             ...revealedAttackingMoves.map(attackingMove => ({
                 directFen: transitiveBoard.fen(),
                 square: attackingMove.from,
-                type: attackingMove.piece
-            }))
+                type: attackingMove.piece,
+            })),
         );
     }
 

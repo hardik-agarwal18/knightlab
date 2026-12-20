@@ -7,8 +7,7 @@ import { pieceNames } from "@/constants/utils";
 export function parseFen(fen: string) {
     const fenParts = fen.split(" ");
 
-    const turnColour = fenParts[1] == "w"
-        ? PieceColour.WHITE : PieceColour.BLACK;
+    const turnColour = fenParts[1] == "w" ? PieceColour.WHITE : PieceColour.BLACK;
 
     const castlingRights = fenParts[2];
 
@@ -18,16 +17,16 @@ export function parseFen(fen: string) {
         castlingRights: {
             kingside: {
                 white: castlingRights.includes("K"),
-                black: castlingRights.includes("k")
+                black: castlingRights.includes("k"),
             },
             queenside: {
                 white: castlingRights.includes("Q"),
-                black: castlingRights.includes("q")
-            }
+                black: castlingRights.includes("q"),
+            },
         },
         enPassantSquare: fenParts[3] == "-" ? undefined : fenParts[3],
         fiftyMoveClock: parseInt(fenParts[4]),
-        fullMoveCount: parseInt(fenParts[5])
+        fullMoveCount: parseInt(fenParts[5]),
     };
 }
 
@@ -52,7 +51,7 @@ export function parseSanMove(san: string) {
         capture: san.includes("x"),
         promotion: san.includes("="),
         checkmate: san.includes("#"),
-        piece: san.charAt(0)
+        piece: san.charAt(0),
     };
 }
 
@@ -60,7 +59,7 @@ export function parseUciMove(uci: string) {
     return {
         from: uci.slice(0, 2) as Square,
         to: uci.slice(2, 4) as Square,
-        promotion: uci.charAt(4) || undefined
+        promotion: uci.charAt(4) || undefined,
     };
 }
 
@@ -85,7 +84,7 @@ export function getSimpleNotation(move: Move) {
         move.captured ? "on" : "from",
         move.from,
         move.captured ? "takes" : "to",
-        move.to
+        move.to,
     ];
 
     if (move.san.includes("#")) {
@@ -101,11 +100,7 @@ export function getSimpleNotation(move: Move) {
     return result.join(" ");
 }
 
-export function stringifyEvaluation(
-    evaluation: Evaluation,
-    forceSign = false,
-    precision = 2
-) {
+export function stringifyEvaluation(evaluation: Evaluation, forceSign = false, precision = 2) {
     const roundedValue = (evaluation.value / 100).toFixed(precision);
 
     if (evaluation.type == "centipawn") {
@@ -130,19 +125,12 @@ export function stringifyEvaluation(
 }
 
 export function getCaptureSquare(move: Move) {
-    return move.isEnPassant()
-        ? (move.to[0] + move.from[1]) as Square
-        : move.to;
+    return move.isEnPassant() ? ((move.to[0] + move.from[1]) as Square) : move.to;
 }
 
-export function getSubjectiveEvaluation(
-    evaluation: Evaluation,
-    colour: PieceColour
-): Evaluation {
+export function getSubjectiveEvaluation(evaluation: Evaluation, colour: PieceColour): Evaluation {
     return {
         type: evaluation.type,
-        value: evaluation.value * (
-            colour == PieceColour.WHITE ? 1 : -1
-        )
+        value: evaluation.value * (colour == PieceColour.WHITE ? 1 : -1),
     };
 }

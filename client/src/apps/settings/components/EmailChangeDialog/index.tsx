@@ -13,7 +13,7 @@ import {
     VerifyStatus,
     verifyButtonStrings,
     editProfileStrings,
-    verifyButtonColours
+    verifyButtonColours,
 } from "@/apps/settings/constants/utils";
 
 import EmailChangeDialogProps from "./EmailChangeDialogProps";
@@ -23,16 +23,19 @@ import * as styles from "./EmailChangeDialog.module.css";
 function EmailChangeDialog({ onClose }: EmailChangeDialogProps) {
     const { t } = useTranslation(["settings", "common"]);
 
-    const [ email, setEmail ] = useState("");
-    
-    const [ verifyStatus, setVerifyStatus ] = useState<VerifyStatus>("unsent");
-    const [ verifyError, setVerifyError ] = useState<string>();
+    const [email, setEmail] = useState("");
 
-    const buttonMessages = useMemo(() => ({
-        unsent: t(`${verifyButtonStrings}.unsent`),
-        sending: t(`${verifyButtonStrings}.sending`),
-        sent: t(`${verifyButtonStrings}.sent`)
-    }), []);
+    const [verifyStatus, setVerifyStatus] = useState<VerifyStatus>("unsent");
+    const [verifyError, setVerifyError] = useState<string>();
+
+    const buttonMessages = useMemo(
+        () => ({
+            unsent: t(`${verifyButtonStrings}.unsent`),
+            sending: t(`${verifyButtonStrings}.sending`),
+            sent: t(`${verifyButtonStrings}.sent`),
+        }),
+        [],
+    );
 
     async function changeEmail() {
         if (verifyStatus == "sent") return;
@@ -44,12 +47,12 @@ function EmailChangeDialog({ onClose }: EmailChangeDialogProps) {
 
         const response = await authClient.changeEmail({
             callbackURL: "/settings/account",
-            newEmail: email
+            newEmail: email,
         });
 
         if (response.error) {
             setVerifyStatus("unsent");
-            
+
             if (response.error.code == "EMAIL_IS_THE_SAME") {
                 setVerifyError(t(`${editProfileStrings}.email.same`));
             } else {
@@ -63,38 +66,36 @@ function EmailChangeDialog({ onClose }: EmailChangeDialogProps) {
         setVerifyStatus("sent");
     }
 
-    return <Dialog className={styles.wrapper} onClose={onClose}>
-        <span className={styles.message}>
-            {t(`${editProfileStrings}.email.verification`)}
-        </span>
+    return (
+        <Dialog className={styles.wrapper} onClose={onClose}>
+            <span className={styles.message}>{t(`${editProfileStrings}.email.verification`)}</span>
 
-        <div className={settingsStyles.updateDialogInputContainer}>
-            <TextField
-                className={settingsStyles.inputField}
-                placeholder={t("account.placeholders.email", { ns: "common" })}
-                value={email}
-                onChange={setEmail}
-            />
+            <div className={settingsStyles.updateDialogInputContainer}>
+                <TextField
+                    className={settingsStyles.inputField}
+                    placeholder={t("account.placeholders.email", { ns: "common" })}
+                    value={email}
+                    onChange={setEmail}
+                />
 
-            {verifyError && <LogMessage>
-                {verifyError}
-            </LogMessage>}
-        </div>
+                {verifyError && <LogMessage>{verifyError}</LogMessage>}
+            </div>
 
-        <div className={styles.verificationButtonContainer}>
-            <Button
-                className={styles.verificationButton}
-                style={{
-                    backgroundColor: verifyButtonColours[verifyStatus],
-                    cursor: verifyStatus == "unsent" ? "pointer" : "default"
-                }}
-                disabled={verifyStatus == "sending"}
-                onClick={changeEmail}
-            >
-                {buttonMessages[verifyStatus]}
-            </Button>
-        </div>
-    </Dialog>;
+            <div className={styles.verificationButtonContainer}>
+                <Button
+                    className={styles.verificationButton}
+                    style={{
+                        backgroundColor: verifyButtonColours[verifyStatus],
+                        cursor: verifyStatus == "unsent" ? "pointer" : "default",
+                    }}
+                    disabled={verifyStatus == "sending"}
+                    onClick={changeEmail}
+                >
+                    {buttonMessages[verifyStatus]}
+                </Button>
+            </div>
+        </Dialog>
+    );
 }
 
 export default EmailChangeDialog;

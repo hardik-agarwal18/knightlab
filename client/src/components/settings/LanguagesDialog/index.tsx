@@ -16,22 +16,23 @@ function LanguagesDialog({ onClose }: LanguagesDialogProps) {
         localStorage.setItem(LocalStorageKey.PREFERRED_LANGUAGE, id);
     }
 
-    return <Dialog className={styles.wrapper} onClose={onClose}>
-        <span className={styles.title}>
-            {t("footer.languagesDialog.select")}
-        </span>
+    return (
+        <Dialog className={styles.wrapper} onClose={onClose}>
+            <span className={styles.title}>{t("footer.languagesDialog.select")}</span>
 
-        <div className={styles.languages}>
-            {languages.map(lang => <div
-                key={lang.id}
-                className={styles.language}
-                onClick={() => setLanguage(lang.id)}
-            >
-                {lang.label}
-            </div>)}
-        </div>
-
-    </Dialog>;
+            <div className={styles.languages}>
+                {languages.map(lang => (
+                    <div
+                        key={lang.id}
+                        className={styles.language}
+                        onClick={() => setLanguage(lang.id)}
+                    >
+                        {lang.label}
+                    </div>
+                ))}
+            </div>
+        </Dialog>
+    );
 }
 
 export default LanguagesDialog;

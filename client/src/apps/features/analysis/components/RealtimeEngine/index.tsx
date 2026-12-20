@@ -24,20 +24,17 @@ function RealtimeEngine({
     cachedEngineLines,
     onEngineLines,
     onEvaluationStart,
-    onEvaluationComplete
+    onEvaluationComplete,
 }: RealtimeEngineProps) {
     const hydratedConfig = { ...config, lines: config.lines || 1 };
 
     const { t } = useTranslation("analysis");
 
-    const [ engine, setEngine ] = useState<Engine>();
+    const [engine, setEngine] = useState<Engine>();
 
-    const [
-        realtimeEngineLines,
-        setRealtimeEngineLines
-    ] = useState<EngineLine[]>([]);
+    const [realtimeEngineLines, setRealtimeEngineLines] = useState<EngineLine[]>([]);
 
-    const [ evaluationError, setEvaluationError ] = useState<string>();
+    const [evaluationError, setEvaluationError] = useState<string>();
 
     const evaluationDelayRef = useRef<Timeout>();
 
@@ -67,42 +64,40 @@ function RealtimeEngine({
     }, [hydratedConfig.version]);
 
     // Get number of lines expected to appear
-    const expectedLineCount = useMemo(() => Math.min(
-        new Chess(position).moves().length,
-        hydratedConfig.lines
-    ), [position, hydratedConfig.lines]);
+    const expectedLineCount = useMemo(
+        () => Math.min(new Chess(position).moves().length, hydratedConfig.lines),
+        [position, hydratedConfig.lines],
+    );
 
     // Calculate which lines should be displayed
-    const displayedCacheLines = useMemo(() => pickEngineLines(
-        position,
-        cachedEngineLines || [],
-        {
-            count: hydratedConfig.lines,
-            depth: hydratedConfig.depth,
-            source: hydratedConfig.version
-        }
-    ), [
-        position,
-        cachedEngineLines,
-        hydratedConfig.lines,
-        hydratedConfig.depth,
-        hydratedConfig.version
-    ]);
+    const displayedCacheLines = useMemo(
+        () =>
+            pickEngineLines(position, cachedEngineLines || [], {
+                count: hydratedConfig.lines,
+                depth: hydratedConfig.depth,
+                source: hydratedConfig.version,
+            }),
+        [
+            position,
+            cachedEngineLines,
+            hydratedConfig.lines,
+            hydratedConfig.depth,
+            hydratedConfig.version,
+        ],
+    );
 
-    const displayedLocalLines = useMemo(() => pickEngineLines(
-        position,
-        realtimeEngineLines,
-        {
-            count: hydratedConfig.lines,
-            source: hydratedConfig.version
-        }
-    ) || [], [realtimeEngineLines]);
+    const displayedLocalLines = useMemo(
+        () =>
+            pickEngineLines(position, realtimeEngineLines, {
+                count: hydratedConfig.lines,
+                source: hydratedConfig.version,
+            }) || [],
+        [realtimeEngineLines],
+    );
 
     const displayedLines = displayedCacheLines || displayedLocalLines;
 
-    useEffect(() => (
-        onEngineLines?.(displayedLines)
-    ), [displayedLines]);
+    useEffect(() => onEngineLines?.(displayedLines), [displayedLines]);
 
     async function evaluatePosition() {
         if (!engine) return;
@@ -116,20 +111,15 @@ function RealtimeEngine({
 
             const lines = await engine.evaluate({
                 depth: hydratedConfig.depth,
-                timeLimit: (
-                    hydratedConfig.timeLimit
-                    && (hydratedConfig.timeLimit * 1000)
-                ),
+                timeLimit: hydratedConfig.timeLimit && hydratedConfig.timeLimit * 1000,
                 onEngineLine: line => {
-                    setRealtimeEngineLines(prev => [ ...prev, line ]);
-                }
+                    setRealtimeEngineLines(prev => [...prev, line]);
+                },
             });
 
             onEvaluationComplete?.(lines);
         } catch {
-            setEvaluationError(
-                t("realtimeEngine.error")
-            );
+            setEvaluationError(t("realtimeEngine.error"));
         }
     }
 
@@ -150,48 +140,37 @@ function RealtimeEngine({
         }
 
         queueEvaluation();
-    }, [
-        position,
-        engine,
-        hydratedConfig.depth,
-        hydratedConfig.lines
-    ]);
+    }, [position, engine, hydratedConfig.depth, hydratedConfig.lines]);
 
-    return <div
-        className={`${styles.wrapper} ${className}`}
-        style={style}
-    >
-        <span className={styles.depth}>
-            <span>
-                {t("realtimeEngine.depth")}
+    return (
+        <div className={`${styles.wrapper} ${className}`} style={style}>
+            <span className={styles.depth}>
+                <span>{t("realtimeEngine.depth")}</span>
+
+                <span>{displayedLines.at(0)?.depth || 0}</span>
             </span>
 
-            <span>
-                {displayedLines.at(0)?.depth || 0}
-            </span>
-        </span>
+            {displayedLines.map((line, index) => (
+                <>
+                    <EngineLineInfo line={line} key={line.index} />
 
-        {displayedLines.map((line, index) => <>
-            <EngineLineInfo line={line} key={line.index} />
+                    {index != displayedLines.length - 1 && (
+                        <hr className={styles.engineLineSeparator} />
+                    )}
+                </>
+            ))}
 
-            {index != (displayedLines.length - 1)
-                && <hr className={styles.engineLineSeparator} />
-            }
-        </>)}
+            {displayedLines.at(0)?.depth != 0 &&
+                range(Math.max(0, expectedLineCount - displayedLines.length)).map(() => (
+                    <>
+                        <hr className={styles.engineLineSeparator} />
+                        <SkeletonLine />
+                    </>
+                ))}
 
-        {displayedLines.at(0)?.depth != 0
-            && range(
-                Math.max(0, expectedLineCount - displayedLines.length)
-            ).map(() => <>
-                <hr className={styles.engineLineSeparator} />
-                <SkeletonLine/>
-            </>)
-        }
-
-        {evaluationError && <LogMessage>
-            {evaluationError}
-        </LogMessage>}
-    </div>;
+            {evaluationError && <LogMessage>{evaluationError}</LogMessage>}
+        </div>
+    );
 }
 
 export default RealtimeEngine;

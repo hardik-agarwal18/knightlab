@@ -7,11 +7,7 @@ import footerRouter from "./footer";
 
 const router = Router();
 
-router.use("/",
-    accountRouter,
-    featuresRouter,
-    footerRouter
-);
+router.use("/", accountRouter, featuresRouter, footerRouter);
 
 router.get("/settings*", appRouter("settings.html"));
 

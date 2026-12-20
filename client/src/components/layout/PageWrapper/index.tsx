@@ -23,48 +23,45 @@ function PageWrapper({
     contentClassName,
     contentStyle,
     footerClassName,
-    footerStyle
+    footerStyle,
 }: PageWrapperProps) {
     useAnalyticsTag();
 
-    const bugReportingMode = useSettingsStore(
-        state => state.settings.bugReportingMode
-    );
+    const bugReportingMode = useSettingsStore(state => state.settings.bugReportingMode);
 
     const { announcement, status: announcementStatus } = useAnnouncement();
 
-    const [ announcementOpen, setAnnouncementOpen ] = useState(true);
+    const [announcementOpen, setAnnouncementOpen] = useState(true);
 
-    return <QueryClientProvider client={queryClient}>
-        <div className={className} style={style}>
-            {announcementOpen && announcementStatus == "success"
-                && <Announcement
-                    style={{ zIndex: 99 }}
-                    setOpen={setAnnouncementOpen}
-                    colour={announcement.colour}
-                >
-                    <ReactMarkdown className={styles.announcementMarkdown}>
-                        {announcement.content}
-                    </ReactMarkdown>
-                </Announcement>
-            }
+    return (
+        <QueryClientProvider client={queryClient}>
+            <div className={className} style={style}>
+                {announcementOpen && announcementStatus == "success" && (
+                    <Announcement
+                        style={{ zIndex: 99 }}
+                        setOpen={setAnnouncementOpen}
+                        colour={announcement.colour}
+                    >
+                        <ReactMarkdown className={styles.announcementMarkdown}>
+                            {announcement.content}
+                        </ReactMarkdown>
+                    </Announcement>
+                )}
 
-            <NavigationBar/>
+                <NavigationBar />
 
-            <div
-                className={`${styles.content} ${contentClassName}`}
-                style={contentStyle}
-            >
-                {children}
+                <div className={`${styles.content} ${contentClassName}`} style={contentStyle}>
+                    {children}
+                </div>
+
+                <Footer className={footerClassName} style={footerStyle} />
+
+                {bugReportingMode && <BugReportingWidget />}
+
+                <ToastContainer />
             </div>
-
-            <Footer className={footerClassName} style={footerStyle} />
-
-            {bugReportingMode && <BugReportingWidget/>}
-
-            <ToastContainer/>
-        </div>
-    </QueryClientProvider>;
+        </QueryClientProvider>
+    );
 }
 
 export default PageWrapper;

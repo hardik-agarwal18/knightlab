@@ -8,10 +8,8 @@ function useAuthErrors() {
     return (errorCode?: string) => {
         if (!errorCode) return t("unknownError");
 
-        const error = Object.values(accountErrors).find(
-            error => error.code == errorCode
-        );
-        
+        const error = Object.values(accountErrors).find(error => error.code == errorCode);
+
         return t(error?.message || "unknownError");
     };
 }

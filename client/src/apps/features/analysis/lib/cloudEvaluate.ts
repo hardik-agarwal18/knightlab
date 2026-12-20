@@ -10,8 +10,7 @@ type CloudEvaluation = components["schemas"]["CloudEval"];
 
 async function getCloudEvaluation(fen: string, targetCount = 1) {
     const cloudResponse = await fetch(
-        "https://lichess.org/api/cloud-eval"
-        + `?fen=${fen}&multiPv=${targetCount}`
+        "https://lichess.org/api/cloud-eval" + `?fen=${fen}&multiPv=${targetCount}`,
     );
 
     if (!cloudResponse.ok) {
@@ -28,15 +27,14 @@ async function getCloudEvaluation(fen: string, targetCount = 1) {
         const lineMoves: Move[] = [];
 
         for (const lichessUciMove of variation.moves.split(" ")) {
-            const uciMove = lichessCastlingMoves[lichessUciMove]
-                || lichessUciMove;
+            const uciMove = lichessCastlingMoves[lichessUciMove] || lichessUciMove;
 
             try {
                 const parsedMove = variationBoard.move(uciMove);
 
                 lineMoves.push({
                     san: parsedMove.san,
-                    uci: parsedMove.lan
+                    uci: parsedMove.lan,
                 });
             } catch {
                 break;
@@ -45,13 +43,13 @@ async function getCloudEvaluation(fen: string, targetCount = 1) {
 
         engineLines.push({
             evaluation: {
-                type: ("mate" in variation) ? "mate" : "centipawn",
-                value: ("mate" in variation) ? variation.mate : variation.cp
+                type: "mate" in variation ? "mate" : "centipawn",
+                value: "mate" in variation ? variation.mate : variation.cp,
             },
             source: EngineVersion.LICHESS_CLOUD,
             depth: cloudEvaluation.depth,
             index: cloudEvaluation.pvs.indexOf(variation) + 1,
-            moves: lineMoves
+            moves: lineMoves,
         });
     }
 

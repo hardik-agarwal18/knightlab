@@ -2,59 +2,48 @@ import { StatusCodes } from "http-status-codes";
 import { clone } from "lodash-es";
 
 import AnalysisOptions from "shared/lib/reporter/types/AnalysisOptions";
-import {
-    GameAnalysis,
-    SerializedGameAnalysis
-} from "shared/types/game/GameAnalysis";
+import { GameAnalysis, SerializedGameAnalysis } from "shared/types/game/GameAnalysis";
 import {
     StateTreeNode,
     serializeNode,
-    deserializeNode
+    deserializeNode,
 } from "shared/types/game/position/StateTreeNode";
 import APIResponse from "@/types/APIResponse";
 
 export async function analyseStateTree(
     rootNode: StateTreeNode,
-    options?: AnalysisOptions
+    options?: AnalysisOptions,
 ): APIResponse<{ gameAnalysis: GameAnalysis }> {
-    const reportURL = "/api/analysis/analyse"
-        + `?brilliant=${String(options?.includeBrilliant)}`
-        + `&critical=${String(options?.includeCritical)}`
-        + `&theory=${String(options?.includeTheory)}`;
+    const reportURL =
+        "/api/analysis/analyse" +
+        `?brilliant=${String(options?.includeBrilliant)}` +
+        `&critical=${String(options?.includeCritical)}` +
+        `&theory=${String(options?.includeTheory)}`;
 
     const reportResponse = await fetch(reportURL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(
-            serializeNode(rootNode)
-        )
+        body: JSON.stringify(serializeNode(rootNode)),
     });
 
-    if (!reportResponse.ok)
-        return { status: reportResponse.status };
+    if (!reportResponse.ok) return { status: reportResponse.status };
 
-    const serializedAnalysis: SerializedGameAnalysis = (
-        await reportResponse.json()
-    );
+    const serializedAnalysis: SerializedGameAnalysis = await reportResponse.json();
 
     return {
         status: reportResponse.status,
         gameAnalysis: {
             ...serializedAnalysis,
-            stateTree: deserializeNode(
-                serializedAnalysis.stateTree,
-                rootNode
-            )
-        }
+            stateTree: deserializeNode(serializedAnalysis.stateTree, rootNode),
+        },
     };
 }
 
 export async function analyseNode(
     node: StateTreeNode,
-    options?: AnalysisOptions
+    options?: AnalysisOptions,
 ): APIResponse<{ node: StateTreeNode }> {
-    if (!node.parent)
-        return { status: StatusCodes.BAD_REQUEST };
+    if (!node.parent) return { status: StatusCodes.BAD_REQUEST };
 
     const childlessNode = clone(node);
     childlessNode.children = [];
@@ -67,6 +56,6 @@ export async function analyseNode(
 
     return {
         status: reportResult.status,
-        node: analysedNode
+        node: analysedNode,
     };
 }

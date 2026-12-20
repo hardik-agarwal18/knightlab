@@ -6,10 +6,6 @@ import changeUsernameRouter from "./changeUsername";
 
 const router = Router();
 
-router.use("/auth",
-    captchaRouter,
-    analysisSessionRouter,
-    changeUsernameRouter
-);
+router.use("/auth", captchaRouter, analysisSessionRouter, changeUsernameRouter);
 
 export default router;

@@ -1,7 +1,4 @@
-import {
-    PieceSymbol,
-    PAWN, KNIGHT, BISHOP, ROOK, QUEEN, KING
-} from "chess.js";
+import { PieceSymbol, PAWN, KNIGHT, BISHOP, ROOK, QUEEN, KING } from "chess.js";
 
 import AnalysedGame from "@/types/game/AnalysedGame";
 import { StateTreeNode } from "@/types/game/position/StateTreeNode";
@@ -20,8 +17,8 @@ export const defaultRootNode: StateTreeNode = {
     children: [],
     state: {
         fen: STARTING_FEN,
-        engineLines: startingLines as EngineLine[]
-    }
+        engineLines: startingLines as EngineLine[],
+    },
 };
 
 export const defaultAnalysedGame: AnalysedGame = {
@@ -30,20 +27,20 @@ export const defaultAnalysedGame: AnalysedGame = {
     players: {
         white: {
             username: "White",
-            result: GameResult.UNKNOWN
+            result: GameResult.UNKNOWN,
         },
         black: {
             username: "Black",
-            result: GameResult.UNKNOWN
-        }
+            result: GameResult.UNKNOWN,
+        },
     },
     stateTree: defaultRootNode,
-    variant: Variant.STANDARD
+    variant: Variant.STANDARD,
 };
 
 export const defaultEvaluation: Evaluation = {
     type: "centipawn",
-    value: 0
+    value: 0,
 };
 
 export const pieceNames: Record<PieceSymbol, string> = {
@@ -52,21 +49,21 @@ export const pieceNames: Record<PieceSymbol, string> = {
     [BISHOP]: "Bishop",
     [ROOK]: "Rook",
     [QUEEN]: "Queen",
-    [KING]: "King"
+    [KING]: "King",
 };
 
-export const pieceValues: Record<PieceSymbol, number> = { 
+export const pieceValues: Record<PieceSymbol, number> = {
     [PAWN]: 1,
     [KNIGHT]: 3,
     [BISHOP]: 3,
     [ROOK]: 5,
     [QUEEN]: 9,
-    [KING]: Infinity
+    [KING]: Infinity,
 };
 
 export const lichessCastlingMoves: Record<string, string> = {
     e8h8: "e8g8",
     e1h1: "e1g1",
     e8a8: "e8c8",
-    e1a1: "e1c1"
+    e1a1: "e1c1",
 };

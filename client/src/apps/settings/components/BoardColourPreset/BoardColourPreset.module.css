@@ -7,7 +7,7 @@
 
     border: 2px solid var(--ui-shade-5);
     border-radius: 10px;
-    
+
     cursor: pointer;
     overflow: hidden;
     transition: border 0.3s ease;

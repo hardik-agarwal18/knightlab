@@ -1,20 +1,14 @@
 import ReportOptions from "./types/AnalysisOptions";
 import { StateTreeNode } from "@/types/game/position/StateTreeNode";
 import { Classification, classifValues } from "@/constants/Classification";
-import {
-    extractPreviousStateTreeNode,
-    extractCurrentStateTreeNode
-} from "./utils/extractNode";
+import { extractPreviousStateTreeNode, extractCurrentStateTreeNode } from "./utils/extractNode";
 
 import { getOpeningName } from "./utils/opening";
 import { pointLossClassify } from "./classification/pointLoss";
 import { considerBrilliantClassification } from "./classification/brilliant";
 import { considerCriticalClassification } from "./classification/critical";
 
-export function classify(
-    node: StateTreeNode,
-    options?: ReportOptions
-) {
+export function classify(node: StateTreeNode, options?: ReportOptions) {
     if (!node.parent) {
         throw new Error("no parent node exists to compare with.");
     }
@@ -30,7 +24,7 @@ export function classify(
         includeBrilliant: true,
         includeCritical: true,
         includeTheory: true,
-        ...options
+        ...options,
     };
 
     // Consider forced classification
@@ -53,22 +47,18 @@ export function classify(
     const topMovePlayed = previous.topMove.san == current.playedMove.san;
 
     // Point loss classify
-    let classification = topMovePlayed
-        ? Classification.BEST
-        : pointLossClassify(previous, current);
+    let classification = topMovePlayed ? Classification.BEST : pointLossClassify(previous, current);
 
     // Consider only and brilliant classification
-    if (
-        opts.includeCritical
-        && topMovePlayed
-        && considerCriticalClassification(previous, current)
-    ) classification = Classification.CRITICAL;
+    if (opts.includeCritical && topMovePlayed && considerCriticalClassification(previous, current))
+        classification = Classification.CRITICAL;
 
     if (
-        opts.includeBrilliant
-        && classifValues[classification] >= classifValues[Classification.BEST]
-        && considerBrilliantClassification(previous, current)
-    ) classification = Classification.BRILLIANT;
+        opts.includeBrilliant &&
+        classifValues[classification] >= classifValues[Classification.BEST] &&
+        considerBrilliantClassification(previous, current)
+    )
+        classification = Classification.BRILLIANT;
 
     return classification;
 }

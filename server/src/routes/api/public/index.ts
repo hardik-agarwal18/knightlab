@@ -8,12 +8,13 @@ import newsPagesRouter from "./news/pages";
 
 const router = Router();
 
-router.use("/public",
+router.use(
+    "/public",
     announcementRouter,
     profileRouter,
     archivedGameRouter,
     newsArticlesRouter,
-    newsPagesRouter
+    newsPagesRouter,
 );
 
 export default router;

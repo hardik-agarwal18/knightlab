@@ -12,20 +12,14 @@ import { setFenTurn } from "@/lib/utils/chess";
  * danger levels is enabled, it is also trapped if moving it allows the
  * opponent a larger counterthreat.
  */
-export function isPieceTrapped(
-    board: Chess,
-    piece: BoardPiece,
-    dangerLevels = true
-) {
-    const calibratedBoard = new Chess(
-        setFenTurn(board.fen(), adaptPieceColour(piece.color))
-    );
+export function isPieceTrapped(board: Chess, piece: BoardPiece, dangerLevels = true) {
+    const calibratedBoard = new Chess(setFenTurn(board.fen(), adaptPieceColour(piece.color)));
 
     const standingPieceSafety = isPieceSafe(calibratedBoard, piece);
-    
+
     const pieceMoves = calibratedBoard.moves({
         square: piece.square,
-        verbose: true
+        verbose: true,
     });
 
     const allMovesUnsafe = pieceMoves.every(move => {
@@ -33,17 +27,14 @@ export function isPieceTrapped(
 
         const escapeBoard = new Chess(calibratedBoard.fen());
 
-        if (
-            dangerLevels
-            && moveCreatesGreaterThreat(escapeBoard, piece, move)
-        ) return true;
+        if (dangerLevels && moveCreatesGreaterThreat(escapeBoard, piece, move)) return true;
 
         const escapeMove = escapeBoard.move(move);
 
         const escapedPieceSafety = isPieceSafe(
             escapeBoard,
             { ...piece, square: escapeMove.to },
-            escapeMove
+            escapeMove,
         );
 
         return !escapedPieceSafety;

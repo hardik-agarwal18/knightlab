@@ -11,21 +11,21 @@ const SignIn = lazy(() => import("./pages/SignIn"));
 import "@/i18n";
 import "@/index.css";
 
-const root = ReactDOM.createRoot(
-    document.querySelector(".root")!
-);
+const root = ReactDOM.createRoot(document.querySelector(".root")!);
 
 function App() {
-return <BrowserRouter>
-        <PageWrapper>
-            <Suspense fallback={<LoadingPlaceholder/>}>
-                <Routes>
-                    <Route path="/signup" element={<SignUp/>} />
-                    <Route path="/signin" element={<SignIn/>} />
-                </Routes>
-            </Suspense>
-        </PageWrapper>
-    </BrowserRouter>;
+    return (
+        <BrowserRouter>
+            <PageWrapper>
+                <Suspense fallback={<LoadingPlaceholder />}>
+                    <Routes>
+                        <Route path="/signup" element={<SignUp />} />
+                        <Route path="/signin" element={<SignIn />} />
+                    </Routes>
+                </Suspense>
+            </PageWrapper>
+        </BrowserRouter>
+    );
 }
 
-root.render(<App/>);
+root.render(<App />);

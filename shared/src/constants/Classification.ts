@@ -9,7 +9,7 @@ export enum Classification {
     BLUNDER = "blunder",
     THEORY = "theory",
     FORCED = "forced",
-    RISKY = "risky"
+    RISKY = "risky",
 }
 
 export const classifValues: Record<Classification, number> = {
@@ -23,7 +23,7 @@ export const classifValues: Record<Classification, number> = {
     [Classification.CRITICAL]: 5,
     [Classification.BRILLIANT]: 5,
     [Classification.FORCED]: 5,
-    [Classification.THEORY]: 5
+    [Classification.THEORY]: 5,
 };
 
 // https://en.wikipedia.org/wiki/Portable_Game_Notation#Standard_NAGs
@@ -33,5 +33,5 @@ export const classifNags: Record<string, string | undefined> = {
     [Classification.INACCURACY]: "$6",
     [Classification.MISTAKE]: "$2",
     [Classification.BLUNDER]: "$4",
-    [Classification.RISKY]: "$5"
+    [Classification.RISKY]: "$5",
 };

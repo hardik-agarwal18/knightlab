@@ -11,7 +11,7 @@ import useAnalyseGame from "@analysis/hooks/useAnalyseGame";
 function getStatusTitle(status: AnalysisStatus) {
     const statusTitles: Record<string, string | undefined> = {
         [AnalysisStatus.EVALUATING]: "progressReporter.evaluating",
-        [AnalysisStatus.AWAITING_CAPTCHA]: "progressReporter.awaitingCaptcha"
+        [AnalysisStatus.AWAITING_CAPTCHA]: "progressReporter.awaitingCaptcha",
     };
 
     return statusTitles[status];
@@ -20,17 +20,10 @@ function getStatusTitle(status: AnalysisStatus) {
 function AnalysisProgress() {
     const { t } = useTranslation("analysis");
 
-    const {
-        evaluationProgress,
-        analysisStatus,
-        analysisError,
-        setAnalysisError
-    } = useAnalysisProgressStore();
+    const { evaluationProgress, analysisStatus, analysisError, setAnalysisError } =
+        useAnalysisProgressStore();
 
-    const {
-        analysisSessionToken,
-        analysisCaptchaError
-    } = useAnalysisSessionStore();
+    const { analysisSessionToken, analysisCaptchaError } = useAnalysisSessionStore();
 
     const analyseGame = useAnalyseGame();
 
@@ -59,25 +52,24 @@ function AnalysisProgress() {
         }
 
         analyseGame();
-    }, [
-        analysisSessionToken,
-        analysisStatus,
-        analysisCaptchaError
-    ]);
+    }, [analysisSessionToken, analysisStatus, analysisCaptchaError]);
 
     const statusTitle = getStatusTitle(analysisStatus);
 
     if (analysisStatus == AnalysisStatus.INACTIVE) return null;
 
-    return <ProgressReporter
-        progress={evaluationProgress}
-        title={statusTitle ? t(statusTitle) : undefined}
-        tooltip={analysisStatus == AnalysisStatus.EVALUATING
-            ? t("progressReporter.evaluatingTooltip")
-            : t("progressReporter.captchaTooltip")
-        }
-        error={analysisError}
-    />;
+    return (
+        <ProgressReporter
+            progress={evaluationProgress}
+            title={statusTitle ? t(statusTitle) : undefined}
+            tooltip={
+                analysisStatus == AnalysisStatus.EVALUATING
+                    ? t("progressReporter.evaluatingTooltip")
+                    : t("progressReporter.captchaTooltip")
+            }
+            error={analysisError}
+        />
+    );
 }
 
 export default AnalysisProgress;

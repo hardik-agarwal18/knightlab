@@ -10,25 +10,24 @@ import * as styles from "./GameAnalysis.module.css";
 function GameAnalysis() {
     const { analysisGame } = useAnalysisGameStore();
 
-    const {
-        currentStateTreeNode,
-        setCurrentStateTreeNode,
-        setAutoplayEnabled
-    } = useAnalysisBoardStore();
-    
-    return <StateTreeEditor
-        className={styles.stateTreeEditor}
-        stateTreeRootNode={analysisGame.stateTree}
-        onMoveClick={node => {
-            setCurrentStateTreeNode(node);
-        
-            if (node != currentStateTreeNode) {
-                playBoardSound(node);
-            }
+    const { currentStateTreeNode, setCurrentStateTreeNode, setAutoplayEnabled } =
+        useAnalysisBoardStore();
 
-            setAutoplayEnabled(false);
-        }}
-    />;
+    return (
+        <StateTreeEditor
+            className={styles.stateTreeEditor}
+            stateTreeRootNode={analysisGame.stateTree}
+            onMoveClick={node => {
+                setCurrentStateTreeNode(node);
+
+                if (node != currentStateTreeNode) {
+                    playBoardSound(node);
+                }
+
+                setAutoplayEnabled(false);
+            }}
+        />
+    );
 }
 
 export default GameAnalysis;

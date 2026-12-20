@@ -26,12 +26,8 @@ function StateTreeTraverser({ className, style }: StateTreeTraverserProps) {
 
     const { analysisGame } = useAnalysisGameStore();
 
-    const {
-        currentStateTreeNode,
-        setCurrentStateTreeNode,
-        autoplayEnabled,
-        setAutoplayEnabled
-    } = useAnalysisBoardStore();
+    const { currentStateTreeNode, setCurrentStateTreeNode, autoplayEnabled, setAutoplayEnabled } =
+        useAnalysisBoardStore();
 
     const autoplayIntervalRef = useRef<Interval>();
 
@@ -51,8 +47,7 @@ function StateTreeTraverser({ className, style }: StateTreeTraverserProps) {
     }
 
     function traverseToEnd() {
-        const finalNode = getNodeChain(analysisGame.stateTree).at(-1)
-            || analysisGame.stateTree;
+        const finalNode = getNodeChain(analysisGame.stateTree).at(-1) || analysisGame.stateTree;
 
         setCurrentStateTreeNode(finalNode);
         playBoardSound(finalNode);
@@ -88,49 +83,47 @@ function StateTreeTraverser({ className, style }: StateTreeTraverserProps) {
     useHotkeys("left", traverseBackwards, hotkeyConfig);
     useHotkeys("right", traverseForwards, hotkeyConfig);
 
-    return <div className={`${styles.wrapper} ${className}`} style={style}>
-        <img
-            src={iconInterfaceStart}
-            width={50}
-            onClick={traverseToBeginning}
-            title={t("stateTreeTraverser.beginning")}
-        />
+    return (
+        <div className={`${styles.wrapper} ${className}`} style={style}>
+            <img
+                src={iconInterfaceStart}
+                width={50}
+                onClick={traverseToBeginning}
+                title={t("stateTreeTraverser.beginning")}
+            />
 
-        <img
-            src={iconInterfaceBack}
-            width={50}
-            onClick={traverseBackwards}
-            title={t("stateTreeTraverser.back")}
-        />
+            <img
+                src={iconInterfaceBack}
+                width={50}
+                onClick={traverseBackwards}
+                title={t("stateTreeTraverser.back")}
+            />
 
-        <div
-            className={styles.autoplayContainer}
-            onClick={() => setAutoplayEnabled(!autoplayEnabled)}
-            title={autoplayEnabled
-                ? t("stateTreeTraverser.pause")
-                : t("stateTreeTraverser.play")
-            }
-        >
-            <img width={50} src={autoplayEnabled
-                ? iconInterfacePause
-                : iconInterfacePlay
-            }/>
+            <div
+                className={styles.autoplayContainer}
+                onClick={() => setAutoplayEnabled(!autoplayEnabled)}
+                title={
+                    autoplayEnabled ? t("stateTreeTraverser.pause") : t("stateTreeTraverser.play")
+                }
+            >
+                <img width={50} src={autoplayEnabled ? iconInterfacePause : iconInterfacePlay} />
+            </div>
+
+            <img
+                src={iconInterfaceNext}
+                width={50}
+                onClick={traverseForwards}
+                title={t("stateTreeTraverser.next")}
+            />
+
+            <img
+                src={iconInterfaceEnd}
+                width={50}
+                onClick={traverseToEnd}
+                title={t("stateTreeTraverser.end")}
+            />
         </div>
-
-        <img
-            src={iconInterfaceNext}
-            width={50}
-            onClick={traverseForwards}
-            title={t("stateTreeTraverser.next")}
-        />
-
-        <img
-            src={iconInterfaceEnd}
-            width={50}
-            onClick={traverseToEnd}
-            title={t("stateTreeTraverser.end")}
-        />
-    </div>;
+    );
 }
 
 export default StateTreeTraverser;

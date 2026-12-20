@@ -10,22 +10,18 @@ import parseFenString from "@/lib/games/fen";
 import parseStateTree from "shared/lib/stateTree/parse";
 
 function useGameLoader() {
-    const [ searchParams ] = useSearchParams();
+    const [searchParams] = useSearchParams();
 
     const { setAnalysisGame, setGameAnalysisOpen } = useAnalysisGameStore(
         useShallow(state => ({
             setAnalysisGame: state.setAnalysisGame,
-            setGameAnalysisOpen: state.setGameAnalysisOpen
-        }))
+            setGameAnalysisOpen: state.setGameAnalysisOpen,
+        })),
     );
 
-    const setCurrentStateTreeNode = useAnalysisBoardStore(
-        state => state.setCurrentStateTreeNode
-    );
+    const setCurrentStateTreeNode = useAnalysisBoardStore(state => state.setCurrentStateTreeNode);
 
-    const setDisplayedEngineLines = useRealtimeEngineStore(
-        state => state.setDisplayedEngineLines
-    );
+    const setDisplayedEngineLines = useRealtimeEngineStore(state => state.setDisplayedEngineLines);
 
     async function loadGame() {
         const gameId = searchParams.get("game");

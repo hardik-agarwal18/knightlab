@@ -18,59 +18,56 @@ function RealtimeEngineArea() {
 
     const { activeTab } = useAnalysisTabStore();
 
-    const initialPosition = useAnalysisGameStore(
-        state => state.analysisGame.initialPosition
-    );
+    const initialPosition = useAnalysisGameStore(state => state.analysisGame.initialPosition);
 
-    const {
-        currentStateTreeNode,
-        currentEngineLines
-    } = useAnalysisBoardStore(
+    const { currentStateTreeNode, currentEngineLines } = useAnalysisBoardStore(
         useShallow(state => ({
             currentStateTreeNode: state.currentStateTreeNode,
-            currentEngineLines: state.currentStateTreeNode.state.engineLines
-        }))
+            currentEngineLines: state.currentStateTreeNode.state.engineLines,
+        })),
     );
 
-    const setDisplayedEngineLines = useRealtimeEngineStore(
-        state => state.setDisplayedEngineLines
-    );
+    const setDisplayedEngineLines = useRealtimeEngineStore(state => state.setDisplayedEngineLines);
 
     const considerRealtimeAnalyse = useRealtimeAnalyser();
 
-    const playedUciMoves = useMemo(() => (
-        getNodeParentChain(currentStateTreeNode)
-            .reverse()
-            .filter(node => node.state.move)
-            .map(node => node.state.move!.uci)
-    ), [currentStateTreeNode]);
+    const playedUciMoves = useMemo(
+        () =>
+            getNodeParentChain(currentStateTreeNode)
+                .reverse()
+                .filter(node => node.state.move)
+                .map(node => node.state.move!.uci),
+        [currentStateTreeNode],
+    );
 
-    return <RealtimeEngine
-        initialPosition={initialPosition}
-        playedUciMoves={playedUciMoves}
-        config={{
-            ...settings.analysis.engine,
-            timeLimit: settings.analysis.engine.timeLimitEnabled
-                ? settings.analysis.engine.timeLimit
-                : undefined
-        }}
-        cachedEngineLines={currentEngineLines}
-        onEngineLines={setDisplayedEngineLines}
-        onEvaluationComplete={lines => {
-            currentStateTreeNode.state.engineLines = uniqWith(
-                currentStateTreeNode.state.engineLines.concat(lines),
-                isEngineLineEqual
-            );
+    return (
+        <RealtimeEngine
+            initialPosition={initialPosition}
+            playedUciMoves={playedUciMoves}
+            config={{
+                ...settings.analysis.engine,
+                timeLimit: settings.analysis.engine.timeLimitEnabled
+                    ? settings.analysis.engine.timeLimit
+                    : undefined,
+            }}
+            cachedEngineLines={currentEngineLines}
+            onEngineLines={setDisplayedEngineLines}
+            onEvaluationComplete={lines => {
+                currentStateTreeNode.state.engineLines = uniqWith(
+                    currentStateTreeNode.state.engineLines.concat(lines),
+                    isEngineLineEqual,
+                );
 
-            considerRealtimeAnalyse();
-        }}
-        style={{
-            display: (
-                activeTab == AnalysisTab.REPORT
-                || !settings.analysis.engine.enabled
-            ) ? "none" : undefined
-        }}
-    />;
+                considerRealtimeAnalyse();
+            }}
+            style={{
+                display:
+                    activeTab == AnalysisTab.REPORT || !settings.analysis.engine.enabled
+                        ? "none"
+                        : undefined,
+            }}
+        />
+    );
 }
 
 export default RealtimeEngineArea;

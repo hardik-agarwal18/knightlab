@@ -10,7 +10,7 @@ export const monthNames = [
     "September",
     "October",
     "November",
-    "December"
+    "December",
 ];
 
 export function padDateNumber(dateNumber: number) {
@@ -31,6 +31,6 @@ export function getMonthLength(month: number) {
 
 export function formatDate(date: Date) {
     const shortMonthName = monthNames[date.getMonth()].slice(0, 3);
-    
+
     return `${date.getDate()} ${shortMonthName} ${date.getFullYear()}`;
 }

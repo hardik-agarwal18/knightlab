@@ -5,9 +5,7 @@ import appRouter from "@/lib/appRouter";
 
 const router = Router();
 
-router.get(/^\/(signin|signup)/,
-    appRouter("account/signin.html")
-);
+router.get(/^\/(signin|signup)/, appRouter("account/signin.html"));
 
 // Profile page route disabled until the page is useful
 // router.get("/profile/:username", async (req, res, next) => {
@@ -25,9 +23,10 @@ router.get(/^\/(signin|signup)/,
 //     profileRouter(req, res, next);
 // });
 
-router.get("/auth/reset-password",
+router.get(
+    "/auth/reset-password",
     accountAuthenticator(true),
-    appRouter("account/resetPassword.html")
+    appRouter("account/resetPassword.html"),
 );
 
 export default router;

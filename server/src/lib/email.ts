@@ -10,9 +10,7 @@ interface AccountEmailOptions {
     plaintextFallback?: string;
 }
 
-const accountEmailTemplate = readFileSync(
-    "server/src/resources/account.html", "utf-8"
-);
+const accountEmailTemplate = readFileSync("server/src/resources/account.html", "utf-8");
 
 export async function sendAccountEmail(options: AccountEmailOptions) {
     if (!process.env.ORIGIN || !process.env.EMAIL_ACCOUNT) {
@@ -25,8 +23,8 @@ export async function sendAccountEmail(options: AccountEmailOptions) {
         requireTLS: true,
         auth: {
             user: process.env.EMAIL_ACCOUNT,
-            pass: process.env.AUTOMATED_EMAIL_KEY
-        }
+            pass: process.env.AUTOMATED_EMAIL_KEY,
+        },
     });
 
     await transporter.sendMail({
@@ -41,9 +39,6 @@ export async function sendAccountEmail(options: AccountEmailOptions) {
             .replace(/\${VERIFICATION_URL}/gi, options.buttonUrl)
             .replace(/\${BUTTON_LABEL}/gi, options.buttonLabel)
             .replace(/\${EMAIL_ACCOUNT}/gi, process.env.EMAIL_ACCOUNT)
-            .replace(
-                /\${COPYRIGHT_YEAR}/gi,
-                new Date().getFullYear().toString()
-            )
+            .replace(/\${COPYRIGHT_YEAR}/gi, new Date().getFullYear().toString()),
     });
 }

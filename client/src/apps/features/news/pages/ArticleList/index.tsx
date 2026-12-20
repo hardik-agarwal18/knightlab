@@ -24,26 +24,20 @@ import iconNext from "@assets/img/interface/next.svg";
 function News() {
     const { t } = useTranslation("otherPages");
 
-    const [ searchParams, setSearchParams ] = useSearchParams();
+    const [searchParams, setSearchParams] = useSearchParams();
 
-    const [ page, setPage ] = useState(1);
+    const [page, setPage] = useState(1);
 
     const pageButtonsRef = useRef<HTMLDivElement>(null);
 
-    const {
-        articles,
-        pageCount,
-        articlesStatus
-    } = useNewsArticles(page);
+    const { articles, pageCount, articlesStatus } = useNewsArticles(page);
 
     async function switchPage(increment: number) {
-        setPage(
-            clamp(page + increment, 1, pageCount || Infinity)
-        );
+        setPage(clamp(page + increment, 1, pageCount || Infinity));
 
         setSearchParams({
             ...Object.fromEntries(searchParams.entries()),
-            page: page.toString()
+            page: page.toString(),
         });
     }
 
@@ -51,104 +45,92 @@ function News() {
         pageButtonsRef.current?.scrollIntoView();
     }, [page]);
 
-    return <div className={styles.wrapper}>
-        <div className={styles.titleSection}>
-            <div className={styles.title}>
-                <BlurredNoiseBackground
-                    width={400}
-                    height={67}
-                    density={10}
-                    colours={[
-                        "var(--ui-blue)",
-                        "var(--ui-lavender)"
-                    ]}
+    return (
+        <div className={styles.wrapper}>
+            <div className={styles.titleSection}>
+                <div className={styles.title}>
+                    <BlurredNoiseBackground
+                        width={400}
+                        height={67}
+                        density={10}
+                        colours={["var(--ui-blue)", "var(--ui-lavender)"]}
+                    />
+
+                    <img src={iconNews} height={45} style={{ zIndex: 1 }} />
+
+                    <span
+                        style={{
+                            fontSize: "2rem",
+                            zIndex: 1,
+                            overflowWrap: "anywhere",
+                        }}
+                    >
+                        {t("news.title")}
+                    </span>
+                </div>
+
+                <div className={styles.titleDescription}>{t("news.titleDescription")}</div>
+            </div>
+
+            <div className={styles.socialsSection}>
+                <h2 style={{ margin: 0 }}>Socials</h2>
+
+                <div className={styles.socialsContainer}>
+                    <SocialLink
+                        icon={iconYouTube}
+                        title="Original WintrChess channel"
+                        url="https://www.youtube.com/@wintrchess"
+                    />
+
+                    <SocialLink
+                        icon={iconYouTube}
+                        title="WintrCat channel"
+                        url="https://www.youtube.com/@wintrcat"
+                    />
+
+                    <SocialLink
+                        icon={iconChessCom}
+                        iconSize="23px"
+                        title="Original WintrChess Club"
+                        url="https://www.chess.com/club/wintrchess/join"
+                    />
+                </div>
+            </div>
+
+            <Separator />
+
+            <div className={styles.articles}>
+                {articlesStatus == "pending" && <Loader style={{ margin: "20px 0" }} />}
+
+                {articlesStatus == "success" &&
+                    articles?.map(article => <ArticleListing article={article} />)}
+
+                {articlesStatus == "error" && <LogMessage>{t("news.error")}</LogMessage>}
+            </div>
+
+            <div className={styles.pageButtons} ref={pageButtonsRef}>
+                <Button
+                    style={{
+                        backgroundColor: ButtonColour.BLUE,
+                    }}
+                    icon={iconBack}
+                    onClick={() => switchPage(-1)}
                 />
 
-                <img
-                    src={iconNews}
-                    height={45}
-                    style={{ zIndex: 1 }}
-                />
-
-                <span style={{
-                    fontSize: "2rem",
-                    zIndex: 1,
-                    overflowWrap: "anywhere"
-                }}>
-                    {t("news.title")}
+                <span>
+                    {page} / {pageCount || "..."}
                 </span>
-            </div>
 
-            <div className={styles.titleDescription}>
-                {t("news.titleDescription")}
-            </div>
-        </div>
-
-        <div className={styles.socialsSection}>
-            <h2 style={{ margin: 0 }}>
-                Socials
-            </h2>
-
-            <div className={styles.socialsContainer}>
-                <SocialLink
-                    icon={iconYouTube}
-                    title="Original WintrChess channel"
-                    url="https://www.youtube.com/@wintrchess"
-                />
-
-                <SocialLink
-                    icon={iconYouTube}
-                    title="WintrCat channel"
-                    url="https://www.youtube.com/@wintrcat"
-                />
-
-                <SocialLink
-                    icon={iconChessCom}
-                    iconSize="23px"
-                    title="Original WintrChess Club"
-                    url="https://www.chess.com/club/wintrchess/join"
+                <Button
+                    style={{
+                        backgroundColor: ButtonColour.BLUE,
+                    }}
+                    icon={iconNext}
+                    onClick={() => switchPage(1)}
                 />
             </div>
         </div>
-
-        <Separator/>
-
-        <div className={styles.articles}>
-            {articlesStatus == "pending"
-                && <Loader style={{ margin: "20px 0" }} />
-            }
-
-            {articlesStatus == "success" && articles?.map(
-                article => <ArticleListing article={article} />
-            )}
-
-            {articlesStatus == "error" && <LogMessage>
-                {t("news.error")}
-            </LogMessage>}
-        </div>
-
-        <div className={styles.pageButtons} ref={pageButtonsRef}>
-            <Button
-                style={{
-                    backgroundColor: ButtonColour.BLUE
-                }}
-                icon={iconBack}
-                onClick={() => switchPage(-1)}
-            />
-
-            <span>
-                {page} / {pageCount || "..."}
-            </span>
-
-            <Button
-                style={{
-                    backgroundColor: ButtonColour.BLUE
-                }}
-                icon={iconNext}
-                onClick={() => switchPage(1)}
-            />
-        </div>
-    </div>;
+    );
 }
 
 export default News;

@@ -13,41 +13,34 @@ function BoardColourPreset({
     darkSquareColour,
     title,
     selected,
-    onClick
+    onClick,
 }: BoardColourPresetProps) {
     const tooltipId = useMemo(uniqueId, []);
 
-    return <>
-        <div
-            className={styles.wrapper}
-            style={{ border: selected
-                ? "2px solid var(--ui-blue)"
-                : undefined
-            }}
-            data-tooltip-id={tooltipId}
-            onClick={onClick}
-        >
-            <div style={{ backgroundColor: lightSquareColour }}>
-                <img
-                    src={iconPiecesStandardBlack_king}
-                    style={{ width: "100%" }}
-                />
+    return (
+        <>
+            <div
+                className={styles.wrapper}
+                style={{ border: selected ? "2px solid var(--ui-blue)" : undefined }}
+                data-tooltip-id={tooltipId}
+                onClick={onClick}
+            >
+                <div style={{ backgroundColor: lightSquareColour }}>
+                    <img src={iconPiecesStandardBlack_king} style={{ width: "100%" }} />
+                </div>
+
+                <div style={{ backgroundColor: darkSquareColour }} />
+
+                <div style={{ backgroundColor: darkSquareColour }} />
+
+                <div style={{ backgroundColor: lightSquareColour }}>
+                    <img src={iconPiecesStandardWhite_king} style={{ width: "100%" }} />
+                </div>
             </div>
 
-            <div style={{ backgroundColor: darkSquareColour }} />
-
-            <div style={{ backgroundColor: darkSquareColour }} />
-
-            <div style={{ backgroundColor: lightSquareColour }}>
-                <img
-                    src={iconPiecesStandardWhite_king}
-                    style={{ width: "100%" }}
-                />
-            </div>
-        </div>
-
-        <Tooltip id={tooltipId} content={title} />
-    </>;
+            <Tooltip id={tooltipId} content={title} />
+        </>
+    );
 }
 
 export default BoardColourPreset;

@@ -30,14 +30,11 @@ function EditProfile() {
 
     const getErrorMessage = useAuthErrors();
 
-    const [ emailVisible, setEmailVisible ] = useState(false);
+    const [emailVisible, setEmailVisible] = useState(false);
 
-    const [
-        displayNameDialogOpen,
-        setDisplayNameDialogOpen
-    ] = useState(false);
-    const [ usernameDialogOpen, setUsernameDialogOpen ] = useState(false);
-    const [ emailDialogOpen, setEmailDialogOpen ] = useState(false);
+    const [displayNameDialogOpen, setDisplayNameDialogOpen] = useState(false);
+    const [usernameDialogOpen, setUsernameDialogOpen] = useState(false);
+    const [emailDialogOpen, setEmailDialogOpen] = useState(false);
 
     function validateDetail(input: string, schema: ZodType) {
         const error = validate(input, schema);
@@ -57,7 +54,7 @@ function EditProfile() {
     async function updateUsername(username: string) {
         const response = await fetch("/auth/change-username", {
             method: "POST",
-            body: username
+            body: username,
         });
 
         if (response.status == StatusCodes.CONFLICT) {
@@ -69,115 +66,103 @@ function EditProfile() {
         refetch();
     }
 
-    return <div className={styles.wrapper}>
-        {/* <div className={styles.profileAvatar}>
+    return (
+        <div className={styles.wrapper}>
+            {/* <div className={styles.profileAvatar}>
             <Button
                 className={styles.editAvatarButton}
                 icon={iconInterfaceEdit}
             />
         </div> */}
 
-        <span>
-            {t("account.fields.displayName")}
-        </span>
+            <span>{t("account.fields.displayName")}</span>
 
-        <div className={styles.detailSetting}>
-            <TextField
-                wrapperClassName={styles.detailFieldWrapper}
-                className={settingsStyles.inputField}
-                value={profile?.displayName}
-                readOnly
-            />
+            <div className={styles.detailSetting}>
+                <TextField
+                    wrapperClassName={styles.detailFieldWrapper}
+                    className={settingsStyles.inputField}
+                    value={profile?.displayName}
+                    readOnly
+                />
 
-            <Button
-                className={styles.detailFieldButton}
-                onClick={() => setDisplayNameDialogOpen(true)}
-            >
-                {t("edit")}
-            </Button>
+                <Button
+                    className={styles.detailFieldButton}
+                    onClick={() => setDisplayNameDialogOpen(true)}
+                >
+                    {t("edit")}
+                </Button>
 
-            {displayNameDialogOpen && <DetailUpdateDialog
-                placeholder={t("account.placeholders.displayName")}
-                onClose={() => setDisplayNameDialogOpen(false)}
-                onConfirm={updateDisplayName}
-                getErrorMessage={input => validateDetail(
-                    input, schemas.displayName
+                {displayNameDialogOpen && (
+                    <DetailUpdateDialog
+                        placeholder={t("account.placeholders.displayName")}
+                        onClose={() => setDisplayNameDialogOpen(false)}
+                        onConfirm={updateDisplayName}
+                        getErrorMessage={input => validateDetail(input, schemas.displayName)}
+                        buttonDisabled={input => input.length < 3}
+                    >
+                        {t(`${editProfileStrings}.displayName.message`, { ns: "settings" })}
+                    </DetailUpdateDialog>
                 )}
-                buttonDisabled={input => input.length < 3}
-            >
-                {t(`${editProfileStrings}.displayName.message`, { ns: "settings" })}
-            </DetailUpdateDialog>}
-        </div>
+            </div>
 
-        <span>
-            {t("account.fields.username")}
-        </span>
+            <span>{t("account.fields.username")}</span>
 
-        <div className={styles.detailSetting}>
-            <TextField
-                wrapperClassName={styles.detailFieldWrapper}
-                className={settingsStyles.inputField}
-                value={profile?.username}
-                readOnly
-            />
+            <div className={styles.detailSetting}>
+                <TextField
+                    wrapperClassName={styles.detailFieldWrapper}
+                    className={settingsStyles.inputField}
+                    value={profile?.username}
+                    readOnly
+                />
 
-            <Button
-                className={styles.detailFieldButton}
-                onClick={() => setUsernameDialogOpen(true)}
-            >
-                {t("edit")}
-            </Button>
+                <Button
+                    className={styles.detailFieldButton}
+                    onClick={() => setUsernameDialogOpen(true)}
+                >
+                    {t("edit")}
+                </Button>
 
-            {usernameDialogOpen && <DetailUpdateDialog
-                placeholder={t("account.placeholders.username")}
-                onClose={() => setUsernameDialogOpen(false)}
-                onConfirm={updateUsername}
-                getErrorMessage={input => validateDetail(
-                    input, schemas.username
+                {usernameDialogOpen && (
+                    <DetailUpdateDialog
+                        placeholder={t("account.placeholders.username")}
+                        onClose={() => setUsernameDialogOpen(false)}
+                        onConfirm={updateUsername}
+                        getErrorMessage={input => validateDetail(input, schemas.username)}
+                        buttonDisabled={input => input.length < 3}
+                        buttonDisabledOnError={false}
+                    >
+                        {t(`${editProfileStrings}.username.message`, { ns: "settings" })}
+                    </DetailUpdateDialog>
                 )}
-                buttonDisabled={input => input.length < 3}
-                buttonDisabledOnError={false}
-            >
-                {t(`${editProfileStrings}.username.message`, { ns: "settings" })}
-            </DetailUpdateDialog>}
+            </div>
+
+            <span>{t("account.fields.email")}</span>
+
+            <div className={styles.detailSetting}>
+                <Button
+                    className={styles.detailFieldButton}
+                    icon={emailVisible ? iconInterfaceVisibleenabled : iconInterfaceVisibledisabled}
+                    onClick={() => setEmailVisible(!emailVisible)}
+                />
+
+                <TextField
+                    wrapperClassName={styles.detailFieldWrapper}
+                    className={settingsStyles.inputField}
+                    value={emailVisible ? profile?.email : repeat("*", profile?.email.length || 0)}
+                    readOnly
+                />
+
+                <Button
+                    className={styles.detailFieldButton}
+                    onClick={() => setEmailDialogOpen(true)}
+                >
+                    {t("edit")}
+                </Button>
+
+                {emailDialogOpen && <EmailChangeDialog onClose={() => setEmailDialogOpen(false)} />}
+            </div>
         </div>
-
-        <span>
-            {t("account.fields.email")}
-        </span>
-
-        <div className={styles.detailSetting}>
-            <Button
-                className={styles.detailFieldButton}
-                icon={emailVisible
-                    ? iconInterfaceVisibleenabled
-                    : iconInterfaceVisibledisabled
-                }
-                onClick={() => setEmailVisible(!emailVisible)}
-            />
-
-            <TextField
-                wrapperClassName={styles.detailFieldWrapper}
-                className={settingsStyles.inputField}
-                value={emailVisible
-                    ? profile?.email
-                    : repeat("*", profile?.email.length || 0)
-                }
-                readOnly
-            />
-
-            <Button
-                className={styles.detailFieldButton}
-                onClick={() => setEmailDialogOpen(true)}
-            >
-                {t("edit")}
-            </Button>
-
-            {emailDialogOpen && <EmailChangeDialog
-                onClose={() => setEmailDialogOpen(false)}
-            />}
-        </div>
-    </div>;
+    );
 }
 
 export default EditProfile;

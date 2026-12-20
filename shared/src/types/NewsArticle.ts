@@ -6,10 +6,10 @@ export const newsArticleSchema = z.object({
     thumbnail: z.string().optional(),
     tag: z.object({
         name: z.string(),
-        colour: z.string()
+        colour: z.string(),
     }),
     timestamp: z.iso.datetime(),
-    content: z.string()
+    content: z.string(),
 });
 
 export type NewsArticle = z.infer<typeof newsArticleSchema>;

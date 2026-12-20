@@ -4,7 +4,7 @@ enum ButtonColour {
     LIGHT_GREY = "var(--ui-shade-5)",
     BLUE = "#467de8",
     RED = "#ff3b3b",
-    GREEN = "#5cb85c"
+    GREEN = "#5cb85c",
 }
 
 export default ButtonColour;

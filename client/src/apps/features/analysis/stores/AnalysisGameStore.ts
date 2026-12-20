@@ -23,7 +23,7 @@ export const useAnalysisGameStore = create<AnalysisGameStore>(set => ({
 
     setGameAnalysisOpen(open) {
         set({ gameAnalysisOpen: open });
-    }
+    },
 }));
 
 export default useAnalysisGameStore;

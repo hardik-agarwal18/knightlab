@@ -34,9 +34,9 @@ function useSuggestionArrows(): Arrow[] {
         if (arrowsType == EngineArrowType.TOP_ALTERNATIVE) {
             if (!node.parent) return [];
 
-            const previousTopUci = getTopEngineLine(
-                node.parent.state.engineLines
-            )?.moves.at(0)?.uci;
+            const previousTopUci = getTopEngineLine(node.parent.state.engineLines)?.moves.at(
+                0,
+            )?.uci;
             if (!previousTopUci) return [];
 
             const previousTopMove = parseUciMove(previousTopUci);
@@ -45,11 +45,7 @@ function useSuggestionArrows(): Arrow[] {
         }
 
         return [];
-    }, [
-        node.state.fen,
-        displayedEngineLines,
-        settings.engine.suggestionArrows
-    ]);
+    }, [node.state.fen, displayedEngineLines, settings.engine.suggestionArrows]);
 }
 
 export default useSuggestionArrows;

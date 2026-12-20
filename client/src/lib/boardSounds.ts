@@ -16,7 +16,7 @@ const moveSounds = {
     capture: iconCapture,
     castle: iconCastle,
     promote: iconPromote,
-    gameEnd: iconGameend
+    gameEnd: iconGameend,
 };
 
 function playBoardSound(node: StateTreeNode) {

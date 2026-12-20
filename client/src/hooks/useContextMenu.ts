@@ -1,9 +1,4 @@
-import {
-    useState,
-    useEffect,
-    useRef,
-    MouseEvent
-} from "react";
+import { useState, useEffect, useRef, MouseEvent } from "react";
 import { uniqueId } from "lodash-es";
 
 import { ContextMenuPosition } from "@/components/common/ContextMenu/types";
@@ -14,10 +9,7 @@ function useContextMenu() {
 
     const contextMenuIdRef = useRef(uniqueId());
 
-    const [
-        contextMenuPosition,
-        setContextMenuPosition
-    ] = useState<ContextMenuPosition>();
+    const [contextMenuPosition, setContextMenuPosition] = useState<ContextMenuPosition>();
 
     function closeContextMenu() {
         setContextMenuPosition(undefined);
@@ -38,15 +30,15 @@ function useContextMenu() {
             event.preventDefault();
 
             setOpenId(contextMenuIdRef.current);
-    
+
             setContextMenuPosition({
                 x: event.clientX,
-                y: event.clientY
+                y: event.clientY,
             });
-    
+
             addEventListener("click", closeContextMenu);
             addEventListener("scroll", closeContextMenu, { capture: true });
-        }
+        },
     };
 }
 

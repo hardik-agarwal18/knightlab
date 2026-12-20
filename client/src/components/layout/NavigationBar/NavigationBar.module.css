@@ -79,9 +79,7 @@
 }
 
 .support {
-    background: linear-gradient(
-        -225deg, #22e1FF 0%, #1d8fe1 48%, #625eb1 100%
-    );
+    background: linear-gradient(-225deg, #22e1ff 0%, #1d8fe1 48%, #625eb1 100%);
 }
 
 .signIn {
@@ -89,12 +87,12 @@
     padding: 7px;
     padding-right: 10px;
 
-    font-family: "Nunito";    
+    font-family: "Nunito";
 }
 
 .settings {
     padding: 7px;
-    
+
     background-color: var(--ui-shade-2);
 }
 

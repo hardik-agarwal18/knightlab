@@ -2,16 +2,13 @@ const tsEslint = require("typescript-eslint");
 const tsStylistic = require("@stylistic/eslint-plugin-ts");
 
 module.exports = tsEslint.config({
-    files: [
-        "**/*.ts",
-        "**/*.tsx"
-    ],
+    files: ["**/*.ts", "**/*.tsx"],
     languageOptions: {
-        parser: tsEslint.parser
+        parser: tsEslint.parser,
     },
     plugins: {
         "@ts": tsEslint.plugin,
-        "@ts-styles": tsStylistic
+        "@ts-styles": tsStylistic,
     },
     rules: {
         "@ts/quotes": ["error", "double"],
@@ -28,6 +25,6 @@ module.exports = tsEslint.config({
         "@ts-styles/no-extra-semi": "error",
         "@ts-styles/type-annotation-spacing": "error",
         "@ts/no-empty-function": "warn",
-        "@ts/no-unused-vars": "warn"
-    }
+        "@ts/no-unused-vars": "warn",
+    },
 });

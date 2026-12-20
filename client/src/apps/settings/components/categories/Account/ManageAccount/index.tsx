@@ -20,65 +20,61 @@ function ManageAccount() {
 
     const getErrorMessage = useAuthErrors();
 
-    const [
-        resetPasswordDialogOpen,
-        setResetPasswordDialogOpen
-    ] = useState(false);
+    const [resetPasswordDialogOpen, setResetPasswordDialogOpen] = useState(false);
 
-    const [
-        deleteAccountDialogOpen,
-        setDeleteAccountDialogOpen
-    ] = useState(false);
+    const [deleteAccountDialogOpen, setDeleteAccountDialogOpen] = useState(false);
 
     async function deleteAccount() {
         const result = await authClient.deleteUser();
 
-        if (result.error) throw new Error(
-            t(getErrorMessage(result.error.code))
-        );
+        if (result.error) throw new Error(t(getErrorMessage(result.error.code)));
 
         location.href = "/signup";
     }
 
-    return <div className={styles.wrapper}>
-        <Button
-            className={styles.accountButton}
-            style={{ backgroundColor: ButtonColour.BLUE }}
-            onClick={() => setResetPasswordDialogOpen(true)}
-        >
-            {t(`${manageAccountStrings}.resetPassword`)}
-        </Button>
+    return (
+        <div className={styles.wrapper}>
+            <Button
+                className={styles.accountButton}
+                style={{ backgroundColor: ButtonColour.BLUE }}
+                onClick={() => setResetPasswordDialogOpen(true)}
+            >
+                {t(`${manageAccountStrings}.resetPassword`)}
+            </Button>
 
-        {resetPasswordDialogOpen && <PasswordResetDialog
-            onClose={() => setResetPasswordDialogOpen(false)}
-        />}
+            {resetPasswordDialogOpen && (
+                <PasswordResetDialog onClose={() => setResetPasswordDialogOpen(false)} />
+            )}
 
-        <Button
-            className={styles.accountButton}
-            style={{ backgroundColor: ButtonColour.RED }}
-            onClick={() => setDeleteAccountDialogOpen(true)}
-        >
-            {t(`${manageAccountStrings}.deleteAccount`)}
-        </Button>
+            <Button
+                className={styles.accountButton}
+                style={{ backgroundColor: ButtonColour.RED }}
+                onClick={() => setDeleteAccountDialogOpen(true)}
+            >
+                {t(`${manageAccountStrings}.deleteAccount`)}
+            </Button>
 
-        {deleteAccountDialogOpen && <DetailUpdateDialog
-            buttonStyle={{ backgroundColor: ButtonColour.RED }}
-            onClose={() => setDeleteAccountDialogOpen(false)}
-            onConfirm={deleteAccount}
-            buttonDisabled={input => input != profile?.username}
-            placeholder={`${profile?.username}...`}
-        >
-            <div className={styles.deleteAccountDialogMessage}>
-                <span>{t(`${manageAccountStrings}.deleteAccountDialog`)}</span>
+            {deleteAccountDialogOpen && (
+                <DetailUpdateDialog
+                    buttonStyle={{ backgroundColor: ButtonColour.RED }}
+                    onClose={() => setDeleteAccountDialogOpen(false)}
+                    onConfirm={deleteAccount}
+                    buttonDisabled={input => input != profile?.username}
+                    placeholder={`${profile?.username}...`}
+                >
+                    <div className={styles.deleteAccountDialogMessage}>
+                        <span>{t(`${manageAccountStrings}.deleteAccountDialog`)}</span>
 
-                <span className={styles.deleteAccountConfirmation}>
-                    {profile?.username}
-                </span>
+                        <span className={styles.deleteAccountConfirmation}>
+                            {profile?.username}
+                        </span>
 
-                <span>{t(`${manageAccountStrings}.irreversibleAction`)}</span>
-            </div>
-        </DetailUpdateDialog>}
-    </div>;
+                        <span>{t(`${manageAccountStrings}.irreversibleAction`)}</span>
+                    </div>
+                </DetailUpdateDialog>
+            )}
+        </div>
+    );
 }
 
 export default ManageAccount;

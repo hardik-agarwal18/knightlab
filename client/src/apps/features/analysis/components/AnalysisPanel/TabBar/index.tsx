@@ -12,27 +12,29 @@ function TabBar() {
 
     const { activeTab, setActiveTab } = useAnalysisTabStore();
 
-    return <div className={styles.wrapper}>
-        <Button
-            className={
-                `${styles.button} ${styles.reportButton} `
-                + (activeTab == AnalysisTab.REPORT ? styles.selectedButton : "")
-            }
-            onClick={() => setActiveTab(AnalysisTab.REPORT)}
-        >
-            {t("analysisTabBar.report")}
-        </Button>
+    return (
+        <div className={styles.wrapper}>
+            <Button
+                className={
+                    `${styles.button} ${styles.reportButton} ` +
+                    (activeTab == AnalysisTab.REPORT ? styles.selectedButton : "")
+                }
+                onClick={() => setActiveTab(AnalysisTab.REPORT)}
+            >
+                {t("analysisTabBar.report")}
+            </Button>
 
-        <Button
-            className={
-                `${styles.button} ${styles.analysisButton} `
-                + (activeTab == AnalysisTab.ANALYSIS ? styles.selectedButton : "")
-            }
-            onClick={() => setActiveTab(AnalysisTab.ANALYSIS)}
-        >
-            {t("analysisTabBar.analysis")}
-        </Button>
-    </div>;
+            <Button
+                className={
+                    `${styles.button} ${styles.analysisButton} ` +
+                    (activeTab == AnalysisTab.ANALYSIS ? styles.selectedButton : "")
+                }
+                onClick={() => setActiveTab(AnalysisTab.ANALYSIS)}
+            >
+                {t("analysisTabBar.analysis")}
+            </Button>
+        </div>
+    );
 }
 
 export default TabBar;

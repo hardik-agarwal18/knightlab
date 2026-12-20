@@ -14,7 +14,7 @@ enum Collection {
 
     // Global
     NEWS_ARTICLES = "news",
-    ANNOUNCEMENT = "announcement"
+    ANNOUNCEMENT = "announcement",
 }
 
 export default Collection;

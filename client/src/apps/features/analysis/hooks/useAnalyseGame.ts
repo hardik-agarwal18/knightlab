@@ -10,25 +10,16 @@ import useAnalysisBoardStore from "@analysis/stores/AnalysisBoardStore";
 import useAnalysisProgressStore from "@analysis/stores/AnalysisProgressStore";
 import { analyseStateTree } from "@analysis/lib/reporter";
 
-function useAnalyseGame(
-    onAnalysisError?: (message: string) => void
-) {
+function useAnalyseGame(onAnalysisError?: (message: string) => void) {
     const { t } = useTranslation("analysis");
 
     const settings = useSettingsStore(state => state.settings.analysis);
 
-    const {
-        analysisGame,
-        setAnalysisGame
-    } = useAnalysisGameStore();
+    const { analysisGame, setAnalysisGame } = useAnalysisGameStore();
 
-    const setCurrentStateTreeNode = useAnalysisBoardStore(
-        state => state.setCurrentStateTreeNode
-    );
+    const setCurrentStateTreeNode = useAnalysisBoardStore(state => state.setCurrentStateTreeNode);
 
-    const setAnalysisStatus = useAnalysisProgressStore(
-        state => state.setAnalysisStatus
-    );
+    const setAnalysisStatus = useAnalysisProgressStore(state => state.setAnalysisStatus);
 
     const executeCaptcha = useAltcha();
 
@@ -36,16 +27,14 @@ function useAnalyseGame(
         const analyseResult = await analyseStateTree(analysisGame.stateTree, {
             includeBrilliant: settings.classifications.included.brilliant,
             includeCritical: settings.classifications.included.critical,
-            includeTheory: settings.classifications.included.theory
+            includeTheory: settings.classifications.included.theory,
         });
 
         // For any errors, display message or reset CAPTCHA
         if (analyseResult.status == StatusCodes.UNAUTHORIZED) {
             return executeCaptcha();
         } else if (analyseResult.status != StatusCodes.OK) {
-            return onAnalysisError?.(
-                t("progressReporter.reportFailed")
-            );
+            return onAnalysisError?.(t("progressReporter.reportFailed"));
         }
 
         if (!analyseResult.gameAnalysis) {
@@ -55,7 +44,7 @@ function useAnalyseGame(
         // Update analysed game with new analysis object
         setAnalysisGame({
             ...analysisGame,
-            ...analyseResult.gameAnalysis
+            ...analyseResult.gameAnalysis,
         });
 
         // Set current state tree node to equivalent in new tree
@@ -64,10 +53,12 @@ function useAnalyseGame(
                 return prev;
             }
 
-            return findNodeRecursively(
-                analyseResult.gameAnalysis.stateTree,
-                node => node.id == prev.id
-            ) || prev;
+            return (
+                findNodeRecursively(
+                    analyseResult.gameAnalysis.stateTree,
+                    node => node.id == prev.id,
+                ) || prev
+            );
         });
 
         setAnalysisStatus(AnalysisStatus.INACTIVE);

@@ -17,26 +17,26 @@ const settingsSchema = z.object({
             timeLimit: z.number().min(0.01),
             lines: z.number().min(1).max(5),
             threads: z.number().min(1).max(64),
-            suggestionArrows: z.enum(EngineArrowType)
+            suggestionArrows: z.enum(EngineArrowType),
         }),
         classifications: z.object({
             hide: z.boolean(),
             included: z.object({
                 brilliant: z.boolean(),
                 critical: z.boolean(),
-                theory: z.boolean()
-            })
+                theory: z.boolean(),
+            }),
         }),
-        simpleNotation: z.boolean()
+        simpleNotation: z.boolean(),
     }),
     themes: z.object({
         board: z.object({
             darkSquareColour: z.string().regex(/^#.{6}$/),
-            lightSquareColour: z.string().regex(/^#.{6}$/)
+            lightSquareColour: z.string().regex(/^#.{6}$/),
         }),
-        piece: z.string()
+        piece: z.string(),
     }),
-    bugReportingMode: z.boolean()
+    bugReportingMode: z.boolean(),
 });
 
 type Settings = z.infer<typeof settingsSchema>;
@@ -52,26 +52,26 @@ export const defaultSettings: Settings = {
             timeLimitEnabled: false,
             timeLimit: 1,
             threads: 4,
-            suggestionArrows: EngineArrowType.DISABLED
+            suggestionArrows: EngineArrowType.DISABLED,
         },
         classifications: {
             hide: false,
             included: {
                 brilliant: true,
                 critical: true,
-                theory: true
-            }
+                theory: true,
+            },
         },
-        simpleNotation: false
+        simpleNotation: false,
     },
     themes: {
         board: {
             darkSquareColour: "#b58863",
-            lightSquareColour: "#f0d9b5"
+            lightSquareColour: "#f0d9b5",
         },
-        piece: ""
+        piece: "",
     },
-    bugReportingMode: false
+    bugReportingMode: false,
 };
 
 function fetchSettings() {
@@ -101,11 +101,8 @@ const useSettingsStore = create<SettingsStore>((set, get) => ({
 
         set({ settings: newSettings });
 
-        localStorage.setItem(
-            LocalStorageKey.SETTINGS,
-            JSON.stringify(newSettings)
-        );
-    }
+        localStorage.setItem(LocalStorageKey.SETTINGS, JSON.stringify(newSettings));
+    },
 }));
 
 export default useSettingsStore;

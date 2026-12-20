@@ -7,14 +7,14 @@ import Unfound from "./pages/Unfound";
 import "@/i18n";
 import "@/index.css";
 
-const root = ReactDOM.createRoot(
-    document.querySelector(".root")!
-);
+const root = ReactDOM.createRoot(document.querySelector(".root")!);
 
 function App() {
-return <PageWrapper>
-        <Unfound/>
-    </PageWrapper>;
+    return (
+        <PageWrapper>
+            <Unfound />
+        </PageWrapper>
+    );
 }
 
-root.render(<App/>);
+root.render(<App />);

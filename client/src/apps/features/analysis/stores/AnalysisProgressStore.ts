@@ -40,7 +40,7 @@ const useAnalysisProgressStore = create<AnalysisProgressStore>(set => ({
 
     setRealtimeClassifyError(error) {
         set({ realtimeClassifyError: error });
-    }
+    },
 }));
 
 export default useAnalysisProgressStore;

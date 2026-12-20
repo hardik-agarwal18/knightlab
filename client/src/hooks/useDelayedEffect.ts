@@ -1,9 +1,6 @@
 import { useRef, useEffect } from "react";
 
-function useDelayedEffect(
-    effect: () => void,
-    deps?: any[]
-) {
+function useDelayedEffect(effect: () => void, deps?: any[]) {
     const fired = useRef(false);
 
     useEffect(() => {

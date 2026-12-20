@@ -7,14 +7,14 @@ import HelpCenter from "./pages/HelpCenter";
 import "@/i18n";
 import "@/index.css";
 
-const root = ReactDOM.createRoot(
-    document.querySelector(".root")!
-);
+const root = ReactDOM.createRoot(document.querySelector(".root")!);
 
 function App() {
-return <PageWrapper>
-        <HelpCenter/>
-    </PageWrapper>;
+    return (
+        <PageWrapper>
+            <HelpCenter />
+        </PageWrapper>
+    );
 }
 
-root.render(<App/>);
+root.render(<App />);

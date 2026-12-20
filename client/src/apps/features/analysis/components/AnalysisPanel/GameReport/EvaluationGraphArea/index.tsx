@@ -11,38 +11,33 @@ import playBoardSound from "@/lib/boardSounds";
 function EvaluationGraphArea() {
     const analysisGame = useAnalysisGameStore(state => state.analysisGame);
 
-    const {
-        currentStateTreeNodeUpdate,
-        currentStateTreeNode,
-        setCurrentStateTreeNode
-    } = useAnalysisBoardStore(
-        useShallow(state => ({
-            currentStateTreeNodeUpdate: state.currentStateTreeNodeUpdate,
-            currentStateTreeNode: state.currentStateTreeNode,
-            setCurrentStateTreeNode: state.setCurrentStateTreeNode
-        }))
+    const { currentStateTreeNodeUpdate, currentStateTreeNode, setCurrentStateTreeNode } =
+        useAnalysisBoardStore(
+            useShallow(state => ({
+                currentStateTreeNodeUpdate: state.currentStateTreeNodeUpdate,
+                currentStateTreeNode: state.currentStateTreeNode,
+                setCurrentStateTreeNode: state.setCurrentStateTreeNode,
+            })),
+        );
+
+    const mainlineChain = useMemo(
+        () => getNodeChain(analysisGame.stateTree),
+        [analysisGame, currentStateTreeNodeUpdate],
     );
 
-    const mainlineChain = useMemo(() => (
-        getNodeChain(analysisGame.stateTree)
-    ), [analysisGame, currentStateTreeNodeUpdate]);
+    return (
+        <EvaluationGraph
+            nodes={mainlineChain}
+            selectedIndex={findIndex(mainlineChain, node => node.id == currentStateTreeNode.id)}
+            onPointClick={point => {
+                const clickedNode = mainlineChain.find(node => node.id == point.nodeId);
+                if (!clickedNode) return;
 
-    return <EvaluationGraph
-        nodes={mainlineChain}
-        selectedIndex={findIndex(
-            mainlineChain,
-            node => node.id == currentStateTreeNode.id
-        )}
-        onPointClick={point => {
-            const clickedNode = mainlineChain.find(
-                node => node.id == point.nodeId
-            );
-            if (!clickedNode) return;
-
-            setCurrentStateTreeNode(clickedNode);
-            playBoardSound(clickedNode);
-        }}
-    />;
+                setCurrentStateTreeNode(clickedNode);
+                playBoardSound(clickedNode);
+            }}
+        />
+    );
 }
 
 export default EvaluationGraphArea;

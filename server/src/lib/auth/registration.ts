@@ -12,14 +12,14 @@ import { clearArchivedGames } from "../gameArchive";
 
 const registrationValidator = createAuthMiddleware(async ctx => {
     if (!ctx.path.startsWith("/sign-up/email")) return;
-    
+
     const registration: Registration = ctx.body;
 
     const parse = schemas.registration.safeParse(registration);
 
     if (!parse.success)
         throw new APIError(StatusCodes.BAD_REQUEST, {
-            code: parse.error.issues.at(0)?.message
+            code: parse.error.issues.at(0)?.message,
         });
 });
 
@@ -29,7 +29,7 @@ const userDeleter = createAuthMiddleware(async ctx => {
     if (!ctx.headers) throw new APIError(StatusCodes.UNAUTHORIZED);
 
     const session = await getAuth().api.getSession({
-        headers: ctx.headers
+        headers: ctx.headers,
     });
 
     if (!session) throw new APIError(StatusCodes.UNAUTHORIZED);
@@ -44,7 +44,7 @@ export const requestProcessor = createAuthMiddleware(async ctx => {
 
 export const userInitialiser = async (
     user: AuthBaseUser,
-    ctx?: GenericEndpointContext
+    ctx?: GenericEndpointContext,
 ): Promise<{ data: any }> => {
     if (!schemas.displayName.safeParse(user.name).success)
         throw new APIError(StatusCodes.BAD_REQUEST);
@@ -53,7 +53,8 @@ export const userInitialiser = async (
         .replace(/[^\p{L}\p{N}_ \-.]/gu, "")
         .slice(0, schemas.displayName.maxLength || 24);
 
-    let username = user.name.toLowerCase()
+    let username = user.name
+        .toLowerCase()
         .replace(/[^a-z0-9_]/gi, "")
         .slice(0, schemas.username.maxLength || 20);
 
@@ -61,10 +62,7 @@ export const userInitialiser = async (
 
     if (existingUser || username.length < (schemas.username.minLength || 3)) {
         if (ctx?.path.startsWith("/sign-up/email"))
-            throw new APIError(
-                StatusCodes.CONFLICT,
-                { code: accountErrors.USERNAME_TAKEN.code }
-            );
+            throw new APIError(StatusCodes.CONFLICT, { code: accountErrors.USERNAME_TAKEN.code });
 
         do {
             username = "player_" + randomNormalString(8, false).toLowerCase();
@@ -74,9 +72,8 @@ export const userInitialiser = async (
     const initialisedUser: AuthInfer["user"] = {
         ...user,
         username: username,
-        name: displayName.length >= (schemas.displayName.minLength || 3)
-            ? displayName : username,
-        roles: []
+        name: displayName.length >= (schemas.displayName.minLength || 3) ? displayName : username,
+        roles: [],
     };
 
     return { data: initialisedUser };

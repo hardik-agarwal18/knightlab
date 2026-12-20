@@ -10,16 +10,14 @@ import publishArticleRouter from "./news/publishArticle";
 
 const router = Router();
 
-router.use("/internal",
+router.use(
+    "/internal",
     loginRouter,
     publishAnnouncementRouter,
     publishArticleRouter,
-    deleteArticleRouter
+    deleteArticleRouter,
 );
 
-router.use("/internal",
-    internalAuthenticator(true),
-    appRouter("internal.html")
-);
+router.use("/internal", internalAuthenticator(true), appRouter("internal.html"));
 
 export default router;

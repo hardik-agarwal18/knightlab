@@ -31,50 +31,33 @@ import iconSave from "@assets/img/interface/save.svg";
 function OptionsToolbar() {
     const { t } = useTranslation(["analysis", "common"]);
 
-    const [ searchParams, setSearchParams ] = useSearchParams();
+    const [searchParams, setSearchParams] = useSearchParams();
 
     const { status: profileStatus } = useAuthedProfile();
 
-    const {
-        evaluationController,
-        setAnalysisStatus,
-        setAnalysisError
-    } = useAnalysisProgressStore(
+    const { evaluationController, setAnalysisStatus, setAnalysisError } = useAnalysisProgressStore(
         useShallow(state => ({
             evaluationController: state.evaluationController,
             setAnalysisStatus: state.setAnalysisStatus,
-            setAnalysisError: state.setAnalysisError
-        }))
+            setAnalysisError: state.setAnalysisError,
+        })),
     );
 
-    const {
-        analysisGame,
-        setAnalysisGame,
-        gameAnalysisOpen,
-        setGameAnalysisOpen
-    } = useAnalysisGameStore();
+    const { analysisGame, setAnalysisGame, gameAnalysisOpen, setGameAnalysisOpen } =
+        useAnalysisGameStore();
 
-    const {
-        currentStateTreeNode,
-        setCurrentStateTreeNode,
-        boardFlipped,
-        setBoardFlipped
-    } = useAnalysisBoardStore();
+    const { currentStateTreeNode, setCurrentStateTreeNode, boardFlipped, setBoardFlipped } =
+        useAnalysisBoardStore();
 
-    const setDisplayedEngineLines = useRealtimeEngineStore(
-        state => state.setDisplayedEngineLines
-    );
+    const setDisplayedEngineLines = useRealtimeEngineStore(state => state.setDisplayedEngineLines);
 
-    const [ settingsOpen, setSettingsOpen ] = useState(false);
-    const [ shareOpen, setShareOpen ] = useState(false);
+    const [settingsOpen, setSettingsOpen] = useState(false);
+    const [shareOpen, setShareOpen] = useState(false);
 
-    const [ archiveStatus, setArchiveStatus ] = useState<FetchStatus>("idle");
+    const [archiveStatus, setArchiveStatus] = useState<FetchStatus>("idle");
 
     function back() {
-        setSearchParams(omit(
-            Object.fromEntries(searchParams.entries()),
-            ["game"]
-        ));
+        setSearchParams(omit(Object.fromEntries(searchParams.entries()), ["game"]));
 
         // Abort any ongoing evaluations or analyses
         evaluationController?.abort();
@@ -94,26 +77,24 @@ function OptionsToolbar() {
     async function saveToArchive() {
         setArchiveStatus("fetching");
 
-        const archival = await archiveGame(
-            analysisGame,
-            searchParams.get("game") || undefined
-        );
+        const archival = await archiveGame(analysisGame, searchParams.get("game") || undefined);
 
         if (archival.status == StatusCodes.INSUFFICIENT_STORAGE)
             return displayToast({
                 message: t("optionsToolbar.noArchiveStorage"),
                 theme: "error",
-                autoClose: false
+                autoClose: false,
             });
 
-        if (!archival.id) return displayToast({
-            message: t("unknownError", { ns: "common" }),
-            theme: "error"
-        });
+        if (!archival.id)
+            return displayToast({
+                message: t("unknownError", { ns: "common" }),
+                theme: "error",
+            });
 
         setSearchParams({
             ...Object.fromEntries(searchParams.entries()),
-            game: archival.id
+            game: archival.id,
         });
 
         setArchiveStatus("idle");
@@ -121,94 +102,100 @@ function OptionsToolbar() {
         displayToast({
             message: t("optionsToolbar.gameArchived"),
             theme: "success",
-            autoClose: 10
+            autoClose: 10,
         });
     }
 
-    return <>
-        <div className={styles.wrapper}>
-            {gameAnalysisOpen && <Button
-                icon={iconBack}
-                iconSize={"40px"}
-                className={styles.backButton}
-                tooltipId={"options-toolbar-back"}
-                onClick={back}
-            />}
+    return (
+        <>
+            <div className={styles.wrapper}>
+                {gameAnalysisOpen && (
+                    <Button
+                        icon={iconBack}
+                        iconSize={"40px"}
+                        className={styles.backButton}
+                        tooltipId={"options-toolbar-back"}
+                        onClick={back}
+                    />
+                )}
 
-            <Tooltip
-                id="options-toolbar-back"
-                content={t("back", { ns: "common" })}
-                delayShow={500}
-            />
+                <Tooltip
+                    id="options-toolbar-back"
+                    content={t("back", { ns: "common" })}
+                    delayShow={500}
+                />
 
-            <Button
-                className={styles.optionButton}
-                icon={iconFlip}
-                iconSize={"40px"}
-                tooltipId={"options-toolbar-flip"}
-                onClick={() => setBoardFlipped(!boardFlipped)}
-            />
+                <Button
+                    className={styles.optionButton}
+                    icon={iconFlip}
+                    iconSize={"40px"}
+                    tooltipId={"options-toolbar-flip"}
+                    onClick={() => setBoardFlipped(!boardFlipped)}
+                />
 
-            <Tooltip
-                id="options-toolbar-flip"
-                content={t("optionsToolbar.flipBoard")}
-                delayShow={500}
-            />
+                <Tooltip
+                    id="options-toolbar-flip"
+                    content={t("optionsToolbar.flipBoard")}
+                    delayShow={500}
+                />
 
-            <Button
-                className={styles.optionButton}
-                icon={iconSettings}
-                iconSize={"35px"}
-                tooltipId={"options-toolbar-settings"}
-                onClick={() => setSettingsOpen(true)}
-            />
+                <Button
+                    className={styles.optionButton}
+                    icon={iconSettings}
+                    iconSize={"35px"}
+                    tooltipId={"options-toolbar-settings"}
+                    onClick={() => setSettingsOpen(true)}
+                />
 
-            <Tooltip
-                id="options-toolbar-settings"
-                content={t("settings", { ns: "common" })}
-                delayShow={500}
-            />
+                <Tooltip
+                    id="options-toolbar-settings"
+                    content={t("settings", { ns: "common" })}
+                    delayShow={500}
+                />
 
-            <Button
-                className={styles.optionButton}
-                icon={iconShare}
-                iconSize={"35px"}
-                tooltipId={"options-toolbar-share"}
-                onClick={() => setShareOpen(true)}
-            />
+                <Button
+                    className={styles.optionButton}
+                    icon={iconShare}
+                    iconSize={"35px"}
+                    tooltipId={"options-toolbar-share"}
+                    onClick={() => setShareOpen(true)}
+                />
 
-            <Tooltip
-                id="options-toolbar-share"
-                content={t("optionsToolbar.share")}
-                delayShow={500}
-            />
+                <Tooltip
+                    id="options-toolbar-share"
+                    content={t("optionsToolbar.share")}
+                    delayShow={500}
+                />
 
-            {(gameAnalysisOpen && profileStatus == "success") && <Button
-                className={styles.optionButton}
-                icon={iconSave}
-                iconSize={"35px"}
-                tooltipId={"options-toolbar-save"}
-                disabled={archiveStatus == "fetching"}
-                onClick={saveToArchive}
-            />}
+                {gameAnalysisOpen && profileStatus == "success" && (
+                    <Button
+                        className={styles.optionButton}
+                        icon={iconSave}
+                        iconSize={"35px"}
+                        tooltipId={"options-toolbar-save"}
+                        disabled={archiveStatus == "fetching"}
+                        onClick={saveToArchive}
+                    />
+                )}
 
-            <Tooltip
-                id="options-toolbar-save"
-                content={t("optionsToolbar.save")}
-                delayShow={500}
-            />
-        </div>
+                <Tooltip
+                    id="options-toolbar-save"
+                    content={t("optionsToolbar.save")}
+                    delayShow={500}
+                />
+            </div>
 
-        {settingsOpen && <SettingsDialog
-            onClose={() => setSettingsOpen(false)}
-        />}
+            {settingsOpen && <SettingsDialog onClose={() => setSettingsOpen(false)} />}
 
-        {shareOpen && <ShareDialog
-            game={analysisGame}
-            currentNode={currentStateTreeNode}
-            onClose={() => setShareOpen(false)}
-        />}
-    </>;
+            {shareOpen && (
+                <ShareDialog
+                    game={analysisGame}
+                    currentNode={currentStateTreeNode}
+                    onClose={() => setShareOpen(false)}
+                />
+            )}
+        </>
+    );
 }
 
 export default OptionsToolbar;

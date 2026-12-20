@@ -6,7 +6,7 @@ import { Chess } from "chess.js";
 import {
     StateTreeNode,
     addChildMove,
-    findNodeRecursively
+    findNodeRecursively,
 } from "shared/types/game/position/StateTreeNode";
 import { Classification } from "shared/constants/Classification";
 import { getSimpleNotation } from "shared/lib/utils/chess";
@@ -16,7 +16,7 @@ import {
     classificationImages,
     loadingClassificationIcon,
     errorClassificationIcon,
-    inalterableClassifications
+    inalterableClassifications,
 } from "@analysis/constants/classifications";
 import useSettingsStore from "@/stores/SettingsStore";
 import useAnalysisBoardStore from "@analysis/stores/AnalysisBoardStore";
@@ -38,9 +38,9 @@ function getPlayedMove(currentNode: StateTreeNode) {
 function getTopAlternativeMove(currentNode: StateTreeNode) {
     if (!currentNode.parent) return;
 
-    const bestAlternativeUci = getTopEngineLine(
-        currentNode.parent.state.engineLines
-    )?.moves.at(0)?.uci;
+    const bestAlternativeUci = getTopEngineLine(currentNode.parent.state.engineLines)?.moves.at(
+        0,
+    )?.uci;
 
     if (!bestAlternativeUci) return;
 
@@ -58,19 +58,13 @@ function ClassifiedMoveCard() {
 
     const { settings } = useSettingsStore();
 
-    const {
-        currentStateTreeNode: node,
-        setCurrentStateTreeNode
-    } = useAnalysisBoardStore();
+    const { currentStateTreeNode: node, setCurrentStateTreeNode } = useAnalysisBoardStore();
 
-    const {
-        realtimeClassifyError,
-        setRealtimeClassifyError
-    } = useAnalysisProgressStore(
+    const { realtimeClassifyError, setRealtimeClassifyError } = useAnalysisProgressStore(
         useShallow(state => ({
             realtimeClassifyError: state.realtimeClassifyError,
-            setRealtimeClassifyError: state.setRealtimeClassifyError
-        }))
+            setRealtimeClassifyError: state.setRealtimeClassifyError,
+        })),
     );
 
     useEffect(() => setRealtimeClassifyError(), [node]);
@@ -78,22 +72,16 @@ function ClassifiedMoveCard() {
     const nearestOpeningName = findNodeRecursively(
         node,
         searchNode => !!searchNode.state.opening,
-        true
+        true,
     )?.state.opening;
 
     const playedMove = getPlayedMove(node);
-    const playedMoveMessage = (
+    const playedMoveMessage =
         (settings.analysis.simpleNotation && playedMove
             ? getSimpleNotation(playedMove)
-            : node.state.move?.san
-        )
-        + " "
-        + t(
-            "classifiedMoveCard.classifications."
-            + node.state.classification,
-            { ns: "analysis" }
-        )
-    );
+            : node.state.move?.san) +
+        " " +
+        t("classifiedMoveCard.classifications." + node.state.classification, { ns: "analysis" });
 
     const topAlternativeMove = getTopAlternativeMove(node);
 
@@ -107,77 +95,69 @@ function ClassifiedMoveCard() {
         playBoardSound(createdNode);
     }
 
-    return <div className={styles.wrapper}>
-        <div
-            className={styles.classificationSection}
-            style={nearestOpeningName
-                ? { borderRadius: "10px 10px 0 0" }
-                : undefined
-            }
-        >
-            <div className={styles.classification}>
-                <img src={node.state.classification
-                    ? classificationImages[node.state.classification]
-                    : (realtimeClassifyError
-                        ? errorClassificationIcon
-                        : loadingClassificationIcon
-                    )
-                }/>
-
-                <span
-                    className={styles.classificationName}
-                    style={{
-                        color: node.state.classification
-                            ? classificationColours[node.state.classification]
-                            : (realtimeClassifyError
-                                ? classificationColours[Classification.BLUNDER]
-                                : "white"
-                            )
-                    }}
-                >
-                    {node.state.classification
-                        ? playedMoveMessage
-                        : (realtimeClassifyError
-                            ? t("error") : t("loading")
-                        )
-                    }
-                </span>
-            </div>
-
-            {realtimeClassifyError
-                && <LogMessage style={{ marginTop: "5px" }}>
-                    {t(realtimeClassifyError, { ns: "analysis" })}
-                </LogMessage>
-            }
-
-            {topAlternativeMove
-                && node.state.classification
-                && topAlternativeMove.san != node.state.move?.san
-                && !inalterableClassifications.includes(node.state.classification)
-                && <span className={styles.bestAlternativeComment}>
-                    <span>
-                        {t("classifiedMoveCard.alternative", { ns: "analysis" })}
-                    </span>
+    return (
+        <div className={styles.wrapper}>
+            <div
+                className={styles.classificationSection}
+                style={nearestOpeningName ? { borderRadius: "10px 10px 0 0" } : undefined}
+            >
+                <div className={styles.classification}>
+                    <img
+                        src={
+                            node.state.classification
+                                ? classificationImages[node.state.classification]
+                                : realtimeClassifyError
+                                  ? errorClassificationIcon
+                                  : loadingClassificationIcon
+                        }
+                    />
 
                     <span
-                        className={styles.bestAlternativeMove}
-                        onClick={playTopAlternative}
+                        className={styles.classificationName}
+                        style={{
+                            color: node.state.classification
+                                ? classificationColours[node.state.classification]
+                                : realtimeClassifyError
+                                  ? classificationColours[Classification.BLUNDER]
+                                  : "white",
+                        }}
                     >
-                        {settings.analysis.simpleNotation
-                            ? getSimpleNotation(topAlternativeMove)
-                            : topAlternativeMove.san
-                        }
+                        {node.state.classification
+                            ? playedMoveMessage
+                            : realtimeClassifyError
+                              ? t("error")
+                              : t("loading")}
                     </span>
-                </span>
-            }
-        </div>
+                </div>
 
-        {nearestOpeningName
-            && <div className={styles.opening}>
-                {nearestOpeningName}
+                {realtimeClassifyError && (
+                    <LogMessage style={{ marginTop: "5px" }}>
+                        {t(realtimeClassifyError, { ns: "analysis" })}
+                    </LogMessage>
+                )}
+
+                {topAlternativeMove &&
+                    node.state.classification &&
+                    topAlternativeMove.san != node.state.move?.san &&
+                    !inalterableClassifications.includes(node.state.classification) && (
+                        <span className={styles.bestAlternativeComment}>
+                            <span>{t("classifiedMoveCard.alternative", { ns: "analysis" })}</span>
+
+                            <span
+                                className={styles.bestAlternativeMove}
+                                onClick={playTopAlternative}
+                            >
+                                {settings.analysis.simpleNotation
+                                    ? getSimpleNotation(topAlternativeMove)
+                                    : topAlternativeMove.san}
+                            </span>
+                        </span>
+                    )}
             </div>
-        }
-    </div>;
+
+            {nearestOpeningName && <div className={styles.opening}>{nearestOpeningName}</div>}
+        </div>
+    );
 }
 
 export default ClassifiedMoveCard;

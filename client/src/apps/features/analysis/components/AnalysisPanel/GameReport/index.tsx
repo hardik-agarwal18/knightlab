@@ -14,14 +14,16 @@ function GameReport() {
     useAnalysisBoardStore(state => state.currentStateTreeNodeUpdate);
 
     const accuracies = getGameAccuracy(analysisGame.stateTree);
-    
-    return <>
-        <EvaluationGraphArea/>
 
-        <AccuraciesCard accuracies={accuracies} />
+    return (
+        <>
+            <EvaluationGraphArea />
 
-        <ClassificationCountCard analysisGame={analysisGame} />
-    </>;
+            <AccuraciesCard accuracies={accuracies} />
+
+            <ClassificationCountCard analysisGame={analysisGame} />
+        </>
+    );
 }
 
 export default GameReport;

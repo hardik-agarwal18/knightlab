@@ -26,14 +26,14 @@ function SignUp() {
 
     const getErrorMessage = useAuthErrors();
 
-    const [ email, setEmail ] = useState("");
-    const [ username, setUsername ] = useState("");
-    const [ password, setPassword ] = useState("");
-    const [ confirmedPassword, setConfirmedPassword ] = useState("");
+    const [email, setEmail] = useState("");
+    const [username, setUsername] = useState("");
+    const [password, setPassword] = useState("");
+    const [confirmedPassword, setConfirmedPassword] = useState("");
 
-    const [ status, setStatus ] = useState<StatusMessage>();
+    const [status, setStatus] = useState<StatusMessage>();
 
-    const [ registrationPending, setRegistrationPending ] = useState(false);
+    const [registrationPending, setRegistrationPending] = useState(false);
 
     useAuthErrorReporter(setStatus);
 
@@ -41,7 +41,7 @@ function SignUp() {
         authClient.signIn.social({
             provider: "google",
             callbackURL: "/analysis",
-            errorCallbackURL: "/signup"
+            errorCallbackURL: "/signup",
         });
     }
 
@@ -49,124 +49,122 @@ function SignUp() {
         if (password != confirmedPassword) {
             return setStatus({
                 theme: "error",
-                message: t("account.errors.passwordNoMatch")
+                message: t("account.errors.passwordNoMatch"),
             });
         }
 
         const registration = {
             email: email,
             name: username,
-            password: password
+            password: password,
         };
 
         const error = validate(registration, schemas.registration);
 
-        if (error) return setStatus({
-            theme: "error",
-            message: getErrorMessage(error)
-        });
+        if (error)
+            return setStatus({
+                theme: "error",
+                message: getErrorMessage(error),
+            });
 
         setRegistrationPending(true);
 
         const registerResponse = await authClient.signUp.email(registration, {
-            onSuccess: () => setStatus({
-                theme: "success",
-                message: t("account.verificationMessage")
-            })
+            onSuccess: () =>
+                setStatus({
+                    theme: "success",
+                    message: t("account.verificationMessage"),
+                }),
         });
 
         if (registerResponse.error) {
             setStatus({
                 theme: "error",
-                message: getErrorMessage(registerResponse.error.code)
+                message: getErrorMessage(registerResponse.error.code),
             });
 
-            console.error(
-                `failed to sign up: ${JSON.stringify(registerResponse.error)}`
-            );
+            console.error(`failed to sign up: ${JSON.stringify(registerResponse.error)}`);
         }
 
         setRegistrationPending(false);
     }
 
-    return <div className={styles.wrapper}>
-        <div className={styles.dialog}>
-            <span className={styles.title}>
-                {t("signIn.registerTitle", { ns: "otherPages" })}
-            </span>
+    return (
+        <div className={styles.wrapper}>
+            <div className={styles.dialog}>
+                <span className={styles.title}>
+                    {t("signIn.registerTitle", { ns: "otherPages" })}
+                </span>
 
-            <Button
-                icon={iconGoogle}
-                iconSize="28px"
-                className={styles.submitButton}
-                style={{ gap: "10px" }}
-                onClick={googleLogin}
-            >
-                {t("signIn.registerButtonGoogle", { ns: "otherPages" })}
-            </Button>
+                <Button
+                    icon={iconGoogle}
+                    iconSize="28px"
+                    className={styles.submitButton}
+                    style={{ gap: "10px" }}
+                    onClick={googleLogin}
+                >
+                    {t("signIn.registerButtonGoogle", { ns: "otherPages" })}
+                </Button>
 
-            <Separator style={{ margin: 0 }}>
-                <b>{t("signIn.alternative", { ns: "otherPages" })}</b>
-            </Separator>
+                <Separator style={{ margin: 0 }}>
+                    <b>{t("signIn.alternative", { ns: "otherPages" })}</b>
+                </Separator>
 
-            <TextField
-                wrapperStyle={{ width: "100%" }}
-                className={styles.field}
-                placeholder={t("account.placeholders.email")}
-                onChange={setEmail}
-            />
+                <TextField
+                    wrapperStyle={{ width: "100%" }}
+                    className={styles.field}
+                    placeholder={t("account.placeholders.email")}
+                    onChange={setEmail}
+                />
 
-            <TextField
-                wrapperStyle={{ width: "100%" }}
-                className={styles.field}
-                placeholder={t("account.placeholders.username")}
-                onChange={setUsername}
-            />
+                <TextField
+                    wrapperStyle={{ width: "100%" }}
+                    className={styles.field}
+                    placeholder={t("account.placeholders.username")}
+                    onChange={setUsername}
+                />
 
-            <TextField
-                wrapperStyle={{ width: "100%" }}
-                className={styles.field}
-                placeholder={t("account.placeholders.password")}
-                password
-                onChange={setPassword}
-            />
+                <TextField
+                    wrapperStyle={{ width: "100%" }}
+                    className={styles.field}
+                    placeholder={t("account.placeholders.password")}
+                    password
+                    onChange={setPassword}
+                />
 
-            <TextField
-                wrapperStyle={{ width: "100%" }}
-                className={styles.field}
-                placeholder={t("account.placeholders.confirmPassword")}
-                password
-                onChange={setConfirmedPassword}
-            />
+                <TextField
+                    wrapperStyle={{ width: "100%" }}
+                    className={styles.field}
+                    placeholder={t("account.placeholders.confirmPassword")}
+                    password
+                    onChange={setConfirmedPassword}
+                />
 
-            <Button
-                icon={iconSignin}
-                iconSize="28px"
-                className={styles.submitButton}
-                style={{ backgroundColor: ButtonColour.BLUE }}
-                disabled={registrationPending}
-                onClick={register}
-            >
-                {t("signIn.registerButtonEmail", { ns: "otherPages" })}
-            </Button>
+                <Button
+                    icon={iconSignin}
+                    iconSize="28px"
+                    className={styles.submitButton}
+                    style={{ backgroundColor: ButtonColour.BLUE }}
+                    disabled={registrationPending}
+                    onClick={register}
+                >
+                    {t("signIn.registerButtonEmail", { ns: "otherPages" })}
+                </Button>
 
-            {status && <LogMessage theme={status.theme}>
-                {status.message}
-            </LogMessage>}
+                {status && <LogMessage theme={status.theme}>{status.message}</LogMessage>}
 
-            <Separator style={{ margin: 0 }} />
+                <Separator style={{ margin: 0 }} />
 
-            <Button className={styles.switchFlowButton} onClick={
-                () => navigate("/signin")
-            }>
-                {t("signIn.loginPageButton", { ns: "otherPages" })}
-            </Button>
+                <Button className={styles.switchFlowButton} onClick={() => navigate("/signin")}>
+                    {t("signIn.loginPageButton", { ns: "otherPages" })}
+                </Button>
 
-            <span className={styles.legalMessage}>
-                {t("signIn.legalMessage", { ns: "otherPages" })}
-            </span>
+                <span className={styles.legalMessage}>
+                    {t("signIn.legalMessage", { ns: "otherPages" })}
+                </span>
+            </div>
         </div>
-    </div>;
+    );
 }
 
 export default SignUp;

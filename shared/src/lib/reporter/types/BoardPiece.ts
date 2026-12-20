@@ -19,6 +19,6 @@ export function toBoardPiece(move: RawMove): BoardPiece {
     return {
         ...move,
         type: move.piece,
-        square: move.from
+        square: move.from,
     };
 }

@@ -16,16 +16,13 @@ const requestSchema = z.object({
     thumbnail: z.string().optional(),
     tag: z.object({
         name: z.string(),
-        colour: z.string()
+        colour: z.string(),
     }),
     timestamp: z.string(),
-    content: z.string()
+    content: z.string(),
 });
 
-router.use(path,
-    express.json({ limit: "10mb" }),
-    internalAuthenticator()
-);
+router.use(path, express.json({ limit: "10mb" }), internalAuthenticator());
 
 router.post(path, async (req, res) => {
     const article: z.infer<typeof requestSchema> = req.body;
@@ -37,7 +34,7 @@ router.post(path, async (req, res) => {
     await NewsArticle.updateOne(
         { id: article.id || uuidv4() },
         { $set: article },
-        { upsert: true }
+        { upsert: true },
     );
 
     res.sendStatus(StatusCodes.OK);

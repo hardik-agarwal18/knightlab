@@ -14,6 +14,6 @@ export function toRawMove(move: Move): RawMove {
         color: move.color,
         from: move.from,
         to: move.to,
-        promotion: move.promotion
+        promotion: move.promotion,
     };
 }

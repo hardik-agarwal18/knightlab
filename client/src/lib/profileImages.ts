@@ -13,14 +13,10 @@ export function isGameFromChessCom(game: Game) {
     return headers["Site"] == "Chess.com";
 }
 
-export async function getChessComProfileImage(
-    username: string
-): Promise<string> {
+export async function getChessComProfileImage(username: string): Promise<string> {
     if (!username) return iconDefaultProfileImage;
 
-    const profileResponse = await fetch(
-        `https://api.chess.com/pub/player/${username}`
-    );
+    const profileResponse = await fetch(`https://api.chess.com/pub/player/${username}`);
 
     const profile = await profileResponse.json();
 
@@ -35,6 +31,6 @@ export async function getChessComProfileImages(game: Game) {
 
     return {
         white: await getChessComProfileImage(headers["White"]),
-        black: await getChessComProfileImage(headers["Black"])
+        black: await getChessComProfileImage(headers["Black"]),
     };
 }

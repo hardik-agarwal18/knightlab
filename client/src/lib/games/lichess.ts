@@ -12,7 +12,7 @@ import APIResponse from "@/types/APIResponse";
 // Map from lichess winner colours to ours
 const winnerColourCodes: Record<string, PieceColour | undefined> = {
     white: PieceColour.WHITE,
-    black: PieceColour.BLACK
+    black: PieceColour.BLACK,
 };
 
 // Map from lichess time controls to ours
@@ -22,35 +22,32 @@ const timeControlCodes: Record<string, TimeControl | undefined> = {
     blitz: TimeControl.BLITZ,
     rapid: TimeControl.RAPID,
     classical: TimeControl.CLASSICAL,
-    correspondence: TimeControl.CORRESPONDENCE
+    correspondence: TimeControl.CORRESPONDENCE,
 };
 
 // Map from lichess variants to ours
 const variantCodes: Record<string, Variant | undefined> = {
     standard: Variant.STANDARD,
-    chess960: Variant.CHESS960
+    chess960: Variant.CHESS960,
 };
 
 async function getLichessGames(
     username: string,
     month: number,
-    year: number
+    year: number,
 ): APIResponse<{ games: Game[] }> {
-    const monthStart = new Date(
-        `${year}-${padDateNumber(month)}-01T00:00:00.000Z`
-    );
+    const monthStart = new Date(`${year}-${padDateNumber(month)}-01T00:00:00.000Z`);
 
     const monthEnd = new Date(
-        `${year}-${padDateNumber(month)}-${getMonthLength(month)}`
-        + "T23:59:59.999Z"
+        `${year}-${padDateNumber(month)}-${getMonthLength(month)}` + "T23:59:59.999Z",
     );
 
     const gamesResponse = await fetch(
-        `https://lichess.org/api/games/user/${username}`
-        + `?since=${monthStart.getTime()}`
-        + `&until=${monthEnd.getTime()}`
-        + "&pgnInJson=true",
-        { headers: { Accept: "application/x-ndjson" } }
+        `https://lichess.org/api/games/user/${username}` +
+            `?since=${monthStart.getTime()}` +
+            `&until=${monthEnd.getTime()}` +
+            "&pgnInJson=true",
+        { headers: { Accept: "application/x-ndjson" } },
     );
 
     if (!gamesResponse.ok) return { status: gamesResponse.status };
@@ -66,7 +63,7 @@ async function getLichessGames(
     const parsedGames = games.map(game => {
         const results = {
             [PieceColour.WHITE]: GameResult.DRAW,
-            [PieceColour.BLACK]: GameResult.DRAW
+            [PieceColour.BLACK]: GameResult.DRAW,
         };
 
         // If there's a winner, set result to LOSE for opposite colour
@@ -87,32 +84,29 @@ async function getLichessGames(
         return {
             pgn: game.pgn,
             initialPosition: game.initialFen || STARTING_FEN,
-            timeControl: (
-                timeControlCodes[game.speed]
-                || TimeControl.CORRESPONDENCE
-            ),
+            timeControl: timeControlCodes[game.speed] || TimeControl.CORRESPONDENCE,
             variant: variantCodes[game.variant] || Variant.STANDARD,
             players: {
                 white: {
                     username: whiteUsername,
                     rating: game.players.white.rating,
                     title: game.players.white.user?.title,
-                    result: results[PieceColour.WHITE]
+                    result: results[PieceColour.WHITE],
                 },
                 black: {
                     username: blackUsername,
                     rating: game.players.black.rating,
                     title: game.players.black.user?.title,
-                    result: results[PieceColour.BLACK]
-                }
+                    result: results[PieceColour.BLACK],
+                },
             },
-            date: new Date(game.lastMoveAt).toISOString()
+            date: new Date(game.lastMoveAt).toISOString(),
         } as Game;
     });
 
     return {
         status: StatusCodes.OK,
-        games: parsedGames
+        games: parsedGames,
     };
 }
 

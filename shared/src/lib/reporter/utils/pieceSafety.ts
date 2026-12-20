@@ -9,31 +9,27 @@ import { toBoardPiece } from "../types/BoardPiece";
 import { getAttackingMoves } from "./attackers";
 import { getDefendingMoves } from "./defenders";
 
-export function isPieceSafe(
-    board: Chess,
-    piece: BoardPiece,
-    playedMove?: Move
-) {
-    const directAttackers = getAttackingMoves(board, piece, false)
-        .map(toBoardPiece);
+export function isPieceSafe(board: Chess, piece: BoardPiece, playedMove?: Move) {
+    const directAttackers = getAttackingMoves(board, piece, false).map(toBoardPiece);
 
     const attackers = getAttackingMoves(board, piece).map(toBoardPiece);
     const defenders = getDefendingMoves(board, piece).map(toBoardPiece);
 
     // Favourable, decimal sacrifices (rook for 2 pieces etc.) are safe
     if (
-        playedMove?.captured
-        && piece.type == ROOK
-        && pieceValues[playedMove.captured] == pieceValues[KNIGHT]
-        && attackers.length == 1
-        && defenders.length > 0
-        && pieceValues[attackers[0].type] == pieceValues[KNIGHT]
-    ) return true;
+        playedMove?.captured &&
+        piece.type == ROOK &&
+        pieceValues[playedMove.captured] == pieceValues[KNIGHT] &&
+        attackers.length == 1 &&
+        defenders.length > 0 &&
+        pieceValues[attackers[0].type] == pieceValues[KNIGHT]
+    )
+        return true;
 
     // A piece with a direct attacker of lower value than itself isn't safe
-    const hasLowerValueAttacker = directAttackers.some(attacker => (
-        pieceValues[attacker.type] < pieceValues[piece.type]
-    ));
+    const hasLowerValueAttacker = directAttackers.some(
+        attacker => pieceValues[attacker.type] < pieceValues[piece.type],
+    );
 
     if (hasLowerValueAttacker) return false;
 
@@ -44,18 +40,17 @@ export function isPieceSafe(
 
     // A piece lower in value than any direct attacker, and with any
     // defender lower in value than all direct attackers, must be safe
-    const lowestValueAttacker = minBy(directAttackers,
-        attacker => pieceValues[attacker.type]
-    );
+    const lowestValueAttacker = minBy(directAttackers, attacker => pieceValues[attacker.type]);
 
     if (!lowestValueAttacker) return true;
 
     if (
-        pieceValues[piece.type] < pieceValues[lowestValueAttacker.type]
-        && defenders.some(defender => (
-            pieceValues[defender.type] < pieceValues[lowestValueAttacker.type]
-        ))
-    ) return true;
+        pieceValues[piece.type] < pieceValues[lowestValueAttacker.type] &&
+        defenders.some(
+            defender => pieceValues[defender.type] < pieceValues[lowestValueAttacker.type],
+        )
+    )
+        return true;
 
     // A piece defended by any pawn, at this point, must be safe
     if (defenders.some(defender => defender.type == PAWN)) {
@@ -65,19 +60,15 @@ export function isPieceSafe(
     return false;
 }
 
-export function getUnsafePieces(
-    board: Chess,
-    colour: PieceColour,
-    playedMove?: Move
-) {
-    const capturedPieceValue = playedMove?.captured
-        ? pieceValues[playedMove.captured] : 0;
+export function getUnsafePieces(board: Chess, colour: PieceColour, playedMove?: Move) {
+    const capturedPieceValue = playedMove?.captured ? pieceValues[playedMove.captured] : 0;
 
-    return getBoardPieces(board).filter(piece => (
-        piece?.color == adaptPieceColour(colour)
-        && piece.type != PAWN
-        && piece.type != KING
-        && pieceValues[piece.type] > capturedPieceValue
-        && !isPieceSafe(board, piece, playedMove)
-    ));
+    return getBoardPieces(board).filter(
+        piece =>
+            piece?.color == adaptPieceColour(colour) &&
+            piece.type != PAWN &&
+            piece.type != KING &&
+            pieceValues[piece.type] > capturedPieceValue &&
+            !isPieceSafe(board, piece, playedMove),
+    );
 }

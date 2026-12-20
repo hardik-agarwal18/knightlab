@@ -1,27 +1,27 @@
 .board {
-  flex-grow: 1;
-  min-width: 0;
-  height: 100%;
-  max-height: min(78vh, 850px);
-  border-radius: 16px;
-  overflow: hidden;
+    flex-grow: 1;
+    min-width: 0;
+    height: 100%;
+    max-height: min(78vh, 850px);
+    border-radius: 16px;
+    overflow: hidden;
 }
 
 @media (max-width: 850px) {
-  .board {
-    width: min(100%, calc(100vw - 28px), calc(100vh - 210px));
-    height: auto;
-    max-height: none;
-  }
+    .board {
+        width: min(100%, calc(100vw - 28px), calc(100vh - 210px));
+        height: auto;
+        max-height: none;
+    }
 }
 
 @media (max-width: 520px) {
-  .board {
-    width: 100%;
-    border-radius: 0;
-  }
-  .boardProfile {
-    width: 100%;
-    border-radius: 0 !important;
-  }
+    .board {
+        width: 100%;
+        border-radius: 0;
+    }
+    .boardProfile {
+        width: 100%;
+        border-radius: 0 !important;
+    }
 }

@@ -26,7 +26,7 @@ export const classificationImages = {
     [Classification.BLUNDER]: iconClassificationsBlunder,
     [Classification.FORCED]: iconClassificationsForced,
     [Classification.THEORY]: iconClassificationsTheory,
-    [Classification.RISKY]: iconClassificationsRisky
+    [Classification.RISKY]: iconClassificationsRisky,
 };
 
 export const loadingClassificationIcon = iconClassificationsLoading;
@@ -44,7 +44,7 @@ export const classificationColours = {
     [Classification.BLUNDER]: "#c93230",
     [Classification.FORCED]: "#97af8b",
     [Classification.THEORY]: "#a88764",
-    [Classification.RISKY]: "#8983ac"
+    [Classification.RISKY]: "#8983ac",
 };
 
 export const classificationNames = {
@@ -58,7 +58,7 @@ export const classificationNames = {
     [Classification.BLUNDER]: "classifications.blunder",
     [Classification.FORCED]: "classifications.forced",
     [Classification.THEORY]: "classifications.theory",
-    [Classification.RISKY]: "classifications.risky"
+    [Classification.RISKY]: "classifications.risky",
 };
 
 export const inalterableClassifications = [
@@ -66,5 +66,5 @@ export const inalterableClassifications = [
     Classification.CRITICAL,
     Classification.BEST,
     Classification.FORCED,
-    Classification.THEORY
+    Classification.THEORY,
 ];

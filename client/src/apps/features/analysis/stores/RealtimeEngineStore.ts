@@ -13,7 +13,7 @@ const useRealtimeEngineStore = create<RealtimeEngineStore>(set => ({
 
     setDisplayedEngineLines(lines) {
         set({ displayedEngineLines: lines });
-    }
+    },
 }));
 
 export default useRealtimeEngineStore;

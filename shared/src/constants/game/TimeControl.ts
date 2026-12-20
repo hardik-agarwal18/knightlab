@@ -3,7 +3,7 @@ enum TimeControl {
     BLITZ = "Blitz",
     RAPID = "Rapid",
     CLASSICAL = "Classical",
-    CORRESPONDENCE = "Correspondence"
+    CORRESPONDENCE = "Correspondence",
 }
 
 export default TimeControl;

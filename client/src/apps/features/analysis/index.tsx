@@ -12,9 +12,7 @@ const Analysis = lazy(() => import("./pages/Analysis"));
 import "@/i18n";
 import "@/index.css";
 
-const root = ReactDOM.createRoot(
-    document.querySelector(".root")!
-);
+const root = ReactDOM.createRoot(document.querySelector(".root")!);
 
 function App() {
     const executeCaptcha = useAltcha();
@@ -23,16 +21,15 @@ function App() {
         executeCaptcha();
     }, []);
 
-    return <BrowserRouter>
-        <PageWrapper
-            className={styles.wrapper}
-            footerClassName={styles.footer}
-        >
-            <Routes>
-                <Route path="/analysis" element={<Analysis/>} />
-            </Routes>
-        </PageWrapper>
-    </BrowserRouter>;
+    return (
+        <BrowserRouter>
+            <PageWrapper className={styles.wrapper} footerClassName={styles.footer}>
+                <Routes>
+                    <Route path="/analysis" element={<Analysis />} />
+                </Routes>
+            </PageWrapper>
+        </BrowserRouter>
+    );
 }
 
-root.render(<App/>);
+root.render(<App />);

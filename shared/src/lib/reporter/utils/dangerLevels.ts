@@ -17,16 +17,15 @@ function relativeUnsafePieceAttacks(
     actionBoard: Chess,
     threatenedPiece: BoardPiece,
     colour: PieceColour,
-    playedMove?: Move
+    playedMove?: Move,
 ) {
     return getUnsafePieces(actionBoard, colour, playedMove)
-        .filter(unsafePiece => (
-            unsafePiece.square != threatenedPiece.square
-            && pieceValues[unsafePiece.type] >= pieceValues[threatenedPiece.type]
-        ))
-        .map(unsafePiece => getAttackingMoves(
-            actionBoard, unsafePiece, false
-        ))
+        .filter(
+            unsafePiece =>
+                unsafePiece.square != threatenedPiece.square &&
+                pieceValues[unsafePiece.type] >= pieceValues[threatenedPiece.type],
+        )
+        .map(unsafePiece => getAttackingMoves(actionBoard, unsafePiece, false))
         .reduce((acc, val) => acc.concat(val), []);
 }
 
@@ -39,7 +38,7 @@ function relativeUnsafePieceAttacks(
 export function moveCreatesGreaterThreat(
     board: Chess,
     threatenedPiece: BoardPiece,
-    actingMove: RawMove
+    actingMove: RawMove,
 ) {
     const actionBoard = new Chess(board.fen());
 
@@ -48,7 +47,7 @@ export function moveCreatesGreaterThreat(
     const previousRelativeAttacks = relativeUnsafePieceAttacks(
         actionBoard,
         threatenedPiece,
-        adaptPieceColour(actingMove.color)
+        adaptPieceColour(actingMove.color),
     );
 
     try {
@@ -63,22 +62,17 @@ export function moveCreatesGreaterThreat(
         actionBoard,
         threatenedPiece,
         adaptPieceColour(actingMove.color),
-        bakedMove
+        bakedMove,
     );
 
-    const newRelativeAttacks = differenceWith(
-        relativeAttacks, previousRelativeAttacks, isEqual
-    );
+    const newRelativeAttacks = differenceWith(relativeAttacks, previousRelativeAttacks, isEqual);
 
     if (newRelativeAttacks.length > 0) return true;
 
     // Lower value piece sacrifice that if taken leads to mate
-    const lowValueCheckmatePin = (
-        pieceValues[threatenedPiece.type] < pieceValues[QUEEN]
-        && actionBoard.moves().some(
-            move => parseSanMove(move).checkmate
-        )
-    );
+    const lowValueCheckmatePin =
+        pieceValues[threatenedPiece.type] < pieceValues[QUEEN] &&
+        actionBoard.moves().some(move => parseSanMove(move).checkmate);
 
     return lowValueCheckmatePin;
 }
@@ -86,7 +80,7 @@ export function moveCreatesGreaterThreat(
 export function moveLeavesGreaterThreat(
     board: Chess,
     threatenedPiece: BoardPiece,
-    actingMove: RawMove
+    actingMove: RawMove,
 ) {
     const actionBoard = new Chess(board.fen());
 
@@ -100,18 +94,15 @@ export function moveLeavesGreaterThreat(
     const relativeAttacks = relativeUnsafePieceAttacks(
         actionBoard,
         threatenedPiece,
-        adaptPieceColour(actingMove.color)
+        adaptPieceColour(actingMove.color),
     );
 
     if (relativeAttacks.length > 0) return true;
 
     // Lower value piece sacrifice that if taken leads to mate
-    const lowValueCheckmatePin = (
-        pieceValues[threatenedPiece.type] < pieceValues[QUEEN]
-        && actionBoard.moves().some(
-            move => parseSanMove(move).checkmate
-        )
-    );
+    const lowValueCheckmatePin =
+        pieceValues[threatenedPiece.type] < pieceValues[QUEEN] &&
+        actionBoard.moves().some(move => parseSanMove(move).checkmate);
 
     return lowValueCheckmatePin;
 }
@@ -126,10 +117,11 @@ export function hasDangerLevels(
     board: Chess,
     threatenedPiece: BoardPiece,
     actingMoves: RawMove[],
-    equalityStrategy: "creates" | "leaves" = "leaves"
+    equalityStrategy: "creates" | "leaves" = "leaves",
 ) {
-    return actingMoves.every(actingMove => (equalityStrategy == "creates"
-        ? moveCreatesGreaterThreat(board, threatenedPiece, actingMove)
-        : moveLeavesGreaterThreat(board, threatenedPiece, actingMove)
-    ));
+    return actingMoves.every(actingMove =>
+        equalityStrategy == "creates"
+            ? moveCreatesGreaterThreat(board, threatenedPiece, actingMove)
+            : moveLeavesGreaterThreat(board, threatenedPiece, actingMove),
+    );
 }

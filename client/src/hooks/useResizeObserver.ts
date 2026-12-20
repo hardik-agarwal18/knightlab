@@ -7,13 +7,13 @@ import { RefObject, useEffect, useState } from "react";
  */
 function useResizeObserver<ElementType extends HTMLElement>(
     elementRef: RefObject<ElementType>,
-    defaultSizes = 0
+    defaultSizes = 0,
 ) {
-    const [ size, setSize ] = useState({
+    const [size, setSize] = useState({
         innerWidth: defaultSizes,
         innerHeight: defaultSizes,
         fullWidth: defaultSizes,
-        fullHeight: defaultSizes
+        fullHeight: defaultSizes,
     });
 
     useEffect(() => {
@@ -26,7 +26,7 @@ function useResizeObserver<ElementType extends HTMLElement>(
                 innerWidth: element.clientWidth,
                 innerHeight: element.clientHeight,
                 fullWidth: element.offsetWidth,
-                fullHeight: element.offsetHeight
+                fullHeight: element.offsetHeight,
             });
         });
 

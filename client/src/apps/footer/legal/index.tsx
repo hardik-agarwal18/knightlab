@@ -9,19 +9,19 @@ import Terms from "./pages/Terms";
 import "@/i18n";
 import "@/index.css";
 
-const root = ReactDOM.createRoot(
-    document.querySelector(".root")!
-);
+const root = ReactDOM.createRoot(document.querySelector(".root")!);
 
 function App() {
-return <BrowserRouter>
-        <PageWrapper>
-            <Routes>
-                <Route path="/privacy" element={<PrivacyPolicy/>} />
-                <Route path="/terms" element={<Terms/>} />
-            </Routes>
-        </PageWrapper>
-    </BrowserRouter>;
+    return (
+        <BrowserRouter>
+            <PageWrapper>
+                <Routes>
+                    <Route path="/privacy" element={<PrivacyPolicy />} />
+                    <Route path="/terms" element={<Terms />} />
+                </Routes>
+            </PageWrapper>
+        </BrowserRouter>
+    );
 }
 
-root.render(<App/>);
+root.render(<App />);

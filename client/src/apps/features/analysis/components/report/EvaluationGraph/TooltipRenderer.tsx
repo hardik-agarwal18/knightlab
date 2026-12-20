@@ -11,26 +11,21 @@ interface TooltipRendererProps {
 }
 
 function TooltipRenderer({ dataPoint }: TooltipRendererProps) {
-    return <div className={styles.tooltip}>
-        <div className={styles.tooltipEvaluation}>
-            {dataPoint.state.classification
-                && <img
-                    src={classificationImages[dataPoint.state.classification]}
-                    height={25}
-                />
-            }
+    return (
+        <div className={styles.tooltip}>
+            <div className={styles.tooltipEvaluation}>
+                {dataPoint.state.classification && (
+                    <img src={classificationImages[dataPoint.state.classification]} height={25} />
+                )}
 
-            <span>
-                {stringifyEvaluation(dataPoint.evaluation, true)}
-            </span>
+                <span>{stringifyEvaluation(dataPoint.evaluation, true)}</span>
+            </div>
+
+            {dataPoint.state.move?.san && (
+                <span className={styles.tooltipMove}>{dataPoint.state.move?.san}</span>
+            )}
         </div>
-
-        {dataPoint.state.move?.san
-            && <span className={styles.tooltipMove}>
-                {dataPoint.state.move?.san}
-            </span>
-        }
-    </div>;
+    );
 }
 
 export default TooltipRenderer;

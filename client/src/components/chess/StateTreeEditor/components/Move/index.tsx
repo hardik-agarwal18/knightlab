@@ -22,19 +22,13 @@ function Move({ node, children }: MoveProps) {
     const onMoveClick = useContext(MoveClickEventContext);
 
     const classificationsHidden = useSettingsStore(
-        state => state.settings.analysis.classifications.hide
+        state => state.settings.analysis.classifications.hide,
     );
 
-    const {
-        currentStateTreeNode,
-        setCurrentStateTreeNode,
-        dispatchCurrentNodeUpdate
-    } = useAnalysisBoardStore();
+    const { currentStateTreeNode, setCurrentStateTreeNode, dispatchCurrentNodeUpdate } =
+        useAnalysisBoardStore();
 
-    const {
-        contextMenuPosition,
-        openContextMenu
-    } = useContextMenu();
+    const { contextMenuPosition, openContextMenu } = useContextMenu();
 
     function deleteNode() {
         if (!node?.parent) return;
@@ -42,10 +36,7 @@ function Move({ node, children }: MoveProps) {
         // Remove this node
         const siblings = node.parent.children;
 
-        siblings.splice(
-            siblings.indexOf(node),
-            1
-        );
+        siblings.splice(siblings.indexOf(node), 1);
 
         // If deleted node was mainline, promote first sibling
         if (node.mainline && siblings.length > 0) {
@@ -57,7 +48,7 @@ function Move({ node, children }: MoveProps) {
         // If the current node is a child of or is the deleted node
         const deletedNodeCurrentChild = findNodeRecursively(
             node,
-            searchNode => searchNode.id == currentStateTreeNode.id
+            searchNode => searchNode.id == currentStateTreeNode.id,
         );
 
         // Then, set the current node to the parent of the deleted one
@@ -73,9 +64,7 @@ function Move({ node, children }: MoveProps) {
 
         const siblings = node.parent.children;
 
-        const promotedNode = siblings
-            .splice(siblings.indexOf(node), 1)
-            .at(0);
+        const promotedNode = siblings.splice(siblings.indexOf(node), 1).at(0);
 
         if (!promotedNode) return;
 
@@ -84,53 +73,50 @@ function Move({ node, children }: MoveProps) {
         setCurrentStateTreeNode(node);
     }
 
-    return <>
-        {node?.state.classification
-            && !classificationsHidden
-            && <img
-                src={classificationImages[node.state.classification]}
-                width={20}
-                height={20}
-            />
-        }
+    return (
+        <>
+            {node?.state.classification && !classificationsHidden && (
+                <img src={classificationImages[node.state.classification]} width={20} height={20} />
+            )}
 
-        <span
-            className={
-                styles.wrapper
-                + ` ${currentStateTreeNode == node && styles.current}`
-            }
-            onClick={() => {
-                if (node) onMoveClick?.(node);
-            }}
-            onContextMenu={openContextMenu}
-        >
-            {node?.state.move?.san || children || "?"}
-        </span>
+            <span
+                className={styles.wrapper + ` ${currentStateTreeNode == node && styles.current}`}
+                onClick={() => {
+                    if (node) onMoveClick?.(node);
+                }}
+                onContextMenu={openContextMenu}
+            >
+                {node?.state.move?.san || children || "?"}
+            </span>
 
-        {contextMenuPosition && <ContextMenu
-            position={contextMenuPosition}
-            options={[
-                {
-                    icon: iconInterfaceDelete,
-                    label: t("stateTreeEditor.moveContextMenu.delete"),
-                    onSelect: deleteNode
-                },
-                {
-                    icon: iconInterfaceUp,
-                    label: t("stateTreeEditor.moveContextMenu.promote"),
-                    onSelect: promoteNode
-                },
-                ...(process.env.NODE_ENV == "development"
-                    ? [{
-                        icon: iconInterfaceHelp,
-                        label: "Log state tree node",
-                        onSelect: () => console.log(node)
-                    }]
-                    : []
-                )
-            ]}
-        />}
-    </>;
+            {contextMenuPosition && (
+                <ContextMenu
+                    position={contextMenuPosition}
+                    options={[
+                        {
+                            icon: iconInterfaceDelete,
+                            label: t("stateTreeEditor.moveContextMenu.delete"),
+                            onSelect: deleteNode,
+                        },
+                        {
+                            icon: iconInterfaceUp,
+                            label: t("stateTreeEditor.moveContextMenu.promote"),
+                            onSelect: promoteNode,
+                        },
+                        ...(process.env.NODE_ENV == "development"
+                            ? [
+                                  {
+                                      icon: iconInterfaceHelp,
+                                      label: "Log state tree node",
+                                      onSelect: () => console.log(node),
+                                  },
+                              ]
+                            : []),
+                    ]}
+                />
+            )}
+        </>
+    );
 }
 
 export default Move;

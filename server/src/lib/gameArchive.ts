@@ -12,24 +12,22 @@ import ArchivedGameModel from "@/database/models/ArchivedGame";
 
 export async function archiveAnalysedGame(
     game: SerializedAnalysedGame,
-    userId: string
+    userId: string,
 ): Promise<ArchivedGame> {
-    const packedStateTree = JSON.stringify(
-        compress(game.stateTree)
-    );
+    const packedStateTree = JSON.stringify(compress(game.stateTree));
 
     return {
         ...omit(game, ["pgn", "stateTree"]),
         userId: userId,
-        gzippedStateTree: gzipSync(Buffer.from(packedStateTree))
+        gzippedStateTree: gzipSync(Buffer.from(packedStateTree)),
     };
 }
 
 export async function unarchiveAnalysedGame(
-    archivedGame: ArchivedGame
+    archivedGame: ArchivedGame,
 ): Promise<SerializedAnalysedGame> {
     const packedStateTree: Compressed = JSON.parse(
-        gunzipSync(archivedGame.gzippedStateTree).toString()
+        gunzipSync(archivedGame.gzippedStateTree).toString(),
     );
 
     const stateTree: SerializedStateTreeNode = decompress(packedStateTree);
@@ -37,18 +35,18 @@ export async function unarchiveAnalysedGame(
     return {
         ...omit(archivedGame, ["userId", "gzippedStateTree"]),
         pgn: renderStateTree(stateTree, archivedGame),
-        stateTree: stateTree
+        stateTree: stateTree,
     };
 }
 
 export async function clearArchivedGames(userId: string) {
     await ArchivedGameModel.deleteMany({
-        userId: new Types.ObjectId(userId)
+        userId: new Types.ObjectId(userId),
     });
 }
 
 export function getArchivedGameMetadata<T extends ArchivedGameMetadata>(
-    game: T
+    game: T,
 ): ArchivedGameMetadata {
     return {
         date: game.date,
@@ -56,6 +54,6 @@ export function getArchivedGameMetadata<T extends ArchivedGameMetadata>(
         initialPosition: game.initialPosition,
         players: game.players,
         timeControl: game.timeControl,
-        variant: game.variant
+        variant: game.variant,
     };
 }

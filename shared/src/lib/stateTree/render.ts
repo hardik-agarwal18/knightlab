@@ -6,7 +6,7 @@ import {
     StateTreeNode,
     getNodeChain,
     getNodeMoveNumber,
-    getNodeSiblings
+    getNodeSiblings,
 } from "@/types/game/position/StateTreeNode";
 import Game from "@/types/game/Game";
 import { classifNags } from "@/constants/Classification";
@@ -16,19 +16,13 @@ type PGNHeaders = {
 };
 
 function getLastNodeResult(root: StateTreeNode) {
-    const board = new Chess(
-        getNodeChain(root).at(-1)?.state.fen
-    );
+    const board = new Chess(getNodeChain(root).at(-1)?.state.fen);
 
     if (board.isCheckmate()) {
         return board.turn() == BLACK ? "1-0" : "0-1";
     }
 
-    if (
-        board.isDraw()
-        || board.isStalemate()
-        || board.isThreefoldRepetition()
-    ) return "1/2-1/2";
+    if (board.isDraw() || board.isStalemate() || board.isThreefoldRepetition()) return "1/2-1/2";
 
     return "*";
 }
@@ -46,41 +40,27 @@ function renderHeaders(headers: Record<string, string>) {
  * The result may be copied, should the final FEN positions in the state
  * tree and PGN be the same.
  */
-function renderStateTree(
-    stateTree: StateTreeNode,
-    gameContext?: Partial<Game>
-) {
-    function renderNode(
-        node: StateTreeNode,
-        renderVariations = false,
-        forceNumber = false
-    ) {
+function renderStateTree(stateTree: StateTreeNode, gameContext?: Partial<Game>) {
+    function renderNode(node: StateTreeNode, renderVariations = false, forceNumber = false) {
         const renderedParts: string[] = [];
 
         const moveNumber = getNodeMoveNumber(node);
         const whiteMove = moveNumber % 1 == 0;
 
         if (whiteMove || forceNumber) {
-            renderedParts.push(
-                Math.floor(moveNumber)
-                + (whiteMove ? "." : "...")
-            );
+            renderedParts.push(Math.floor(moveNumber) + (whiteMove ? "." : "..."));
         }
 
         renderedParts.push(node.state.move!.san);
 
-        const nag = node.state.classification
-            ? classifNags[node.state.classification]
-            : undefined;
+        const nag = node.state.classification ? classifNags[node.state.classification] : undefined;
 
         if (nag) renderedParts.push(nag);
 
         if (renderVariations) {
             for (const sibling of getNodeSiblings(node)) {
                 const renderedSibling = getNodeChain(sibling)
-                    .map((node, index) => renderNode(
-                        node, index != 0, index == 0
-                    ))
+                    .map((node, index) => renderNode(node, index != 0, index == 0))
                     .join(" ");
 
                 renderedParts.push(`(${renderedSibling})`);
@@ -108,7 +88,7 @@ function renderStateTree(
         TimeControl: gameContext?.timeControl,
         Variant: gameContext?.variant,
         White: gameContext?.players?.white.username,
-        Black: gameContext?.players?.black.username
+        Black: gameContext?.players?.black.username,
     };
 
     if (gameContext?.pgn) {

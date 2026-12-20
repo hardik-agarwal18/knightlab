@@ -69,7 +69,7 @@
     box-sizing: border-box;
     width: 340px;
     height: fit-content;
-    
+
     border: 2px solid var(--ui-shade-4);
     border-radius: 10px;
     background-color: var(--ui-shade-2);

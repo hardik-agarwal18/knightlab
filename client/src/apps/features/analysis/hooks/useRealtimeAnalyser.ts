@@ -14,24 +14,15 @@ function useRealtimeAnalyser() {
 
     const settings = useSettingsStore(state => state.settings.analysis);
 
-    const {
-        analysisSessionToken,
-        analysisCaptchaError
-    } = useAnalysisSessionStore();
+    const { analysisSessionToken, analysisCaptchaError } = useAnalysisSessionStore();
 
-    const {
-        currentStateTreeNode,
-        dispatchCurrentNodeUpdate
-    } = useAnalysisBoardStore();
+    const { currentStateTreeNode, dispatchCurrentNodeUpdate } = useAnalysisBoardStore();
 
     const setRealtimeClassifyError = useAnalysisProgressStore(
-        state => state.setRealtimeClassifyError
+        state => state.setRealtimeClassifyError,
     );
 
-    const [
-        classifyStatus,
-        setClassifyStatus
-    ] = useState(AnalysisStatus.INACTIVE);
+    const [classifyStatus, setClassifyStatus] = useState(AnalysisStatus.INACTIVE);
 
     function cancelAnalyse(errorString?: string) {
         setClassifyStatus(AnalysisStatus.INACTIVE);
@@ -47,11 +38,7 @@ function useRealtimeAnalyser() {
         }
 
         considerRealtimeAnalyse();
-    }, [
-        classifyStatus,
-        analysisSessionToken,
-        analysisCaptchaError
-    ]);
+    }, [classifyStatus, analysisSessionToken, analysisCaptchaError]);
 
     async function considerRealtimeAnalyse() {
         if (!currentStateTreeNode.parent) return;
@@ -67,7 +54,7 @@ function useRealtimeAnalyser() {
 
         const analyseNodeResult = await analyseNode(currentStateTreeNode, {
             includeBrilliant: settings.classifications.included.brilliant,
-            includeTheory: settings.classifications.included.theory
+            includeTheory: settings.classifications.included.theory,
         });
 
         // If session is invalid, await a new CAPTCHA solve
@@ -78,8 +65,7 @@ function useRealtimeAnalyser() {
             return;
         }
 
-        if (!analyseNodeResult.node)
-            return cancelAnalyse("classifiedMoveCard.unknownError");
+        if (!analyseNodeResult.node) return cancelAnalyse("classifiedMoveCard.unknownError");
 
         // Apply classification and deactivate classifier
         const currentState = currentStateTreeNode.state;
@@ -89,8 +75,7 @@ function useRealtimeAnalyser() {
         currentState.accuracy = analysedState.accuracy;
         currentState.opening = analysedState.opening;
 
-        if (!analysedState.classification)
-            return cancelAnalyse("classifiedMoveCard.unknownError");
+        if (!analysedState.classification) return cancelAnalyse("classifiedMoveCard.unknownError");
 
         cancelAnalyse();
         dispatchCurrentNodeUpdate();

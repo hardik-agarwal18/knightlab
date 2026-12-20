@@ -28,29 +28,29 @@ interface UploadedImage {
 
 function ArticleEditor() {
     const navigate = useNavigate();
-    const [ queryParams ] = useSearchParams();
+    const [queryParams] = useSearchParams();
 
     // Article details
-    const [ article, setArticle ] = useState<NewsArticle>({
+    const [article, setArticle] = useState<NewsArticle>({
         title: "",
         content: "",
         timestamp: new Date().toISOString(),
         tag: {
             name: "Article",
-            colour: "#3b3e43"
-        }
+            colour: "#3b3e43",
+        },
     });
 
-    const [ tagColourPickerOpen, setTagColourPickerOpen ] = useState(false);
-    const [ thumbnailFile, setThumbnailFile ] = useState<File | undefined>();
+    const [tagColourPickerOpen, setTagColourPickerOpen] = useState(false);
+    const [thumbnailFile, setThumbnailFile] = useState<File | undefined>();
 
-    const [ images, setImages ] = useState<UploadedImage[]>([]);
+    const [images, setImages] = useState<UploadedImage[]>([]);
 
     // Edit or preview mode setting
-    const [ articleFormat, setArticleFormat ] = useState<ArticleFormat>("edit");
+    const [articleFormat, setArticleFormat] = useState<ArticleFormat>("edit");
 
     // Is publish confirmation dialog open
-    const [ publishConfirmOpen, setPublishConfirmOpen ] = useState(false);
+    const [publishConfirmOpen, setPublishConfirmOpen] = useState(false);
 
     const editorRef = useRef<HTMLTextAreaElement | null>(null);
 
@@ -78,21 +78,18 @@ function ArticleEditor() {
 
                 const imageId = uniqueId();
 
-                article.content = article.content.replace(
-                    match[0],
-                    `{%upload_cache_${imageId}%}`
-                );
+                article.content = article.content.replace(match[0], `{%upload_cache_${imageId}%}`);
 
                 uploadedImages.push({
                     id: imageId,
-                    url: imageURL
+                    url: imageURL,
                 });
             }
 
             setImages(uploadedImages);
             setArticle(article);
         },
-        refetchOnWindowFocus: false
+        refetchOnWindowFocus: false,
     });
 
     async function addImage(file: File) {
@@ -101,28 +98,19 @@ function ArticleEditor() {
 
         const imageId = uniqueId();
 
-        setImages([
-            ...images,
-            { id: imageId, url: fileURL }
-        ]);
+        setImages([...images, { id: imageId, url: fileURL }]);
 
-        setArticle(produce(article, draft => {
-            const leftContent = draft.content.slice(
-                0, editorRef.current?.selectionStart
-            );
+        setArticle(
+            produce(article, draft => {
+                const leftContent = draft.content.slice(0, editorRef.current?.selectionStart);
 
-            const rightContent = draft.content.slice(
-                editorRef.current?.selectionStart || 0
-            );
+                const rightContent = draft.content.slice(editorRef.current?.selectionStart || 0);
 
-            draft.content = (
-                leftContent
-                + `{%upload_${file.name}_${imageId}%}`
-                + rightContent
-            );
+                draft.content = leftContent + `{%upload_${file.name}_${imageId}%}` + rightContent;
 
-            return draft;
-        }));
+                return draft;
+            }),
+        );
     }
 
     async function publishArticle() {
@@ -138,7 +126,7 @@ function ArticleEditor() {
                 const imageURL = images.find(img => img.id == imageId)?.url;
 
                 return imageURL ? `![Image](${imageURL})` : "";
-            }
+            },
         );
 
         await fetch("/internal/news/publish", {
@@ -148,199 +136,203 @@ function ArticleEditor() {
                 produce(article, draft => {
                     draft.content = bakedArticleContent;
                     return draft;
-                })
-            )
+                }),
+            ),
         });
 
         navigate("/internal/dashboard/news");
     }
 
-    return <div
-        className={styles.wrapper}
-        onClick={() => setTagColourPickerOpen(false)}
-    >
-        <div className={styles.thumbnailPreview}>
-            {article.thumbnail
-                ? <img
-                    className={styles.thumbnail}
-                    src={article.thumbnail}
-                />
-                : (status != "pending"
-                    && <i className={styles.missingThumbnailMessage}>
-                        No Thumbnail
-                    </i>
-                )
-            }
+    return (
+        <div className={styles.wrapper} onClick={() => setTagColourPickerOpen(false)}>
+            <div className={styles.thumbnailPreview}>
+                {article.thumbnail ? (
+                    <img className={styles.thumbnail} src={article.thumbnail} />
+                ) : (
+                    status != "pending" && (
+                        <i className={styles.missingThumbnailMessage}>No Thumbnail</i>
+                    )
+                )}
 
-            {status == "pending" && <div className={
-                `${styles.thumbnail} ${styles.thumbnailLoader}`
-            }>
-                <Loader/>
-            </div>}
-        </div>
+                {status == "pending" && (
+                    <div className={`${styles.thumbnail} ${styles.thumbnailLoader}`}>
+                        <Loader />
+                    </div>
+                )}
+            </div>
 
-        <div className={styles.metadata}>
-            <TextField
-                placeholder="Article title..."
-                value={article?.title}
-                onChange={title => {
-                    setArticle(produce(article, draft => {
-                        draft.title = title;
-                        return draft;
-                    }));
-                }}
-                style={{ height: "45px" }}
-            />
-
-            <div className={styles.tagMetadata}>
+            <div className={styles.metadata}>
                 <TextField
-                    placeholder="Tag name..."
-                    value={article.tag.name}
-                    onChange={tagName => setArticle(
-                        produce(article, draft => {
-                            draft.tag.name = tagName;
-                            return draft;
-                        })
-                    )}
+                    placeholder="Article title..."
+                    value={article?.title}
+                    onChange={title => {
+                        setArticle(
+                            produce(article, draft => {
+                                draft.title = title;
+                                return draft;
+                            }),
+                        );
+                    }}
                     style={{ height: "45px" }}
                 />
 
-                <ColourSwatch
-                    colour={article.tag.colour}
-                    onColourChange={tagColour => {
-                        setArticle(produce(article, draft => {
-                            draft.tag.colour = tagColour;
-                            return draft;
-                        }));
-                    }}
-                    open={tagColourPickerOpen}
-                    onToggle={setTagColourPickerOpen}
-                />
-            </div>
+                <div className={styles.tagMetadata}>
+                    <TextField
+                        placeholder="Tag name..."
+                        value={article.tag.name}
+                        onChange={tagName =>
+                            setArticle(
+                                produce(article, draft => {
+                                    draft.tag.name = tagName;
+                                    return draft;
+                                }),
+                            )
+                        }
+                        style={{ height: "45px" }}
+                    />
 
-            <div className={styles.thumbnailUploader}>
-                <FileUploader
-                    extensions={[".png", ".jpg", ".jpeg", ".webp"]}
-                    onFilesUpload={async files => {
-                        const file = files.item(0);
-                        if (!file) return;
+                    <ColourSwatch
+                        colour={article.tag.colour}
+                        onColourChange={tagColour => {
+                            setArticle(
+                                produce(article, draft => {
+                                    draft.tag.colour = tagColour;
+                                    return draft;
+                                }),
+                            );
+                        }}
+                        open={tagColourPickerOpen}
+                        onToggle={setTagColourPickerOpen}
+                    />
+                </div>
 
-                        setThumbnailFile(file);
+                <div className={styles.thumbnailUploader}>
+                    <FileUploader
+                        extensions={[".png", ".jpg", ".jpeg", ".webp"]}
+                        onFilesUpload={async files => {
+                            const file = files.item(0);
+                            if (!file) return;
 
-                        const thumbnailURL = await getDataURL(file);
-                        if (!thumbnailURL) return;
+                            setThumbnailFile(file);
 
-                        setArticle(produce(article, draft => {
-                            draft.thumbnail = thumbnailURL;
-                            return draft;
-                        }));
-                    }}
-                >
-                    <Button
-                        icon={iconInterfaceUpload}
-                        iconSize="25px"
-                        style={{
-                            backgroundColor: "var(--ui-shade-4)"
+                            const thumbnailURL = await getDataURL(file);
+                            if (!thumbnailURL) return;
+
+                            setArticle(
+                                produce(article, draft => {
+                                    draft.thumbnail = thumbnailURL;
+                                    return draft;
+                                }),
+                            );
                         }}
                     >
-                        Upload Thumbnail
-                    </Button>
-                </FileUploader>
+                        <Button
+                            icon={iconInterfaceUpload}
+                            iconSize="25px"
+                            style={{
+                                backgroundColor: "var(--ui-shade-4)",
+                            }}
+                        >
+                            Upload Thumbnail
+                        </Button>
+                    </FileUploader>
 
-                <span style={{ overflowWrap: "anywhere" }}>
-                    {thumbnailFile?.name}
-                </span>
+                    <span style={{ overflowWrap: "anywhere" }}>{thumbnailFile?.name}</span>
+                </div>
+
+                <i style={{ color: "gray" }}>File limit: 10 MB</i>
             </div>
 
-            <i style={{ color: "gray" }}>
-                File limit: 10 MB
-            </i>
-        </div>
-
-        <div className={styles.formatSelector}>
-            <Button
-                highlighted={articleFormat == "edit"}
-                onClick={() => setArticleFormat("edit")}
-                style={{
-                    backgroundColor: "var(--ui-shade-4)"
-                }}
-            >
-                Edit
-            </Button>
-
-            <Button
-                highlighted={articleFormat == "preview"}
-                onClick={() => setArticleFormat("preview")}
-                style={{
-                    backgroundColor: "var(--ui-shade-4)"
-                }}
-            >
-                Preview
-            </Button>
-        </div>
-
-        <div className={styles.editor}>
-            {articleFormat == "edit" && <FileUploader
-                extensions={[".png", ".jpg", ".jpeg", ".webp"]}
-                onFilesUpload={async files => {
-                    const file = files.item(0);
-                    if (!file) return;
-
-                    addImage(file);
-                }}
-            >
+            <div className={styles.formatSelector}>
                 <Button
-                    icon={iconInterfaceUpload}
-                    iconSize="25px"
+                    highlighted={articleFormat == "edit"}
+                    onClick={() => setArticleFormat("edit")}
                     style={{
-                        backgroundColor: "var(--ui-shade-4)"
+                        backgroundColor: "var(--ui-shade-4)",
                     }}
                 >
-                    Add Image
+                    Edit
                 </Button>
-            </FileUploader>}
 
-            {articleFormat == "edit" && <textarea
-                ref={editorRef}
-                className={styles.editorContent}
-                onChange={event => {
-                    setArticle(produce(article, draft => {
-                        draft.content = event.target.value;
-                        return draft;
-                    }));
+                <Button
+                    highlighted={articleFormat == "preview"}
+                    onClick={() => setArticleFormat("preview")}
+                    style={{
+                        backgroundColor: "var(--ui-shade-4)",
+                    }}
+                >
+                    Preview
+                </Button>
+            </div>
+
+            <div className={styles.editor}>
+                {articleFormat == "edit" && (
+                    <FileUploader
+                        extensions={[".png", ".jpg", ".jpeg", ".webp"]}
+                        onFilesUpload={async files => {
+                            const file = files.item(0);
+                            if (!file) return;
+
+                            addImage(file);
+                        }}
+                    >
+                        <Button
+                            icon={iconInterfaceUpload}
+                            iconSize="25px"
+                            style={{
+                                backgroundColor: "var(--ui-shade-4)",
+                            }}
+                        >
+                            Add Image
+                        </Button>
+                    </FileUploader>
+                )}
+
+                {articleFormat == "edit" && (
+                    <textarea
+                        ref={editorRef}
+                        className={styles.editorContent}
+                        onChange={event => {
+                            setArticle(
+                                produce(article, draft => {
+                                    draft.content = event.target.value;
+                                    return draft;
+                                }),
+                            );
+                        }}
+                        value={article.content}
+                        placeholder={status == "pending" ? "Loading..." : "Markdown..."}
+                    ></textarea>
+                )}
+
+                {articleFormat == "preview" && (
+                    <ReactMarkdown className={styles.editorContent} urlTransform={value => value}>
+                        {article.content}
+                    </ReactMarkdown>
+                )}
+            </div>
+
+            <Button
+                icon={iconInterfaceEdit}
+                style={{
+                    gap: "5px",
+                    backgroundColor: ButtonColour.BLUE,
                 }}
-                value={article.content}
-                placeholder={status == "pending"
-                    ? "Loading..." : "Markdown..."
-                }
-            ></textarea>}
-            
-            {articleFormat == "preview" && <ReactMarkdown
-                className={styles.editorContent}
-                urlTransform={value => value}
+                onClick={() => setPublishConfirmOpen(true)}
             >
-                {article.content}
-            </ReactMarkdown>}
+                Publish
+            </Button>
+
+            {publishConfirmOpen && (
+                <ConfirmDialog
+                    onClose={() => setPublishConfirmOpen(false)}
+                    onConfirm={publishArticle}
+                >
+                    Are you sure you want to publish this article?
+                </ConfirmDialog>
+            )}
         </div>
-
-        <Button
-            icon={iconInterfaceEdit}
-            style={{
-                gap: "5px",
-                backgroundColor: ButtonColour.BLUE
-            }}
-            onClick={() => setPublishConfirmOpen(true)}
-        >
-            Publish
-        </Button>
-
-        {publishConfirmOpen && <ConfirmDialog
-            onClose={() => setPublishConfirmOpen(false)}
-            onConfirm={publishArticle}
-        >
-            Are you sure you want to publish this article?
-        </ConfirmDialog>}
-    </div>;
+    );
 }
 
 export default ArticleEditor;

@@ -14,11 +14,11 @@ function GameSelection() {
     const { setSelectedGame } = useGameSelector();
 
     const setEvaluationController = useAnalysisProgressStore(
-        state => state.setEvaluationController
+        state => state.setEvaluationController,
     );
 
-    const [ statusMessage, setStatusMessage ] = useState<string>();
-    const [ importError, setImportError ] = useState<string>();
+    const [statusMessage, setStatusMessage] = useState<string>();
+    const [importError, setImportError] = useState<string>();
 
     const importSelectedGame = useImportGame();
     const evaluateGame = useEvaluateGame();
@@ -34,23 +34,18 @@ function GameSelection() {
 
         setEvaluationController(controller);
     }
-    
-    return <>
-        <GameSelector
-            saveLocalStorage
-            onGameSelect={setSelectedGame}
-        />
 
-        <AnalyseButton onClick={onAnalyseClick} />
+    return (
+        <>
+            <GameSelector saveLocalStorage onGameSelect={setSelectedGame} />
 
-        {statusMessage && <i className={styles.statusMessage}>
-            {statusMessage}
-        </i>}
+            <AnalyseButton onClick={onAnalyseClick} />
 
-        {importError && <LogMessage>
-            {importError}
-        </LogMessage>}
-    </>;
+            {statusMessage && <i className={styles.statusMessage}>{statusMessage}</i>}
+
+            {importError && <LogMessage>{importError}</LogMessage>}
+        </>
+    );
 }
 
 export default GameSelection;

@@ -27,12 +27,14 @@
     gap: 9px;
     margin: 0;
     padding: 4px 2px 9px;
-    border-bottom: 1px solid rgba(148, 163, 184, .13);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.13);
     background: transparent;
     color: #e8edf4;
     text-align: left;
-    font: 800 15px/1.2 'Manrope', sans-serif;
-    letter-spacing: -.2px;
+    font:
+        800 15px/1.2 "Manrope",
+        sans-serif;
+    letter-spacing: -0.2px;
 }
 
 .title::before {
@@ -41,7 +43,7 @@
     height: 7px;
     border-radius: 50%;
     background: #a7c8a5;
-    box-shadow: 0 0 12px rgba(167, 200, 165, .55);
+    box-shadow: 0 0 12px rgba(167, 200, 165, 0.55);
 }
 
 .traverserContainer {
@@ -50,13 +52,13 @@
     width: 100%;
     padding: 10px 14px 14px;
     box-sizing: border-box;
-    border-top: 1px solid rgba(148, 163, 184, .12);
-    background: rgba(8, 13, 19, .34);
+    border-top: 1px solid rgba(148, 163, 184, 0.12);
+    background: rgba(8, 13, 19, 0.34);
 }
 
 .traverser {
     width: min(100%, 420px);
-    border: 1px solid rgba(148, 163, 184, .12);
+    border: 1px solid rgba(148, 163, 184, 0.12);
     border-radius: 11px;
     background: #0d141c;
 }
@@ -75,7 +77,13 @@
 }
 
 @media (max-width: 520px) {
-    .wrapper { border-radius: 0; }
-    .components { padding: 12px; }
-    .traverserContainer { padding: 8px 12px 10px; }
+    .wrapper {
+        border-radius: 0;
+    }
+    .components {
+        padding: 12px;
+    }
+    .traverserContainer {
+        padding: 8px 12px 10px;
+    }
 }

@@ -21,9 +21,9 @@ function ArticleList() {
 
     const navigate = useNavigate();
 
-    const [ searchParams, setSearchParams ] = useSearchParams();
+    const [searchParams, setSearchParams] = useSearchParams();
 
-    const [ page, setPage ] = useState(1);
+    const [page, setPage] = useState(1);
 
     const pageButtonsRef = useRef<HTMLDivElement>(null);
 
@@ -34,63 +34,58 @@ function ArticleList() {
     }, [page]);
 
     async function switchPage(increment: number) {
-        setPage(
-            clamp(page + increment, 1, pageCount || Infinity)
-        );
+        setPage(clamp(page + increment, 1, pageCount || Infinity));
 
         setSearchParams({
             ...Object.fromEntries(searchParams.entries()),
-            page: page.toString()
+            page: page.toString(),
         });
     }
 
-    return <div className={styles.wrapper}>
-        <Button
-            icon={iconInterfaceAdd}
-            style={{
-                backgroundColor: ButtonColour.BLUE
-            }}
-            onClick={() => navigate("/internal/dashboard/news/edit")}
-        >
-            Compose News Post
-        </Button>
-
-        <div className={styles.articles}>
-            {articlesStatus == "pending"
-                && <Loader style={{ margin: "20px 0" }} />
-            }
-
-            {articlesStatus == "success" && articles?.map(article => (
-                <ArticleListing article={article} editable/>
-            ))}
-
-            {articlesStatus == "error" && <LogMessage>
-                {t("news.error")}
-            </LogMessage>}
-        </div>
-
-        <div className={styles.pageButtons} ref={pageButtonsRef}>
+    return (
+        <div className={styles.wrapper}>
             <Button
+                icon={iconInterfaceAdd}
                 style={{
-                    backgroundColor: ButtonColour.BLUE
+                    backgroundColor: ButtonColour.BLUE,
                 }}
-                icon={iconInterfaceBack}
-                onClick={() => switchPage(-1)}
-            />
+                onClick={() => navigate("/internal/dashboard/news/edit")}
+            >
+                Compose News Post
+            </Button>
 
-            <span>
-                {page} / {pageCount || "..."}
-            </span>
+            <div className={styles.articles}>
+                {articlesStatus == "pending" && <Loader style={{ margin: "20px 0" }} />}
 
-            <Button
-                style={{
-                    backgroundColor: ButtonColour.BLUE
-                }}
-                icon={iconInterfaceNext}
-                onClick={() => switchPage(1)}
-            />
+                {articlesStatus == "success" &&
+                    articles?.map(article => <ArticleListing article={article} editable />)}
+
+                {articlesStatus == "error" && <LogMessage>{t("news.error")}</LogMessage>}
+            </div>
+
+            <div className={styles.pageButtons} ref={pageButtonsRef}>
+                <Button
+                    style={{
+                        backgroundColor: ButtonColour.BLUE,
+                    }}
+                    icon={iconInterfaceBack}
+                    onClick={() => switchPage(-1)}
+                />
+
+                <span>
+                    {page} / {pageCount || "..."}
+                </span>
+
+                <Button
+                    style={{
+                        backgroundColor: ButtonColour.BLUE,
+                    }}
+                    icon={iconInterfaceNext}
+                    onClick={() => switchPage(1)}
+                />
+            </div>
         </div>
-    </div>;
+    );
 }
 
 export default ArticleList;

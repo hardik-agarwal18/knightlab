@@ -5,7 +5,7 @@ export function useNewsArticles(page = 1) {
     const {
         data: articles,
         status: articlesStatus,
-        refetch: refetchArticles
+        refetch: refetchArticles,
     } = useQuery({
         queryKey: ["newsArticles", page],
         queryFn: async () => {
@@ -13,27 +13,27 @@ export function useNewsArticles(page = 1) {
             if (!response.ok) throw new Error();
 
             const articles: NewsArticleMetadata[] = await response.json();
-            
+
             return articles;
         },
-        refetchOnWindowFocus: false
+        refetchOnWindowFocus: false,
     });
 
     const {
         data: pageCount,
         status: pageCountStatus,
-        refetch: refetchPageCount
+        refetch: refetchPageCount,
     } = useQuery({
         queryKey: ["newsArticlesPages"],
         queryFn: async () => {
             const response = await fetch("/api/public/news/pages");
             if (!response.ok) throw new Error();
-            
+
             const pageCount: number = await response.json();
 
             return pageCount;
         },
-        refetchOnWindowFocus: false
+        refetchOnWindowFocus: false,
     });
 
     async function refetch() {
@@ -46,21 +46,25 @@ export function useNewsArticles(page = 1) {
         pageCount,
         articlesStatus,
         pageCountStatus,
-        refetch
+        refetch,
     };
 }
 
 export function useNewsArticle(id: string) {
-    const { data: article, status, refetch } = useQuery({
+    const {
+        data: article,
+        status,
+        refetch,
+    } = useQuery({
         queryKey: ["newsArticle", id],
         queryFn: async () => {
             const response = await fetch(`/api/public/news?id=${id}`);
             if (!response.ok) throw new Error();
 
             const article: NewsArticle = await response.json();
-            
+
             return article;
-        }
+        },
     });
 
     return { article, status, refetch };

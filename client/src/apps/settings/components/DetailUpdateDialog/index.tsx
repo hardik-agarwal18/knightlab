@@ -19,12 +19,12 @@ function DetailUpdateDialog({
     onConfirm,
     getErrorMessage,
     buttonDisabled,
-    buttonDisabledOnError = true
+    buttonDisabledOnError = true,
 }: DetailUpdateDialogProps) {
     const { t } = useTranslation("common");
 
-    const [ input, setInput ] = useState("");
-    const [ error, setError ] = useState<string>();
+    const [input, setInput] = useState("");
+    const [error, setError] = useState<string>();
 
     useEffect(() => {
         setError(getErrorMessage?.(input));
@@ -39,41 +39,36 @@ function DetailUpdateDialog({
         }
     }
 
-    return <Dialog className={styles.wrapper} onClose={onClose}>
-        <span className={styles.message}>
-            {children}
-        </span>
+    return (
+        <Dialog className={styles.wrapper} onClose={onClose}>
+            <span className={styles.message}>{children}</span>
 
-        <div className={settingsStyles.updateDialogInputContainer}>
-            <TextField
-                className={settingsStyles.inputField}
-                placeholder={placeholder}
-                value={input}
-                onChange={setInput}
-            />
+            <div className={settingsStyles.updateDialogInputContainer}>
+                <TextField
+                    className={settingsStyles.inputField}
+                    placeholder={placeholder}
+                    value={input}
+                    onChange={setInput}
+                />
 
-            {error && <LogMessage className={styles.error}>
-                {error}    
-            </LogMessage>}
-        </div>
+                {error && <LogMessage className={styles.error}>{error}</LogMessage>}
+            </div>
 
-        <div className={styles.confirmButtonContainer}>
-            <Button
-                className={styles.confirmButton}
-                style={{
-                    backgroundColor: ButtonColour.BLUE,
-                    ...buttonStyle
-                }}
-                disabled={
-                    (!!error && buttonDisabledOnError)
-                    || buttonDisabled?.(input)
-                }
-                onClick={handleConfirmClick}
-            >
-                {t("confirm")}
-            </Button>
-        </div>
-    </Dialog>;
+            <div className={styles.confirmButtonContainer}>
+                <Button
+                    className={styles.confirmButton}
+                    style={{
+                        backgroundColor: ButtonColour.BLUE,
+                        ...buttonStyle,
+                    }}
+                    disabled={(!!error && buttonDisabledOnError) || buttonDisabled?.(input)}
+                    onClick={handleConfirmClick}
+                >
+                    {t("confirm")}
+                </Button>
+            </div>
+        </Dialog>
+    );
 }
 
 export default DetailUpdateDialog;

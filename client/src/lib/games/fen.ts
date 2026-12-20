@@ -13,14 +13,14 @@ function parseFenString(fen: string): Game {
         players: {
             white: {
                 username: "White",
-                result: GameResult.UNKNOWN
+                result: GameResult.UNKNOWN,
             },
             black: {
                 username: "Black",
-                result: GameResult.UNKNOWN
-            }
+                result: GameResult.UNKNOWN,
+            },
         },
-        variant: Variant.STANDARD
+        variant: Variant.STANDARD,
     };
 }
 

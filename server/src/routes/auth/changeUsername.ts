@@ -9,10 +9,7 @@ const path = "/change-username";
 
 const router = Router();
 
-router.use(path,
-    express.text(),
-    accountAuthenticator()
-);
+router.use(path, express.text(), accountAuthenticator());
 
 router.post("/change-username", async (req, res) => {
     if (!req.user) {
@@ -26,13 +23,9 @@ router.post("/change-username", async (req, res) => {
 
     const existingUsernameHolder = await User.findOne({ username });
 
-    if (existingUsernameHolder)
-        return res.sendStatus(StatusCodes.CONFLICT);
+    if (existingUsernameHolder) return res.sendStatus(StatusCodes.CONFLICT);
 
-    await User.updateOne(
-        { username: req.user.username },
-        { username }
-    );
+    await User.updateOne({ username: req.user.username }, { username });
 
     res.sendStatus(StatusCodes.OK);
 });
