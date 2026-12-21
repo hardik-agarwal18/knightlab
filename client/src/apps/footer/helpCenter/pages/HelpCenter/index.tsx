@@ -17,12 +17,12 @@ function HelpCenter() {
 
     return (
         <div className={styles.wrapper}>
-            <Header image={iconInterfaceHelp} size="1.7rem">
+            <Header as="h1" image={iconInterfaceHelp} size="1.7rem">
                 {t("title")}
             </Header>
 
             <div className={styles.section}>
-                <Header image={iconHelpcenterMail} size="1.3rem">
+                <Header as="h2" image={iconHelpcenterMail} size="1.3rem">
                     {t("contact.title")}
                 </Header>
 
@@ -40,7 +40,7 @@ function HelpCenter() {
             </div>
 
             <div className={styles.section}>
-                <Header image={iconHelpcenterAnalysis} size="1.3rem">
+                <Header as="h2" image={iconHelpcenterAnalysis} size="1.3rem">
                     {t("analysis.title")}
                 </Header>
 

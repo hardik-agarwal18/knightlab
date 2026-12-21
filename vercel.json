@@ -5,35 +5,94 @@
     "buildCommand": "npm run build:vercel",
     "outputDirectory": "client/dist",
     "rewrites": [
-        { "source": "/api/:path*", "destination": "https://knightlab-api.onrender.com/api/:path*" },
+        {
+            "source": "/api/:path*",
+            "destination": "https://knightlab-api.onrender.com/api/:path*"
+        },
         {
             "source": "/auth/:path*",
             "destination": "https://knightlab-api.onrender.com/auth/:path*"
         },
-        { "source": "/analysis", "destination": "https://knightlab-api.onrender.com/analysis" },
-        { "source": "/dashboard", "destination": "https://knightlab-api.onrender.com/dashboard" },
-        { "source": "/training", "destination": "https://knightlab-api.onrender.com/training" },
-        { "source": "/openings", "destination": "https://knightlab-api.onrender.com/openings" },
-        { "source": "/progress", "destination": "https://knightlab-api.onrender.com/progress" },
-        { "source": "/play", "destination": "https://knightlab-api.onrender.com/play" },
-        { "source": "/online", "destination": "https://knightlab-api.onrender.com/online" },
-        { "source": "/archive", "destination": "https://knightlab-api.onrender.com/archive" },
-        { "source": "/news", "destination": "https://knightlab-api.onrender.com/news" },
+        {
+            "source": "/robots.txt",
+            "destination": "https://knightlab-api.onrender.com/robots.txt"
+        },
+        {
+            "source": "/sitemap.xml",
+            "destination": "https://knightlab-api.onrender.com/sitemap.xml"
+        },
+        {
+            "source": "/analysis",
+            "destination": "https://knightlab-api.onrender.com/analysis"
+        },
+        {
+            "source": "/dashboard",
+            "destination": "https://knightlab-api.onrender.com/dashboard"
+        },
+        {
+            "source": "/training",
+            "destination": "https://knightlab-api.onrender.com/training"
+        },
+        {
+            "source": "/openings",
+            "destination": "https://knightlab-api.onrender.com/openings"
+        },
+        {
+            "source": "/progress",
+            "destination": "https://knightlab-api.onrender.com/progress"
+        },
+        {
+            "source": "/play",
+            "destination": "https://knightlab-api.onrender.com/play"
+        },
+        {
+            "source": "/online",
+            "destination": "https://knightlab-api.onrender.com/online"
+        },
+        {
+            "source": "/archive",
+            "destination": "https://knightlab-api.onrender.com/archive"
+        },
+        {
+            "source": "/news",
+            "destination": "https://knightlab-api.onrender.com/news"
+        },
         {
             "source": "/news/:path*",
             "destination": "https://knightlab-api.onrender.com/news/:path*"
         },
-        { "source": "/help", "destination": "https://knightlab-api.onrender.com/help" },
-        { "source": "/terms", "destination": "https://knightlab-api.onrender.com/terms" },
-        { "source": "/privacy", "destination": "https://knightlab-api.onrender.com/privacy" },
-        { "source": "/settings", "destination": "https://knightlab-api.onrender.com/settings" },
+        {
+            "source": "/help",
+            "destination": "https://knightlab-api.onrender.com/help"
+        },
+        {
+            "source": "/terms",
+            "destination": "https://knightlab-api.onrender.com/terms"
+        },
+        {
+            "source": "/privacy",
+            "destination": "https://knightlab-api.onrender.com/privacy"
+        },
+        {
+            "source": "/settings",
+            "destination": "https://knightlab-api.onrender.com/settings"
+        },
         {
             "source": "/settings/:path*",
             "destination": "https://knightlab-api.onrender.com/settings/:path*"
         },
-        { "source": "/signin", "destination": "https://knightlab-api.onrender.com/signin" },
-        { "source": "/signup", "destination": "https://knightlab-api.onrender.com/signup" },
-        { "source": "/internal", "destination": "https://knightlab-api.onrender.com/internal" },
+        {
+            "source": "/signin",
+            "destination": "https://knightlab-api.onrender.com/signin"
+        },
+        {
+            "source": "/signup",
+            "destination": "https://knightlab-api.onrender.com/signup"
+        },
+        {
+            "source": "/internal",
+            "destination": "https://knightlab-api.onrender.com/internal"
+        },
         {
             "source": "/internal/login",
             "destination": "https://knightlab-api.onrender.com/internal/login"
@@ -50,6 +109,9 @@
             "source": "/internal/news/delete",
             "destination": "https://knightlab-api.onrender.com/internal/news/delete"
         },
-        { "source": "/", "destination": "https://knightlab-api.onrender.com/" }
+        {
+            "source": "/",
+            "destination": "https://knightlab-api.onrender.com/"
+        }
     ]
 }

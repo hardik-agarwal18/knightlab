@@ -1,7 +1,6 @@
 import React, { useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { useParams } from "react-router-dom";
 import ReactMarkdown, { defaultUrlTransform } from "react-markdown";
 
 import { formatDate } from "shared/lib/utils/date";
@@ -13,24 +12,20 @@ import * as styles from "./Article.module.css";
 
 function Article() {
     const navigate = useNavigate();
-
     const { t } = useTranslation(["otherPages", "common"]);
-
     const { articleId } = useParams();
-
     const { article, status } = useNewsArticle(articleId || "");
 
     useEffect(() => {
-        if (status == "success" && !article) navigate("/404");
-    }, [status]);
+        if (status === "success" && !article) navigate("/404");
+    }, [status, article, navigate]);
 
     return (
         <div className={styles.wrapper}>
             <div className={styles.articleContainer}>
-                {status == "pending" && (
+                {status === "pending" && (
                     <div className={styles.articleLoaderContainer}>
                         <Loader />
-
                         <span>{t("loading", { ns: "common" })}</span>
                     </div>
                 )}
@@ -47,13 +42,17 @@ function Article() {
                             {article.tag.name}
                         </div>
 
-                        {article.thumbnail && <img src={article.thumbnail} />}
+                        {article.thumbnail && (
+                            <img src={article.thumbnail} alt={article.title} loading="eager" />
+                        )}
 
-                        <span className={styles.title}>{article.title}</span>
+                        <h1 className={styles.title} style={{ margin: 0 }}>
+                            {article.title}
+                        </h1>
 
-                        <span className={styles.date}>
+                        <time className={styles.date} dateTime={article.timestamp}>
                             {formatDate(new Date(article.timestamp))}
-                        </span>
+                        </time>
 
                         <hr className={styles.separator} />
 
@@ -69,7 +68,7 @@ function Article() {
                 )}
             </div>
 
-            {status == "error" && <LogMessage>{t("news.article.error")}</LogMessage>}
+            {status === "error" && <LogMessage>{t("news.article.error")}</LogMessage>}
         </div>
     );
 }

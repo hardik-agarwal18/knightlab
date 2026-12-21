@@ -23,21 +23,17 @@ import iconNext from "@assets/img/interface/next.svg";
 
 function News() {
     const { t } = useTranslation("otherPages");
-
     const [searchParams, setSearchParams] = useSearchParams();
-
     const [page, setPage] = useState(1);
-
     const pageButtonsRef = useRef<HTMLDivElement>(null);
-
     const { articles, pageCount, articlesStatus } = useNewsArticles(page);
 
     async function switchPage(increment: number) {
-        setPage(clamp(page + increment, 1, pageCount || Infinity));
-
+        const nextPage = clamp(page + increment, 1, pageCount || Infinity);
+        setPage(nextPage);
         setSearchParams({
             ...Object.fromEntries(searchParams.entries()),
-            page: page.toString(),
+            page: String(nextPage),
         });
     }
 
@@ -56,17 +52,19 @@ function News() {
                         colours={["var(--ui-blue)", "var(--ui-lavender)"]}
                     />
 
-                    <img src={iconNews} height={45} style={{ zIndex: 1 }} />
+                    <img src={iconNews} height={45} style={{ zIndex: 1 }} alt="" />
 
-                    <span
+                    <h1
                         style={{
                             fontSize: "2rem",
+                            fontWeight: 600,
+                            margin: 0,
                             zIndex: 1,
                             overflowWrap: "anywhere",
                         }}
                     >
                         {t("news.title")}
-                    </span>
+                    </h1>
                 </div>
 
                 <div className={styles.titleDescription}>{t("news.titleDescription")}</div>
@@ -100,19 +98,17 @@ function News() {
             <Separator />
 
             <div className={styles.articles}>
-                {articlesStatus == "pending" && <Loader style={{ margin: "20px 0" }} />}
+                {articlesStatus === "pending" && <Loader style={{ margin: "20px 0" }} />}
 
-                {articlesStatus == "success" &&
-                    articles?.map(article => <ArticleListing article={article} />)}
+                {articlesStatus === "success" &&
+                    articles?.map(article => <ArticleListing key={article.id} article={article} />)}
 
-                {articlesStatus == "error" && <LogMessage>{t("news.error")}</LogMessage>}
+                {articlesStatus === "error" && <LogMessage>{t("news.error")}</LogMessage>}
             </div>
 
             <div className={styles.pageButtons} ref={pageButtonsRef}>
                 <Button
-                    style={{
-                        backgroundColor: ButtonColour.BLUE,
-                    }}
+                    style={{ backgroundColor: ButtonColour.BLUE }}
                     icon={iconBack}
                     onClick={() => switchPage(-1)}
                 />
@@ -122,9 +118,7 @@ function News() {
                 </span>
 
                 <Button
-                    style={{
-                        backgroundColor: ButtonColour.BLUE,
-                    }}
+                    style={{ backgroundColor: ButtonColour.BLUE }}
                     icon={iconNext}
                     onClick={() => switchPage(1)}
                 />

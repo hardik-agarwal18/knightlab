@@ -15,25 +15,19 @@ import iconInterfaceEdit from "@assets/img/interface/edit.svg";
 
 function ArticleListing({ article, editable }: ArticleListingProps) {
     const queryClient = useQueryClient();
-
     const navigate = useNavigate();
-
     const url = useLocation();
-
     const [deleteConfirmOpen, setDeleteConfirmOpen] = useState(false);
+    const articleHref = article.id ? `/news/${encodeURIComponent(article.id)}` : "/news";
 
     async function deleteArticle() {
         await fetch("/internal/news/delete", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-                id: article.id,
-            }),
+            body: JSON.stringify({ id: article.id }),
         });
 
-        queryClient.refetchQueries({
-            queryKey: ["newsArticles"],
-        });
+        queryClient.refetchQueries({ queryKey: ["newsArticles"] });
     }
 
     return (
@@ -41,29 +35,37 @@ function ArticleListing({ article, editable }: ArticleListingProps) {
             className={styles.wrapper}
             onClick={() => {
                 if (url.pathname.startsWith("/news")) {
-                    navigate(`/news/${article.id}`);
+                    navigate(articleHref);
                 } else {
-                    location.href = `/news/${article.id}`;
+                    location.href = articleHref;
                 }
             }}
         >
             <div className={styles.thumbnailContainer}>
                 {article.thumbnail ? (
-                    <img className={styles.thumbnail} src={article.thumbnail} />
+                    <img className={styles.thumbnail} src={article.thumbnail} alt={article.title} />
                 ) : (
                     <img
                         src={iconLogo}
-                        style={{
-                            width: "25%",
-                            filter: "brightness(0.3)",
-                        }}
+                        alt=""
+                        style={{ width: "25%", filter: "brightness(0.3)" }}
                     />
                 )}
             </div>
 
-            <span className={styles.articleTitle}>{article.title}</span>
+            <h2 className={styles.articleTitle} style={{ margin: 0 }}>
+                <a
+                    href={articleHref}
+                    onClick={event => event.stopPropagation()}
+                    style={{ color: "inherit", textDecoration: "none" }}
+                >
+                    {article.title}
+                </a>
+            </h2>
 
-            <span className={styles.date}>{formatDate(new Date(article.timestamp))}</span>
+            <time className={styles.date} dateTime={article.timestamp}>
+                {formatDate(new Date(article.timestamp))}
+            </time>
 
             <span
                 className={styles.tag}

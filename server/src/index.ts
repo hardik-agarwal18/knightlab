@@ -7,6 +7,7 @@ import { toNodeHandler } from "better-auth/node";
 import connectDatabase from "@/database/connect";
 import hostnameWhitelist from "@/lib/security/whitelist";
 import getAuth from "@/lib/auth";
+import seoRouter from "./routes/seo";
 import mainRouter from "./routes";
 import { healthHandler, httpMetricsMiddleware, metricsHandler } from "@/lib/observability/metrics";
 import type { RequestHandler } from "express";
@@ -73,6 +74,23 @@ async function main() {
 
     app.use(cookieParser());
     app.use(hostnameWhitelist);
+
+    // Account, admin, API and user-specific application responses must never
+    // become search results. X-Robots-Tag also covers non-HTML responses.
+    app.use((req, res, next) => {
+        if (
+            /^\/(?:signin|signup|auth|api|internal|archive|settings|dashboard|progress|play|online)(?:\/|$)/i.test(
+                req.path,
+            )
+        ) {
+            res.setHeader("X-Robots-Tag", "noindex, nofollow");
+        }
+        next();
+    });
+
+    // SEO endpoints must run before static middleware so the sitemap can be
+    // generated from published news articles stored in MongoDB.
+    app.use("/", seoRouter);
 
     // Static assets
     app.use("/", express.static("client/dist"), express.static("client/public"));
